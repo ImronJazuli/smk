@@ -1006,11 +1006,11 @@
   .molis-v2.is-mol-in .molis-step:nth-child(3) { transition-delay: 160ms; }
   .molis-v2.is-mol-in .molis-step:nth-child(4) { transition-delay: 240ms; }
 
-  /* #9 Kalender Akademik Roda SVG: subtle scroll-linked wheel drift & panel rise */
+  /* #9 Kalender Akademik Roda SVG: crisp obsidian panel glide (never washed-out opacity!) */
   .kal-panel {
-    transform: translateY(calc((1 - var(--kal-p, 1)) * 28px));
-    opacity: calc(0.5 + var(--kal-p, 1) * 0.5);
-    will-change: transform, opacity;
+    transform: translateY(calc((1 - var(--kal-p, 1)) * 34px)) scale(calc(0.97 + var(--kal-p, 1) * 0.03));
+    opacity: 1;
+    will-change: transform;
   }
   .kal-wheel {
     transform: scale(calc(0.92 + var(--kal-p, 1) * 0.08)) translateY(calc((1 - var(--kal-p, 1)) * 18px));

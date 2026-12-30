@@ -694,9 +694,9 @@ export function initScrollMotions() {
       }
     }
 
-    // E2e. Kalender Roda SVG Scroll Drift (--kal-p)
+    // E2e. Kalender Roda SVG Scroll Drift (--kal-p settles crisply at 1.0 when centered)
     if (rKal && kalPanel) {
-      const klp = clamp01((vh * 1.0 - rKal.top) / (vh + rKal.height * 0.5));
+      const klp = clamp01((vh * 0.96 - rKal.top) / (vh * 0.52));
       kalPanel.style.setProperty("--kal-p", klp.toFixed(3));
     }
 

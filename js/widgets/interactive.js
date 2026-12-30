@@ -626,6 +626,13 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
                 <span class="cn-pin-tip" aria-hidden="true">${s.kode} · ${s.tag}</span>
               </button>`).join("")}
           </div>
+          <aside class="molis-callout" id="molis-callout" data-side="right" aria-live="polite" aria-hidden="true">
+            <button class="molis-callout-close" type="button" data-zoom-reset aria-label="Tutup zoom">&times;</button>
+            <span class="molis-callout-chip" id="molis-callout-chip">0${first.id} / 0${MOLIS_SPOTS.length} · ${first.kode}</span>
+            <strong class="molis-callout-title" id="molis-callout-title">${first.judul}</strong>
+            <p class="molis-callout-desc" id="molis-callout-desc">${first.teks}</p>
+            <span class="molis-callout-out" id="molis-callout-out">${first.output}</span>
+          </aside>
         </div>
         <div class="molis-hud" aria-live="polite">
           <div class="molis-hud-copy">
@@ -653,19 +660,33 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
 
   const applyCamera = (s, shouldZoom) => {
     const canvas = host.querySelector("#molis-canvas");
+    const callout = host.querySelector("#molis-callout");
     if (!canvas) return;
     const z = shouldZoom ? ZOOM_LEVEL : 1;
     let tx = 0;
     let ty = 0;
+    let sx = s.x;
+    let sy = s.y;
     if (shouldZoom) {
       const px = s.x / 100;
       const py = s.y / 100;
       tx = Math.min(0, Math.max(1 - z, 0.5 - px * z));
       ty = Math.min(0, Math.max(1 - z, 0.5 - py * z));
+      sx = (px * z + tx) * 100;
+      sy = (py * z + ty) * 100;
     }
     canvas.style.setProperty("--mz", String(z));
     canvas.style.transform = `translate3d(${(tx * 100).toFixed(3)}%, ${(ty * 100).toFixed(3)}%, 0) scale(${z})`;
     canvas.classList.toggle("is-zoomed", shouldZoom);
+
+    if (callout) {
+      const side = sx > 56 ? "left" : "right";
+      callout.dataset.side = side;
+      callout.style.setProperty("--cx", `${sx.toFixed(2)}%`);
+      callout.style.setProperty("--cy", `${sy.toFixed(2)}%`);
+      callout.classList.toggle("is-open", shouldZoom);
+      callout.setAttribute("aria-hidden", String(!shouldZoom));
+    }
   };
 
   const setActive = (idx, nextZoom = zoomed) => {
@@ -676,15 +697,24 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
     const chip = host.querySelector("#molis-hud-chip");
     const title = host.querySelector("#molis-hud-title");
     const text = host.querySelector("#molis-hud-text");
+    const cChip = host.querySelector("#molis-callout-chip");
+    const cTitle = host.querySelector("#molis-callout-title");
+    const cDesc = host.querySelector("#molis-callout-desc");
+    const cOut = host.querySelector("#molis-callout-out");
     if (reticle) {
       reticle.style.left = `${s.x}%`;
       reticle.style.top = `${s.y}%`;
       reticle.classList.remove("is-pulse");
       requestAnimationFrame(() => reticle.classList.add("is-pulse"));
     }
-    if (chip) chip.textContent = `0${s.id} / 0${MOLIS_SPOTS.length} · ${s.kode}`;
+    const chipStr = `0${s.id} / 0${MOLIS_SPOTS.length} · ${s.kode}`;
+    if (chip) chip.textContent = chipStr;
     if (title) title.textContent = s.judul;
     if (text) text.textContent = s.teks;
+    if (cChip) cChip.textContent = chipStr;
+    if (cTitle) cTitle.textContent = s.judul;
+    if (cDesc) cDesc.textContent = s.teks;
+    if (cOut) cOut.textContent = s.output;
 
     host.querySelectorAll("[data-pin]").forEach((el) => {
       const isAct = Number(el.dataset.pin) === active;
@@ -696,6 +726,10 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
   };
 
   host.addEventListener("click", (e) => {
+    if (e.target.closest("[data-zoom-reset]")) {
+      setActive(active, false);
+      return;
+    }
     const p = e.target.closest("[data-pin]");
     if (p) {
       const targetIdx = Number(p.dataset.pin);
