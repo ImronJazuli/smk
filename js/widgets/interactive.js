@@ -6,8 +6,29 @@
  * - MoLis Spotlight Pins (gapura® Bali .cn-bab)
  * - Lightbox Gallery (<dialog>)
  */
-import { EMPAT_KAIN, JURUSAN, EKSKUL, MOLIS_SPOTS, GURU_FOTO, PIMPINAN_TERVERIFIKASI } from "../data/smekta.js?v=12";
-import { ic } from "./chrome.js?v=11";
+import { EMPAT_KAIN, PRESTASI_SOROTAN, JURUSAN, EKSKUL, MOLIS_SPOTS, GURU_FOTO, PIMPINAN_TERVERIFIKASI } from "../data/smekta.js?v=13";
+import { ic } from "./chrome.js?v=12";
+
+export function mountPrestasiSorotan(selector = "#prestasi-sorotan-mount") {
+  const host = document.querySelector(selector);
+  if (!host) return;
+  host.innerHTML = `
+    <div class="pres-grid">
+      ${PRESTASI_SOROTAN.map((item, i) => `
+        <article class="pres-card${item.hero ? " is-hero" : ""}" style="--pi:${i};">
+          <div class="pres-media" data-lightbox="${item.foto}" data-caption="${item.judul} · ${item.sumber}" role="button" tabindex="0" aria-label="Perbesar bukti foto ${item.judul}">
+            <img src="${item.foto}" width="960" height="526" loading="lazy" decoding="async" alt="${item.alt}">
+          </div>
+          <div class="pres-meta-row">
+            <span class="pres-badge${item.goldBadge ? " is-gold" : item.outlineBadge ? " is-outline" : ""}">${item.badge}</span>
+            <span class="pres-date">${item.meta}</span>
+          </div>
+          <h3 class="pres-title">${item.judul}</h3>
+          <p class="pres-desc">${item.ringkas}</p>
+        </article>`).join("")}
+    </div>
+  `;
+}
 
 export function mountHelaiKain(selector = "#helai-mount") {
   const host = document.querySelector(selector);
@@ -641,19 +662,6 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
             <span id="molis-hud-text">${first.teks}</span>
           </div>
         </div>
-      </div>
-
-      <div class="molis-steps" role="group" aria-label="Peran lintas jurusan pada MoLis">
-        ${MOLIS_SPOTS.map((s, i) => `
-          <button class="molis-step${i === 0 ? " is-active" : ""}" type="button" data-pin="${i}" aria-pressed="${i === 0}">
-            <span class="molis-step-top">
-              <span class="molis-step-idx">0${s.id}</span>
-              <span class="molis-step-code">${s.kode}</span>
-            </span>
-            <strong>${s.judul}</strong>
-            <span class="molis-step-desc">${s.teks}</span>
-            <span class="molis-step-out">${s.output}</span>
-          </button>`).join("")}
       </div>
     </div>
   `;

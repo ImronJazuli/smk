@@ -8,7 +8,7 @@
  *    Hide-on-scroll header
  *  - Mirador: Smooth photo parallax ([data-parallax])
  */
-import { KAMPUS_STOPS } from "../data/smekta.js?v=12";
+import { KAMPUS_STOPS } from "../data/smekta.js?v=13";
 
 export function initScrollMotions() {
   document.documentElement.classList.add("js-ready");
@@ -411,13 +411,34 @@ export function initScrollMotions() {
   // Pre-cache DOM lists, dimensions, and IntersectionObserver visibility set (zero per-frame querying/thrashing!)
   const supportsViewTimeline = Boolean(window.CSS?.supports?.("(animation-timeline: view()) and (animation-range: 0% 100%)"));
   const inkEntries = inkBlocks.map((el) => ({ el, words: [...el.querySelectorAll(".iw")] }));
+  const profSec = document.querySelector("#profil-home");
+  if (profSec) {
+    profSec.querySelectorAll(".janji-item").forEach((ji, idx) => ji.style.setProperty("--ji", String(idx)));
+  }
+  const presSec = document.querySelector("#prestasi-home");
+  const presHead = presSec?.querySelector(".pres-head") || null;
+  const spmbSec = document.querySelector("#spmb-home");
   const ekRoot = document.querySelector("[data-ek-root]");
   const jurRoot = document.querySelector("[data-jur-root]");
-  const kainBolt = document.querySelector(".helai-daftar");
   const molisV2 = document.querySelector(".molis-v2");
   const molisSec = molisV2?.closest("section") || molisV2;
   const kalPanel = document.querySelector(".kal-panel");
   const faqAcc = document.querySelector(".accordion");
+  if (faqAcc) {
+    faqAcc.querySelectorAll("details").forEach((dt, idx) => dt.style.setProperty("--fi", String(idx)));
+  }
+  const scrollProg = document.querySelector("#scroll-progress");
+  const lastVarMap = new WeakMap();
+  const setVar = (el, key, val) => {
+    if (!el) return;
+    let rec = lastVarMap.get(el);
+    if (!rec) { rec = {}; lastVarMap.set(el, rec); }
+    if (rec[key] === val) return;
+    rec[key] = val;
+    el.style.setProperty(key, val);
+  };
+  let lastDir = "";
+  let docMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 
   // Live analog clock hands on B2-M Hero Clocktower (WIB / local time)
   const clkH = document.querySelector("#hero-clock-h");
@@ -457,6 +478,7 @@ export function initScrollMotions() {
   let denahSpan = denahRunway ? Math.max(400, denahRunway.offsetHeight - (window.innerHeight - headerH)) : 400;
   const measureDims = () => {
     headerH = header?.offsetHeight || 74;
+    docMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     if (heroTrack) heroScrollable = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
     if (denahRunway) denahSpan = Math.max(400, denahRunway.offsetHeight - (window.innerHeight - headerH));
   };
@@ -470,9 +492,11 @@ export function initScrollMotions() {
     ...suratList,
     ...tiraiFigs,
     ...pitaWraps,
+    profSec,
+    presSec,
+    spmbSec,
     ekRoot,
     jurRoot,
-    kainBolt,
     molisSec,
     kalPanel,
     faqAcc,
@@ -540,9 +564,11 @@ export function initScrollMotions() {
     const pitaReads = !reduce
       ? pitaWraps.filter((pw) => forceAll || visible.has(pw)).map((pw) => [pw, pw.getBoundingClientRect()])
       : [];
+    const rProf = !reduce && profSec && (forceAll || visible.has(profSec)) ? profSec.getBoundingClientRect() : null;
+    const rPres = !reduce && presSec && (forceAll || visible.has(presSec)) ? presSec.getBoundingClientRect() : null;
+    const rSpmb = !reduce && spmbSec && (forceAll || visible.has(spmbSec)) ? spmbSec.getBoundingClientRect() : null;
     const doEk = !reduce && ekRoot && (forceAll || visible.has(ekRoot));
     const rJur = !reduce && jurRoot && (forceAll || visible.has(jurRoot)) ? jurRoot.getBoundingClientRect() : null;
-    const rKain = !reduce && kainBolt && (forceAll || visible.has(kainBolt)) ? kainBolt.getBoundingClientRect() : null;
     const rMol = !reduce && molisSec && (forceAll || visible.has(molisSec)) ? molisSec.getBoundingClientRect() : null;
     const rKal = !reduce && kalPanel && (forceAll || visible.has(kalPanel)) ? kalPanel.getBoundingClientRect() : null;
     const rFaq = !reduce && faqAcc && (forceAll || visible.has(faqAcc)) ? faqAcc.getBoundingClientRect() : null;
@@ -575,6 +601,17 @@ export function initScrollMotions() {
         else if (scrollVel < -6 || y < 140) header.classList.remove("is-hidden");
       } else {
         header.classList.remove("is-hidden");
+      }
+    }
+    // Top hairline scroll progress + direction state (zero layout cost!)
+    if (scrollProg && !reduce) {
+      setVar(scrollProg, "--page-p", Math.max(0, Math.min(1, y / Math.max(1, docMaxScroll))).toFixed(4));
+    }
+    if (Math.abs(scrollVel) > 1.5) {
+      const nextDir = scrollVel > 0 ? "down" : "up";
+      if (nextDir !== lastDir) {
+        lastDir = nextDir;
+        document.documentElement.dataset.scrollDir = nextDir;
       }
     }
     swaySpring.target = Math.max(-14, Math.min(14, scrollVel * 0.65));
@@ -672,37 +709,56 @@ export function initScrollMotions() {
     // E2b. Section 7 Jurusan v2 Scroll-Linked Gapura Curtain & Dome Parallax
     if (rJur && jurRoot) {
       const jp = clamp01((vh * 0.96 - rJur.top) / (vh * 0.62));
-      jurRoot.style.setProperty("--jur-p", jp.toFixed(3));
+      setVar(jurRoot, "--jur-p", jp.toFixed(3));
       if (rJur.top < vh * 0.88) jurRoot.classList.add("is-jur-in");
     }
 
-    // E2c. Empat Kain Cloth Unfold (--kain-p)
-    if (rKain && kainBolt) {
-      const kp = clamp01((vh * 0.98 - rKain.top) / (vh * 0.34));
-      kainBolt.style.setProperty("--kain-p", kp.toFixed(3));
+    // E2a. Profil Komitmen bidirectional wave glide (--prof-p / --prof-pass)
+    if (rProf && profSec) {
+      const pp = clamp01((vh * 1.0 - rProf.top) / (vh * 0.62));
+      const pPass = clamp01((vh - rProf.top) / (vh + rProf.height));
+      setVar(profSec, "--prof-p", pp.toFixed(3));
+      setVar(profSec, "--prof-pass", pPass.toFixed(3));
     }
 
-    // E2d. MoLis Panoramic Frame 3D Unbox + Header Parallax + 4-Card Stagger
+    // E2c. Sorotan Prestasi Terbaru (Opsi 5): bidirectional 3D card fan + alternating parallax
+    if (rPres && presSec) {
+      const prIn = clamp01((vh * 1.04 - rPres.top) / (vh * 0.72));
+      const prPass = clamp01((vh - rPres.top) / (vh + rPres.height));
+      setVar(presSec, "--pres-p", prIn.toFixed(3));
+      setVar(presSec, "--pres-pass", prPass.toFixed(3));
+      if (presHead && rPres.top < vh * 0.92) presHead.classList.add("is-in");
+    }
+
+    // E2d. MoLis Panoramic Frame 3D Unbox + Header Parallax (bidirectional)
     if (rMol && molisSec) {
       const mIn = clamp01((vh * 1.06 - rMol.top) / (vh * 0.88));
       const mPass = clamp01((vh - rMol.top) / (vh + rMol.height));
-      molisSec.style.setProperty("--mol-in", mIn.toFixed(3));
-      molisSec.style.setProperty("--mol-pass", mPass.toFixed(3));
-      if (molisV2) {
-        molisV2.style.setProperty("--mol-p", mIn.toFixed(3));
-        if (rMol.top < vh * 0.72) molisV2.classList.add("is-mol-in");
-      }
+      setVar(molisSec, "--mol-in", mIn.toFixed(3));
+      setVar(molisSec, "--mol-pass", mPass.toFixed(3));
     }
 
-    // E2e. Kalender Roda SVG Scroll Drift (--kal-p settles crisply at 1.0 when centered)
+    // E2d2. SPMB section opposing drift (--spmb-pass)
+    if (rSpmb && spmbSec) {
+      const spPass = clamp01((vh - rSpmb.top) / (vh + rSpmb.height));
+      setVar(spmbSec, "--spmb-pass", spPass.toFixed(3));
+    }
+
+    // E2e. Kalender Roda SVG: ALWAYS solid obsidian + bidirectional ring rotation!
     if (rKal && kalPanel) {
       const klp = clamp01((vh * 0.96 - rKal.top) / (vh * 0.52));
-      kalPanel.style.setProperty("--kal-p", klp.toFixed(3));
+      const klPass = clamp01((vh - rKal.top) / (vh + rKal.height));
+      setVar(kalPanel, "--kal-p", klp.toFixed(3));
+      setVar(kalPanel, "--kal-pass", klPass.toFixed(3));
+      setVar(kalPanel, "--kal-rot", `${((klPass - 0.5) * 48).toFixed(1)}deg`);
     }
 
-    // E2f. FAQ Accordion Staggered Slide-In
-    if (rFaq && faqAcc && rFaq.top < vh * 0.88) {
-      faqAcc.classList.add("is-faq-in");
+    // E2f. FAQ Accordion: continuous bidirectional staggered glide
+    if (rFaq && faqAcc) {
+      const fp = clamp01((vh * 1.02 - rFaq.top) / (vh * 0.62));
+      const fPass = clamp01((vh - rFaq.top) / (vh + rFaq.height));
+      setVar(faqAcc, "--faq-p", fp.toFixed(3));
+      setVar(faqAcc, "--faq-pass", fPass.toFixed(3));
     }
 
     // E3. Karcis Ticket Stand-Up

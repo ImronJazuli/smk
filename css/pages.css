@@ -253,6 +253,142 @@
     border: 1.5px solid var(--garis);
   }
 
+  /* ---------- Scroll Progress Thread (Top Edge, GPU-Only scaleX) ---------- */
+  .scroll-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--maroon), var(--mangga), #ffd954);
+    transform-origin: left center;
+    transform: scaleX(var(--page-p, 0));
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  /* ---------- Opsi 5: Sorotan Prestasi Terbaru (4 Bukti Foto Asli) ---------- */
+  .sec--prestasi {
+    background-color: var(--dasar);
+    color: var(--kertas);
+    border-block: 1.5px solid rgba(247, 192, 11, 0.28);
+  }
+  .pres-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(26px, 3.4vw, 38px);
+  }
+  .pres-head-copy {
+    max-width: 720px;
+    display: grid;
+    gap: 12px;
+  }
+  .pres-head-copy h2 {
+    font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -0.028em;
+    color: var(--kertas);
+  }
+  .pres-head-copy .sec-lede {
+    color: #d4c6ac;
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  }
+  .pres-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .pres-card {
+    background: #24181c;
+    border: 1.5px solid #4a3136;
+    border-radius: 18px;
+    padding: 15px;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .pres-card.is-hero {
+    background: #28181d;
+    border: 2px solid var(--mangga);
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.34);
+  }
+  .pres-card:hover {
+    border-color: var(--mangga);
+    box-shadow: 0 14px 32px rgb(0 0 0 / 0.42);
+  }
+  .pres-media {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 960 / 526;
+    background: #140b0d;
+    cursor: zoom-in;
+    border: 1px solid rgb(247 192 11 / 0.2);
+  }
+  .pres-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.52s var(--ease-lembut);
+  }
+  .pres-card:hover .pres-media img {
+    transform: scale(1.05);
+  }
+  .pres-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pres-badge {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--maroon);
+    color: var(--kertas);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .pres-badge.is-gold {
+    background: var(--mangga);
+    color: var(--dasar);
+  }
+  .pres-badge.is-outline {
+    background: #3a0f16;
+    color: var(--mangga);
+    border: 1px solid var(--mangga);
+  }
+  .pres-date {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #d4c6ac;
+  }
+  .pres-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    line-height: 1.24;
+    color: #faf7f0;
+  }
+  .pres-desc {
+    font-size: 0.84rem;
+    line-height: 1.48;
+    color: #d4c6ac;
+    margin: 0;
+  }
+  @media (max-width: 1060px) {
+    .pres-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 580px) {
+    .pres-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
   /* ---------- Pita Berjalan Ganda ---------- */
   .pita-wrap {
     position: relative;
@@ -635,76 +771,10 @@
   @media (prefers-reduced-motion: reduce) {
     .molis-canvas, .molis-reticle, .cn-pin { transition: none; animation: none; }
   }
-  .molis-steps {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .molis-step {
-    text-align: left;
-    padding: 18px;
-    border-radius: var(--r-md);
-    border: 1.5px solid rgba(212, 198, 172, 0.26);
-    background: #221418;
-    color: #faf7f0;
-    cursor: pointer;
-    display: grid;
-    gap: 8px;
-    align-content: start;
-    transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s var(--ease-lembut);
-  }
-  .molis-step:hover {
-    border-color: rgba(247, 192, 11, 0.55);
-    transform: translateY(-2px);
-  }
-  .molis-step-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .molis-step-idx {
-    font-size: 0.78rem;
-    font-weight: 800;
-    color: var(--mangga);
-  }
-  .molis-step-code {
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(142, 7, 22, 0.8);
-    border: 1px solid rgba(247, 192, 11, 0.4);
-    color: #faf7f0;
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-  }
-  .molis-step strong { color: #faf7f0; font-size: 0.98rem; line-height: 1.3; }
-  .molis-step-desc { color: #d4c6ac; font-size: 0.83rem; line-height: 1.48; }
-  .molis-step-out {
-    margin-top: 2px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(247, 192, 11, 0.2);
-    color: var(--mangga);
-    font-size: 0.74rem;
-    font-weight: 700;
-  }
-  .molis-step.is-active {
-    border-color: var(--mangga);
-    background: #380f16;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    transform: translateY(-3px);
-  }
-  .molis-step.is-active .molis-step-code {
-    background: var(--mangga);
-    color: var(--dasar);
-    border-color: var(--dasar);
-  }
   @media (max-width: 980px) {
-    .molis-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .molis-hud { flex-direction: column; align-items: flex-start; }
   }
   @media (max-width: 600px) {
-    .molis-steps { grid-template-columns: minmax(0, 1fr); }
     .cn-pin { display: none; }
     .molis-reticle { width: 48px; height: 48px; }
     .molis-frame-wrap { box-shadow: none; }

@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="css/tokens.css?v=4">
   <link rel="stylesheet" href="css/patterns.css?v=6">
   <link rel="stylesheet" href="css/components.css?v=18">
-  <link rel="stylesheet" href="css/pages.css?v=10">
-  <link rel="stylesheet" href="css/motion.css?v=23">
+  <link rel="stylesheet" href="css/pages.css?v=11">
+  <link rel="stylesheet" href="css/motion.css?v=24">
 </head>
 <body id="top">
   <a class="skip-link" href="#isi">Lewati ke konten utama</a>
@@ -275,15 +275,18 @@
 
     <div class="tumpal-rim" aria-hidden="true"></div>
 
-    <!-- 3. EMPAT KAIN IDENTITAS (gapura® Bali .helai-daftar) -->
-    <section class="sec sec--kain has-batik has-batik--dark">
+    <!-- 3. SOROTAN PRESTASI TERBARU (Opsi 5 · 4 Bukti Foto Asli Terverifikasi) -->
+    <section class="sec sec--prestasi has-batik has-batik--dark" id="prestasi-home" aria-labelledby="prestasi-home-judul">
       <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <span class="badge">Identitas Nganjuk · Seragam Khas</span>
-          <h2 data-split>Empat kain, satu kebanggaan SMeKTa.</h2>
-          <p class="sec-lede">Klik setiap helai kain untuk membuka detail seragam batik merah-hitam siswa, tenun guru, Batik Anjuk Ladang, dan wearpack praktik abu-kuning emas.</p>
+        <div class="pres-head">
+          <div class="pres-head-copy">
+            <span class="badge badge--maroon">Bukti Nyata Prestasi 2025 - 2026</span>
+            <h2 id="prestasi-home-judul" data-split>Prestasi terbaru warga SMeKTa.</h2>
+            <p class="sec-lede">Dokumentasi resmi peraih juara siswa &amp; Kepala Sekolah SMKN 1 Tanjunganom dari Instagram resmi, website sekolah, dan Radar Nganjuk. Klik foto untuk memperbesar.</p>
+          </div>
+          <a class="tombol tombol--gold" href="prestasi.html">Lihat Semua Prestasi ↗</a>
         </div>
-        <div id="helai-mount"></div>
+        <div id="prestasi-sorotan-mount"></div>
       </div>
     </section>
 
@@ -468,7 +471,7 @@
     </section>
 
     <!-- 11. FAQ ACCORDION (Native Exclusive <details name="faq-smekta">) -->
-    <section class="sec" aria-labelledby="faq-judul">
+    <section class="sec" id="faq-home" aria-labelledby="faq-judul">
       <div class="wrap split-2" style="align-items:start;">
         <div class="sec-head faq-aside" style="margin-bottom:0;" data-reveal>
           <h2 id="faq-judul" data-split>Pertanyaan yang sering ditanyakan.</h2>
@@ -527,16 +530,16 @@
   <footer id="site-footer"></footer>
 
   <script type="module">
-    import { mountChrome } from "./js/widgets/chrome.js?v=11";
+    import { mountChrome } from "./js/widgets/chrome.js?v=12";
     import { initThemeToggle } from "./js/motion/theme.js?v=2";
-    import { initScrollMotions } from "./js/motion/scroll.js?v=24";
-    import { mountHelaiKain, mountJurusanTabs, mountEkskulGrid, mountMolisSpotlight, mountGuruRail, initLightbox, initExclusiveDetails } from "./js/widgets/interactive.js?v=18";
-    import { mountKarcisSpmb } from "./js/widgets/karcisSpmb.js?v=10";
-    import { mountRodaKalender } from "./js/widgets/rodaKalender.js?v=10";
+    import { initScrollMotions } from "./js/motion/scroll.js?v=25";
+    import { mountPrestasiSorotan, mountJurusanTabs, mountEkskulGrid, mountMolisSpotlight, mountGuruRail, initLightbox, initExclusiveDetails } from "./js/widgets/interactive.js?v=19";
+    import { mountKarcisSpmb } from "./js/widgets/karcisSpmb.js?v=11";
+    import { mountRodaKalender } from "./js/widgets/rodaKalender.js?v=11";
 
     mountChrome("beranda");
     initThemeToggle();
-    mountHelaiKain();
+    mountPrestasiSorotan();
     mountJurusanTabs();
     mountEkskulGrid();
     mountMolisSpotlight();
