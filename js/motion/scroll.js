@@ -248,12 +248,14 @@ export function initScrollMotions() {
     const sr = heroSticky.getBoundingClientRect();
     const pr = heroPortalSlot.getBoundingClientRect();
     heroFacade.style.transform = prevT;
-    const pad = 5; // aligns cleanly inside the gold frame border!
+    const pad = 3; // matches 3px border cleanly inside #hero-portal-slot
     portalBase = {
-      top: Math.max(0, pr.top - sr.top + pad),
-      right: Math.max(0, sr.right - pr.right + pad),
-      bottom: Math.max(0, sr.bottom - pr.bottom),
       left: Math.max(0, pr.left - sr.left + pad),
+      top: Math.max(0, pr.top - sr.top + pad),
+      w: Math.max(80, pr.width - pad * 2),
+      h: Math.max(80, pr.height - pad),
+      srW: sr.width,
+      srH: sr.height,
       rad: Math.max(60, (pr.width - pad * 2) * 0.5),
     };
   };
@@ -599,11 +601,13 @@ export function initScrollMotions() {
 
       if (heroMasuk && portalBase) {
         const k = 1 - mMasuk;
-        heroMasuk.style.setProperty("--m-t", `${(portalBase.top * k).toFixed(1)}px`);
-        heroMasuk.style.setProperty("--m-r", `${(portalBase.right * k).toFixed(1)}px`);
-        heroMasuk.style.setProperty("--m-b", `${(portalBase.bottom * k).toFixed(1)}px`);
-        heroMasuk.style.setProperty("--m-l", `${(portalBase.left * k).toFixed(1)}px`);
-        heroMasuk.style.setProperty("--m-rad", `${(portalBase.rad * k).toFixed(1)}px`);
+        const wNow = portalBase.w + (portalBase.srW - portalBase.w) * mMasuk;
+        const hNow = portalBase.h + (portalBase.srH - portalBase.h) * mMasuk;
+        heroMasuk.style.setProperty("--pm-l", `${(portalBase.left * k).toFixed(1)}px`);
+        heroMasuk.style.setProperty("--pm-t", `${(portalBase.top * k).toFixed(1)}px`);
+        heroMasuk.style.setProperty("--pm-w", `${wNow.toFixed(1)}px`);
+        heroMasuk.style.setProperty("--pm-h", `${hNow.toFixed(1)}px`);
+        heroMasuk.style.setProperty("--pm-rad", `${(portalBase.rad * k).toFixed(1)}px`);
       }
     }
 

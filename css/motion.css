@@ -202,18 +202,20 @@
     z-index: 4;
   }
 
-  /* Full-viewport expanding portal box: BOX ITSELF grows from slot rect -> 0,0,0,0!
-     At 0% the 1280x853 photo fits inside ~330x310px = 3.7x Retina SUPERSAMPLED SHARP (zero blurry nose crop!). */
+  /* Exact-box expanding portal: matches #hero-portal-slot width/height 1:1 at 0% (ZERO sudden zoom jump!) */
   .hero-masuk {
     position: absolute;
-    inset: 0;
+    left: var(--pm-l, 38%);
+    top: var(--pm-t, 58%);
+    width: var(--pm-w, 24%);
+    height: var(--pm-h, 30%);
     z-index: 12;
     pointer-events: none;
     overflow: hidden;
     opacity: 0;
-    clip-path: inset(var(--m-t, 58%) var(--m-r, 38%) var(--m-b, 5%) var(--m-l, 38%) round var(--m-rad, 170px) var(--m-rad, 170px) 0 0);
-    transition: opacity 0.28s ease;
-    will-change: clip-path, opacity;
+    border-radius: var(--pm-rad, 170px) var(--pm-rad, 170px) 0 0;
+    transition: opacity 0.22s ease;
+    will-change: left, top, width, height, border-radius, opacity;
   }
   .hero-masuk.is-portal-live {
     opacity: 1;
@@ -259,11 +261,11 @@
   /* 7 Architectural Arched Krepyak Windows (SMA Arunika proportions + 3D hinged closed -> open!) */
   .hero-arches-row {
     position: relative;
-    width: min(100% - 12px, 1440px);
+    width: min(100% - 10px, 1440px);
     padding-inline: clamp(32px, 3.8vw, 56px);
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.88fr) repeat(3, minmax(0, 1fr));
-    gap: clamp(24px, 3vw, 48px);
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.84fr) repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3.3vw, 52px);
     align-items: end;
     z-index: 5;
   }
@@ -277,7 +279,7 @@
     transition: transform 0.35s var(--ease-pegas), opacity 0.3s ease;
   }
   .hero-arch-card--center {
-    margin-inline: clamp(6px, 0.9vw, 14px);
+    margin-inline: clamp(10px, 1.4vw, 20px);
   }
   .hero-arch-card:not(.hero-arch-card--center) {
     opacity: max(0, calc(1 - var(--m-maju, 0) * 1.9));
@@ -396,18 +398,18 @@
   .hero-arch-card--center .arch-shutter--l { border-radius: 100% 0 0 0 / 52% 0 0 0; }
   .hero-arch-card--center .arch-shutter--r { border-radius: 0 100% 0 0 / 0 52% 0 0; }
 
-  /* Open state applied on load in center-out wave (crisp edge-on angled shutters, ZERO neighbor overlap!) */
+  /* Open state applied on load in center-out wave (crisp slim angled shutters with visible air gap!) */
   .hero-arches-row.is-open .arch-shutter--l {
-    transform: rotateY(-106deg);
-  }
-  .hero-arches-row.is-open .arch-shutter--r {
-    transform: rotateY(106deg);
-  }
-  .hero-arches-row.is-open .hero-arch-card--center .arch-shutter--l {
     transform: rotateY(-102deg);
   }
-  .hero-arches-row.is-open .hero-arch-card--center .arch-shutter--r {
+  .hero-arches-row.is-open .arch-shutter--r {
     transform: rotateY(102deg);
+  }
+  .hero-arches-row.is-open .hero-arch-card--center .arch-shutter--l {
+    transform: rotateY(-98deg);
+  }
+  .hero-arches-row.is-open .hero-arch-card--center .arch-shutter--r {
+    transform: rotateY(98deg);
   }
   .hero-arches-row.is-settled .arch-shutter {
     transition: transform 0.42s var(--ease-pegas), opacity 0.25s ease;
@@ -415,17 +417,17 @@
   }
   /* Hover swings the hovered window's shutters subtly wider open without colliding! */
   .hero-arches-row.is-open .hero-arch-card:hover .arch-shutter--l {
-    transform: rotateY(-116deg);
+    transform: rotateY(-110deg);
   }
   .hero-arches-row.is-open .hero-arch-card:hover .arch-shutter--r {
-    transform: rotateY(116deg);
+    transform: rotateY(110deg);
   }
   /* Center portal shutters swing cleanly out as user scrolls into portal */
   .hero-arches-row.is-settled .hero-arch-card--center .arch-shutter--l {
-    transform: rotateY(calc(-102deg - var(--m-maju, 0) * 38deg));
+    transform: rotateY(calc(-98deg - var(--m-maju, 0) * 40deg));
   }
   .hero-arches-row.is-settled .hero-arch-card--center .arch-shutter--r {
-    transform: rotateY(calc(102deg + var(--m-maju, 0) * 38deg));
+    transform: rotateY(calc(98deg + var(--m-maju, 0) * 40deg));
   }
 
   /* Dusk mode architectural overrides (Merah-Hitam-Emas Night!) */

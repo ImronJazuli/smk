@@ -568,9 +568,9 @@
   }
   .kal-grid {
     display: grid;
-    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 56px);
-    padding: clamp(28px, 4vw, 48px);
+    grid-template-columns: minmax(290px, 390px) minmax(0, 1fr);
+    gap: clamp(28px, 4.4vw, 60px);
+    padding: clamp(28px, 4vw, 52px);
     align-items: center;
   }
   .kal-wheel {
@@ -578,37 +578,54 @@
     display: grid;
     place-items: center;
   }
+  .kal-wheel svg {
+    width: clamp(270px, 28vw, 370px);
+    height: auto;
+    display: block;
+  }
   .kal-needle {
     position: absolute;
-    top: -6px;
+    top: -8px;
     width: 0;
     height: 0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-top: 18px solid var(--mangga);
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 22px solid var(--mangga);
     z-index: 3;
   }
   .kal-months {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 22px;
   }
   .kal-btn {
-    padding: 8px 6px;
-    border-radius: 8px;
-    border: 1.5px solid rgb(250 247 240 / 0.22);
+    padding: 11px 8px;
+    border-radius: 10px;
+    border: 1.5px solid rgb(250 247 240 / 0.24);
     background: rgb(255 255 255 / 0.06);
     color: var(--on-panel);
     font-weight: 700;
-    font-size: 0.84rem;
+    font-size: 0.9rem;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .kal-btn:hover {
+    border-color: var(--mangga);
+    transform: translateY(-1px);
   }
   .kal-btn.is-active {
     background: var(--mangga);
     color: var(--dasar);
     border-color: var(--mangga);
+    font-weight: 800;
+  }
+  @media (max-width: 900px) {
+    .kal-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+    .kal-grid > div:last-child { width: 100%; }
+  }
+  @media (max-width: 480px) {
+    .kal-months { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   }
 
   /* ---------- Berita / Galeri 3-Col Grid ---------- */

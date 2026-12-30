@@ -1,7 +1,7 @@
 /**
  * Rotating 12-Month Academic Calendar Wheel (gapura® Bali .kal #roda)
  */
-import { AGENDA_BULAN } from "../data/smekta.js?v=11";
+import { AGENDA_BULAN } from "../data/smekta.js?v=12";
 
 export function mountRodaKalender(selector = "#kalender-mount") {
   const host = document.querySelector(selector);
@@ -22,7 +22,7 @@ export function mountRodaKalender(selector = "#kalender-mount") {
       <div class="kal-grid">
         <div class="kal-wheel">
           <div class="kal-needle" aria-hidden="true"></div>
-          <svg id="roda-svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="Roda kalender akademik 12 bulan SMeKTa">
+          <svg id="roda-svg" viewBox="0 0 260 260" width="360" height="360" role="img" aria-label="Roda kalender akademik 12 bulan SMeKTa">
             <g id="roda-ring">
               <circle cx="130" cy="130" r="120" fill="none" stroke="#f7c00b" stroke-width="2.5" stroke-opacity="0.8"/>
               <circle cx="130" cy="130" r="96" fill="none" stroke="#efe5df" stroke-width="1" stroke-dasharray="4 5"/>

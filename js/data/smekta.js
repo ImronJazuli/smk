@@ -335,18 +335,18 @@ export const MOLIS_SPOTS = [
 ];
 
 export const AGENDA_BULAN = [
-  { bln: "Jul", judul: "MPLS & Penerimaan Tamu Ambalan (PTA)", ket: "Pengenalan lingkungan sekolah, 7 jurusan, pembagian seragam & PTA Pramuka." },
-  { bln: "Agu", judul: "HUT RI & AXIS School Fest", ket: "Upacara bendera oleh Paskibraka Laskar Kobarreka & seminar bisnis digital." },
-  { bln: "Sep", judul: "Kunjungan Industri Nasional", ket: "Kunjungan ke AHM, Isuzu, PT Rachmat Perdana & mitra industri teknologi." },
-  { bln: "Okt", judul: "Peresmian TeFa & Pojok Literasi", ket: "Soft opening Teaching Factory Auto Body Repair × CV Ester & Kopi Vokasi." },
-  { bln: "Nov", judul: "Education Awards & LDKS", ket: "Apresiasi budaya karakter sekolah, LDKS Brigif 16 & pelatihan jurnalistik." },
-  { bln: "Des", judul: "Penilaian Akhir & Classmeeting", ket: "Evaluasi semester ganjil dan pekan olahraga serta kreativitas antar kelas." },
   { bln: "Jan", judul: "Persiapan UKK & LKS Kabupaten", ket: "Pembinaan intensif 9 bidang LKS bersama guru kejuruan dan mitra DUDI." },
   { bln: "Feb", judul: "LKS Dikmen Kab. Nganjuk", ket: "Ajang kompetisi vokasi Welding, Cloud, Car Painting, Fishery, DKV, dll." },
   { bln: "Mar", judul: "Uji Kompetensi Keahlian (UKK)", ket: "Uji sertifikasi praktik kelas XII bersama penguji eksternal industri." },
   { bln: "Apr", judul: "LKS Provinsi Jawa Timur", ket: "Kontingen terpilih mewakili Kab. Nganjuk di ajang LKS tingkat provinsi." },
   { bln: "Mei", judul: "Kelulusan & Rekrutmen BKK", ket: "Job fair, rekrutmen industri di sekolah, dan pembekalan tracer alumni BMW." },
   { bln: "Jun", judul: "Dies Natalis SMeKTa & SPMB Jatim", ket: "Pameran karya inovasi siswa dan pembukaan gelombang SPMB Jawa Timur." },
+  { bln: "Jul", judul: "MPLS & Penerimaan Tamu Ambalan (PTA)", ket: "Pengenalan lingkungan sekolah, 7 jurusan, pembagian seragam & PTA Pramuka." },
+  { bln: "Agu", judul: "HUT RI & AXIS School Fest", ket: "Upacara bendera oleh Paskibraka Laskar Kobarreka & seminar bisnis digital." },
+  { bln: "Sep", judul: "Kunjungan Industri Nasional", ket: "Kunjungan ke AHM, Isuzu, PT Rachmat Perdana & mitra industri teknologi." },
+  { bln: "Okt", judul: "Peresmian TeFa & Pojok Literasi", ket: "Soft opening Teaching Factory Auto Body Repair × CV Ester & Kopi Vokasi." },
+  { bln: "Nov", judul: "Education Awards & LDKS", ket: "Apresiasi budaya karakter sekolah, LDKS Brigif 16 & pelatihan jurnalistik." },
+  { bln: "Des", judul: "Penilaian Akhir & Classmeeting", ket: "Evaluasi semester ganjil dan pekan olahraga serta kreativitas antar kelas." },
 ];
 
 export const MITRA_DUDI = [
