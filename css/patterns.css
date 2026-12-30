@@ -21,7 +21,7 @@
     --k-wearpack: repeating-linear-gradient(135deg, #42474a 0 18px, #353a3d 18px 36px), linear-gradient(to bottom, #f2ca24 0 8px, transparent 8px);
     --k-prada: repeating-linear-gradient(45deg, #f7c00b 0 10px, #e3ac00 10px 20px);
 
-    /* 4b. Tumpal Anjuk Ladang v3 (Merah-Hitam-Emas — ZERO green/teal!) */
+    /* 4b. Tumpal Anjuk Ladang v3 (Merah-Hitam-Emas · ZERO green/teal!) */
     --k-tumpal-anjuk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='46' viewBox='0 0 88 46'%3E%3Crect width='88' height='18' fill='%23faf7f0'/%3E%3Crect y='28' width='88' height='18' fill='%23ece3d1'/%3E%3Cpolygon points='0,0 44,0 22,15' fill='%238e0716' stroke='%231d1a1c' stroke-width='0.8'/%3E%3Cpolyline points='9,0 22,10 35,0' fill='none' stroke='%23f7c00b' stroke-width='1.1'/%3E%3Cpolygon points='22,2.5 25,5.5 22,8.5 19,5.5' fill='%23faf7f0'/%3E%3Cpolygon points='44,0 88,0 66,15' fill='%231a1416' stroke='%231d1a1c' stroke-width='0.8'/%3E%3Cpolyline points='53,0 66,10 79,0' fill='none' stroke='%23d4c6ac' stroke-width='1.1'/%3E%3Cpolygon points='66,2.5 69,5.5 66,8.5 63,5.5' fill='%23f7c00b'/%3E%3Cpolygon points='22,15.2 24,17 22,18.8 20,17' fill='%23f7c00b'/%3E%3Cpolygon points='66,15.2 68,17 66,18.8 64,17' fill='%238e0716'/%3E%3Crect y='18' width='88' height='10' fill='%231d1a1c'/%3E%3Cline x1='0' y1='18.7' x2='88' y2='18.7' stroke='%23f7c00b' stroke-width='1.2'/%3E%3Cline x1='0' y1='27.3' x2='88' y2='27.3' stroke='%23f7c00b' stroke-width='1.2'/%3E%3Cpolygon points='22,19.8 27,23 22,26.2 17,23' fill='%238e0716' stroke='%23f7c00b' stroke-width='0.9'/%3E%3Ccircle cx='22' cy='23' r='1.3' fill='%23f7c00b'/%3E%3Cpath d='M58,23 Q62,19.5 66,23 T74,23' fill='none' stroke='%23d4c6ac' stroke-width='1.1'/%3E%3Ccircle cx='62' cy='23' r='1.1' fill='%23f7c00b'/%3E%3Ccircle cx='70' cy='23' r='1.1' fill='%23b81f2d'/%3E%3Cpolygon points='44,21 46.2,23 44,25 41.8,23' fill='%23f7c00b'/%3E%3Cpolygon points='0,21 2.2,23 0,25' fill='%23f7c00b'/%3E%3Cpolygon points='88,21 85.8,23 88,25' fill='%23f7c00b'/%3E%3Cpolygon points='0,46 44,46 22,31' fill='%23f7c00b' stroke='%231d1a1c' stroke-width='0.8'/%3E%3Cpolyline points='9,46 22,36 35,46' fill='none' stroke='%238e0716' stroke-width='1.1'/%3E%3Cpolygon points='22,37.5 25,40.5 22,43.5 19,40.5' fill='%231a1416'/%3E%3Cpolygon points='44,46 88,46 66,31' fill='%23b81f2d' stroke='%231d1a1c' stroke-width='0.8'/%3E%3Cpolyline points='53,46 66,36 79,46' fill='none' stroke='%23f7c00b' stroke-width='1.1'/%3E%3Cpolygon points='66,37.5 69,40.5 66,43.5 63,40.5' fill='%23faf7f0'/%3E%3Cpolygon points='22,27.2 24,29 22,30.8 20,29' fill='%238e0716'/%3E%3Cpolygon points='66,27.2 68,29 66,30.8 64,29' fill='%23f7c00b'/%3E%3C/svg%3E");
 
     /* 5. Mask Shapes (Arunika) */
@@ -73,7 +73,7 @@
     background-size: 58px 30px;
   }
 
-  /* Arunika-style diagonal hatched hard-offset shadow strip (strictly outside card face — zero bleed-through!) */
+  /* Arunika-style diagonal hatched hard-offset shadow strip (strictly outside card face · zero bleed-through!) */
   .arsir-shadow {
     position: relative;
   }

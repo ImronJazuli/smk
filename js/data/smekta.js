@@ -1,5 +1,5 @@
 /**
- * SMKN 1 Tanjunganom (SMeKTa) — Single Source of Truth Data Module
+ * SMKN 1 Tanjunganom (SMeKTa) · Single Source of Truth Data Module
  * 1:1 transferable as React props / JSON store.
  * Every fact below is verified from official portals, local news (2024–2026),
  * and public social media accounts.
@@ -33,7 +33,7 @@ export const SEKOLAH = {
   kepsek: {
     nama: "Atik Qura’atul Aini, S.Pd.",
     jabatan: "Kepala SMK Negeri 1 Tanjunganom",
-    penghargaan: "Peraih Education Awards 2026 — Penggerak Karakter & Budaya Sekolah Terbaik",
+    penghargaan: "Peraih Education Awards 2026 · Penggerak Karakter & Budaya Sekolah Terbaik",
     foto: "assets/img/kepsek_atik_portrait.webp",
     fotoAwards: "assets/img/kepsek_atik_awards.webp",
     fotoLiterasi: "assets/img/kepsek_atik_literasi.webp",
@@ -88,7 +88,7 @@ export const EMPAT_KAIN = [
     kelas: "kain-seragam",
     foto: "assets/img/kain_seragam_smekta.webp",
     sub: "Seragam identitas pendidik & staf",
-    teks: "Kain bermotif ikat vertikal merah crimson, hitam arang, garis pinstripe putih-krem, jahitan zigzag tumpal, dan panel samping krem geometris — terverifikasi pada potret resmi guru.",
+    teks: "Kain bermotif ikat vertikal merah crimson, hitam arang, garis pinstripe putih-krem, jahitan zigzag tumpal, dan panel samping krem geometris, terverifikasi pada potret resmi guru.",
   },
   {
     id: "anjuk-ladang",
@@ -104,7 +104,7 @@ export const EMPAT_KAIN = [
     kelas: "kain-wearpack",
     foto: "assets/img/lab_komp_asli.webp",
     sub: "Seragam praktik bengkel & lab",
-    teks: "Baju praktik vokasi abu-abu gelap dengan bahu dan aksen kuning emas — serasi dengan palet identitas logo resmi SMK Negeri 1 Tanjunganom.",
+    teks: "Baju praktik vokasi abu-abu gelap dengan bahu dan aksen kuning emas, serasi dengan palet identitas logo resmi SMK Negeri 1 Tanjunganom.",
   },
 ];
 
@@ -116,7 +116,7 @@ export const JURUSAN = [
     singkat: "Las SMAW/MIG/TIG, konstruksi baja, gambar CAD & fabrikasi komponen industri.",
     warna: "var(--j-tpfl)",
     foto: "assets/img/tpfl_las_hd.webp",
-    lks: "Juara 1 Kab. Nganjuk & Juara 2 Prov. Jatim — Welding (M. Yusuf Firmansyah, LKS 2025)",
+    lks: "Juara 1 Kab. Nganjuk & Juara 2 Prov. Jatim · Welding (M. Yusuf Firmansyah, LKS 2025)",
     lksShort: "Juara 2 Jatim · M. Yusuf Firmansyah",
     lksField: "Welding (Las Industri)",
     tefa: "70% Bengkel Las SMAW/GMAW/TIG & Fabrikasi Baja Ringan",
@@ -143,7 +143,7 @@ export const JURUSAN = [
     singkat: "Mesin EFI, sasis, pemindah tenaga, kelistrikan bodi & pengembangan Mobil Listrik (MoLis SMeKTa).",
     warna: "var(--j-tkr)",
     foto: "assets/img/bengkel_tkr_c.webp",
-    lks: "Automobile Technology — Reval Bagus Aji Saputra (LKS Dikmen Nganjuk 2025)",
+    lks: "Automobile Technology · Reval Bagus Aji Saputra (LKS Dikmen Nganjuk 2025)",
     lksShort: "LKS Dikmen 2025 · Reval Bagus Aji S.",
     lksField: "Automobile Technology",
     tefa: "70% Praktik Bengkel Otomotif & Riset Mobil Listrik (MoLis)",
@@ -170,7 +170,7 @@ export const JURUSAN = [
     singkat: "Perbaikan panel bodi, pengelasan plat tipis, pendempulan & pengecatan oven (TeFa CV Ester).",
     warna: "var(--j-tbkr)",
     foto: "assets/img/bengkel_tbkr_paint.webp",
-    lks: "Car Painting (M. Rangga F.) & Autobody Repair (M. Abdul Rizal B.) — LKS 2025",
+    lks: "Car Painting (M. Rangga F.) & Autobody Repair (M. Abdul Rizal B.) · LKS 2025",
     lksShort: "LKS 2025 · M. Rangga F. & Rizal B.",
     lksField: "Car Painting & Autobody Repair",
     tefa: "Teaching Factory Auto Body Repair × CV Ester (Okt 2026)",
@@ -224,7 +224,7 @@ export const JURUSAN = [
     singkat: "Desain grafis, tipografi, identitas brand, fotografi komersial, ilustrasi & UI/UX digital.",
     warna: "var(--j-dkv)",
     foto: "assets/img/dkv_lab_hd.webp",
-    lks: "Graphic Design Technology — Ahmad Firmandika Sabilillah (LKS 2025)",
+    lks: "Graphic Design Technology · Ahmad Firmandika Sabilillah (LKS 2025)",
     lksShort: "LKS 2025 · Ahmad Firmandika S.",
     lksField: "Graphic Design Technology",
     tefa: "Studio Grafis, Fotografi Produk & Portofolio SkillKu",
@@ -278,7 +278,7 @@ export const JURUSAN = [
     singkat: "Pembenihan, pembesaran ikan konsumsi & hias, kualitas air, pakan alami & kewirausahaan.",
     warna: "var(--j-apat)",
     foto: "assets/img/kolam_apat_c.webp",
-    lks: "Fishery — Ahmad Josy Octa Putra Syam (LKS Dikmen Nganjuk 2025)",
+    lks: "Fishery · Ahmad Josy Octa Putra Syam (LKS Dikmen Nganjuk 2025)",
     lksShort: "LKS Dikmen 2025 · Ahmad Josy O.",
     lksField: "Fishery (Perikanan)",
     tefa: "Kolam Terpal/Beton Sekolah & Studi Lapangan BAPL",
@@ -302,7 +302,7 @@ export const JURUSAN = [
 
 export const EKSKUL = [
   { kode: "SMeKTa FC", nama: "SMeKTa FC", namaLengkap: "Sepak Bola & Futsal", kat: "olahraga", shape: "sports", badge: "FC", hari: "Jumat", lokasi: "Lapangan Utama", pembina: "Tim Pembina Olahraga", ig: "@officialsmektafc", ket: "Tim resmi olahraga sepak bola & futsal, aktif di Brawijaya Championship 2026.", foto: "assets/img/ekskul_futsal.webp", warna: "#f7c00b", isIlustrasi: true },
-  { kode: "ENGLISH", nama: "English Smekta", namaLengkap: "English Club SMeKTa", kat: "seni", shape: "arch", badge: "", hari: "Kamis", lokasi: "Aula SMeKTa", pembina: "MGMP Bahasa Inggris", ig: "@smektaofficial", ket: "Story Telling, Speech, News Anchor & Solo Singing — kontingen #BSJC3 Jatim.", foto: "assets/img/kepsek_atik_axis.webp", warna: "#8e0716" },
+  { kode: "ENGLISH", nama: "English Smekta", namaLengkap: "English Club SMeKTa", kat: "seni", shape: "arch", badge: "", hari: "Kamis", lokasi: "Aula SMeKTa", pembina: "MGMP Bahasa Inggris", ig: "@smektaofficial", ket: "Story Telling, Speech, News Anchor & Solo Singing, kontingen #BSJC3 Jatim.", foto: "assets/img/kepsek_atik_axis.webp", warna: "#8e0716" },
   { kode: "VIPHO", nama: "VIPHO", namaLengkap: "Videography • Photography", kat: "kreatif", shape: "notebook", badge: "", hari: "Rabu", lokasi: "Studio Podcast", pembina: "Daning Singgih Katmitasari, S.Pd.", ig: "@vipho.smekta", ket: "Tim dokumentasi resmi sekolah, liputan Pra-MPLS, sinematografi & editing.", foto: "assets/img/studio_podcast_bcf.webp", warna: "#d4c6ac" },
   { kode: "PRAMUKA", nama: "Pramuka", namaLengkap: "Pramuka Ambalan SMeKTa", kat: "wajib", shape: "pennant", badge: "", hari: "Jumat", lokasi: "Lapangan Utama", pembina: "Satrio Budi Utomo, S.Pd. & Deni Dwi Astutik, S.Pi.", ig: "@smektaofficial", ket: "Penerimaan Tamu Ambalan (PTA), gerak jalan variasi & kepemimpinan lapangan.", foto: "assets/img/pramuka_asli.webp", warna: "#1a1416" },
   { kode: "FILM", nama: "Tim Film", namaLengkap: "Tim Perfilman & Jurnalistik", kat: "kreatif", shape: "notebook", badge: "", hari: "Selasa", lokasi: "Studio BCF", pembina: "Kolaborasi BCF & VIPHO", ig: "@smektaofficial", ket: "Juara 3 ILM & pelatihan videografi bersama Jawa Pos Radar Kediri (Nov 2026).", foto: "assets/img/film_bcf.webp", warna: "#d4c6ac" },
@@ -310,7 +310,7 @@ export const EKSKUL = [
   { kode: "SILAT", nama: "Pencak Silat", namaLengkap: "Pencak Silat SMeKTa", kat: "olahraga", shape: "sports", badge: "PS", hari: "Selasa", lokasi: "Aula SMeKTa", pembina: "Tim Pembina Bela Diri", ig: "@smektaofficial", ket: "Kontingen bela diri tradisional SMeKTa pada Kejuaraan Dandim Cup VII 2026.", foto: "assets/img/ekskul_silat.webp", warna: "#f7c00b", isIlustrasi: true },
   { kode: "ROHIS", nama: "Rohis", namaLengkap: "Kerohanian Islam", kat: "wajib", shape: "arch", badge: "", hari: "Senin", lokasi: "Masjid Sekolah", pembina: "Tim Pembina Keagamaan", ig: "@rohis.smekta_", ket: "Penempuhan badge A14, kajian keislaman & kegiatan di Masjid Maftukhussuluk.", foto: "assets/img/kampus_masjid_rohis.webp", warna: "#8e0716" },
   { kode: "PMR", nama: "PMR", namaLengkap: "Palang Merah Remaja", kat: "wajib", shape: "pennant", badge: "", hari: "Selasa", lokasi: "Ruang UKS", pembina: "Dita Setyaningrum, S.Pd.", ig: "@smektaofficial", ket: "Pertolongan pertama, kesehatan remaja, dan tim siaga kemanusiaan.", foto: "assets/img/pmr_asli.webp", warna: "#1a1416" },
-  { kode: "KIT", nama: "KIT", namaLengkap: "Karya Tulis Ilmiah & Teknologi", kat: "kreatif", shape: "notebook", badge: "", hari: "Rabu", lokasi: "Lab Riset & TI", pembina: "Tim Pembina Riset", ig: "@kit_smekta", ket: "Riset siswa dan penulisan ilmiah — menorehkan Juara 2 LKTI Nasional UIN TA.", foto: "assets/img/lab_komp_asli.webp", warna: "#d4c6ac" },
+  { kode: "KIT", nama: "KIT", namaLengkap: "Karya Tulis Ilmiah & Teknologi", kat: "kreatif", shape: "notebook", badge: "", hari: "Rabu", lokasi: "Lab Riset & TI", pembina: "Tim Pembina Riset", ig: "@kit_smekta", ket: "Riset siswa dan penulisan ilmiah, menorehkan Juara 2 LKTI Nasional UIN TA.", foto: "assets/img/lab_komp_asli.webp", warna: "#d4c6ac" },
   { kode: "TARI", nama: "Tari Kreasi", namaLengkap: "Kontingen Tari Kreasi", kat: "seni", shape: "arch", badge: "", hari: "Kamis", lokasi: "Aula SMeKTa", pembina: "Tim Seni Budaya", ig: "@smektaofficial", ket: "Meraih Juara 3 Tari Kreasi pada ajang apresiasi seni November 2026.", foto: "assets/img/ekskul_tari.webp", warna: "#8e0716", isIlustrasi: true },
   { kode: "OSIS", nama: "OSIS / DPK", namaLengkap: "OSIS & DPK SMeKTa", kat: "wajib", shape: "pennant", badge: "", hari: "Jumat", lokasi: "Lapangan & Aula", pembina: "Kesiswaan SMeKTa", ig: "@smektaofficial", ket: "Organisasi siswa & penggerak LDKS bersama TNI Brigif 16 Wira Yudha (120 siswa).", foto: "assets/img/ldks_or_lks.webp", warna: "#1a1416", altStripe: true },
 ];
@@ -511,7 +511,7 @@ export const BERITA = [
     sumber: "smkn1tanjunganom.sch.id",
     judul: "Di Usia ke-13, SMeKTa Merilis Mobil Listrik (MoLis) Hasil Karya Siswa",
     ringkas: "Dihadiri Kacabdin Nganjuk Ibu Evi Dwi Widajanti, M.Pd., menjadi bukti kompetensi lintas jurusan TKR, TBKR, dan TPFL.",
-    foto: "assets/img/molis_wa.jpg",
+    foto: "assets/img/molis_wa.webp",
   },
   {
     tag: "Kegiatan",

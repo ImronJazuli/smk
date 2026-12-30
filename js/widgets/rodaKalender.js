@@ -35,7 +35,7 @@ export function mountRodaKalender(selector = "#kalender-mount") {
         </div>
         <div>
           <span class="badge">Kalender Akademik SMeKTa</span>
-          <h2 id="kal-title" style="font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-top:12px;">${AGENDA_BULAN[0].bln} — ${AGENDA_BULAN[0].judul}</h2>
+          <h2 id="kal-title" style="font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-top:12px;">${AGENDA_BULAN[0].bln} · ${AGENDA_BULAN[0].judul}</h2>
           <p id="kal-desc" style="color:var(--on-panel-2);margin-top:10px;max-width:56ch;">${AGENDA_BULAN[0].ket}</p>
           <div class="kal-months" role="group" aria-label="Pilih bulan kalender">
             ${AGENDA_BULAN.map((m, i) => `<button class="kal-btn${i === 0 ? " is-active" : ""}" type="button" data-bln="${i}">${m.bln}</button>`).join("")}
@@ -51,7 +51,7 @@ export function mountRodaKalender(selector = "#kalender-mount") {
     active = Number(btn.dataset.bln);
     const ring = host.querySelector("#roda-ring");
     if (ring) ring.style.transform = `rotate(${-active * 30}deg)`;
-    host.querySelector("#kal-title").textContent = `${AGENDA_BULAN[active].bln} — ${AGENDA_BULAN[active].judul}`;
+    host.querySelector("#kal-title").textContent = `${AGENDA_BULAN[active].bln} · ${AGENDA_BULAN[active].judul}`;
     host.querySelector("#kal-desc").textContent = AGENDA_BULAN[active].ket;
     host.querySelectorAll("[data-bln]").forEach((b) => b.classList.toggle("is-active", b === btn));
   });

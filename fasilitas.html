@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <script>try{const t=localStorage.getItem("smekta-color-scheme")||"light";document.documentElement.dataset.theme=t==="dark"?"dusk":"light";document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
-  <title>Fasilitas &amp; Galeri — SMKN 1 Tanjunganom (SMeKTa)</title>
+  <title>Fasilitas &amp; Galeri  · SMKN 1 Tanjunganom (SMeKTa)</title>
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,7 +103,7 @@
     const render = (cat) => {
       fm.innerHTML = ITEMS.filter((x) => cat === "Semua" || x.cat === cat).map((x) => `
         <figure class="media-card">
-          <img src="${x.foto}" alt="${x.judul}" loading="lazy" data-lightbox="${x.foto}" data-caption="${x.judul} — ${x.ket}" style="cursor:zoom-in;">
+          <img src="${x.foto}" alt="${x.judul}" loading="lazy" data-lightbox="${x.foto}" data-caption="${x.judul} · ${x.ket}" style="cursor:zoom-in;">
           <div class="media-card-body">
             <span class="badge badge--soft">${x.cat}</span>
             <h3>${x.judul}</h3>

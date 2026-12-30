@@ -112,7 +112,7 @@ export function mountJurusanTabs(selector = "#jurusan-tabs-mount", { showCatalog
         <div class="jur-v2-left">
           <div class="jur-v2-arch-wrap">
             <span class="jur-v2-tape-hero">KONSENTRASI KEAHLIAN ${num} · ${j.kode}</span>
-            <div class="jur-v2-arch" data-lightbox="${j.foto}" data-caption="${j.kode} — ${j.nama}" role="button" tabindex="0" aria-label="Perbesar foto ${j.nama} (${j.lksShort})">
+            <div class="jur-v2-arch" data-lightbox="${j.foto}" data-caption="${j.kode} · ${j.nama}" role="button" tabindex="0" aria-label="Perbesar foto ${j.nama} (${j.lksShort})">
               <img src="${j.foto}" alt="Praktik ${j.nama} SMKN 1 Tanjunganom">
               <span class="jur-v2-arch-curtain jur-v2-arch-curtain--l" aria-hidden="true"></span>
               <span class="jur-v2-arch-curtain jur-v2-arch-curtain--r" aria-hidden="true"></span>
@@ -429,7 +429,7 @@ export function mountEkskulGrid(selector = "#ekskul-mount", { showHeader = true 
       const list = EKSKUL.filter((e) => e.kat === activeCat).map((e) => e.nama);
       el.textContent = `Kategori ${label} (${list.length} ekskul): ${list.join(", ")}. Klik kartu untuk membalik dan memilih favoritmu.`;
     } else {
-      el.textContent = "Ada 12 ekskul & organisasi aktif SMeKTa — tampil lengkap semua. Saring kategori atau hari, lalu klik kartu untuk membalik.";
+      el.textContent = "Ada 12 ekskul & organisasi aktif SMeKTa, tampil lengkap semua. Saring kategori atau hari, lalu klik kartu untuk membalik.";
     }
   };
 
@@ -497,7 +497,7 @@ export function mountEkskulGrid(selector = "#ekskul-mount", { showHeader = true 
         ${showHeader ? `
         <div class="ek-head-copy">
           <h2 class="ek-title">Pukul <span class="ek-hl">15.00,<span class="ek-tape" aria-hidden="true"></span></span><br>giliranmu berkarya.</h2>
-          <p class="ek-lead" id="ek-lead-copy" aria-live="polite">Ada 12 ekskul &amp; organisasi aktif SMeKTa — tampil lengkap semua. Saring kategori atau hari, lalu klik kartu untuk membalik.</p>
+          <p class="ek-lead" id="ek-lead-copy" aria-live="polite">Ada 12 ekskul &amp; organisasi aktif SMeKTa, tampil lengkap semua. Saring kategori atau hari, lalu klik kartu untuk membalik.</p>
         </div>` : `
         <div class="ek-head-copy">
           <p class="ek-lead" id="ek-lead-copy" aria-live="polite" style="margin-top:0;">Saring kategori atau hari di bawah, lalu klik kartu untuk membalik dan memilih hingga 3 ekskul favoritmu.</p>
@@ -530,7 +530,7 @@ export function mountEkskulGrid(selector = "#ekskul-mount", { showHeader = true 
         ${EKSKUL.map((e, i) => `
           <div class="ek-card-slot ek-shape--${e.shape}${i % 2 === 1 ? " is-stagger-down" : ""}" data-ek-kode="${e.kode}" data-kat="${e.kat}" data-hari="${e.hari}" style="--k:${i % 4};--row:${Math.floor(i / 4)}">
             <div class="ek-card-shadow" aria-hidden="true"></div>
-            <div class="ek-card-flip" role="button" tabindex="0" aria-pressed="false" aria-label="${e.nama} — ${e.hari} · ${e.lokasi} (klik untuk balik)">
+            <div class="ek-card-flip" role="button" tabindex="0" aria-pressed="false" aria-label="${e.nama} · ${e.hari} · ${e.lokasi} (klik untuk balik)">
               ${cardInnerFront(e)}
               <div class="ek-back ek-back--${e.shape}">
                 <div class="ek-back-panel">
@@ -612,9 +612,8 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
     <div class="molis-v2">
       <div class="molis-frame-wrap">
         <div class="molis-stage">
-          <span class="molis-zoom-hint" id="molis-zoom-hint" aria-hidden="true">Klik angka 1–4 untuk zoom 2×</span>
           <div class="molis-canvas" id="molis-canvas" style="--mz:1;">
-            <img id="molis-img" src="assets/img/molis_wa.jpg" width="1152" height="519" alt="Mobil Listrik (MoLis) karya kolaborasi siswa TKR, TPFL, dan TBKR SMKN 1 Tanjunganom">
+            <img id="molis-img" src="assets/img/molis_wa.webp" width="1152" height="519" alt="Mobil Listrik (MoLis) karya kolaborasi siswa TKR, TPFL, dan TBKR SMKN 1 Tanjunganom">
             <div class="molis-reticle" id="molis-reticle" style="left:${first.x}%;top:${first.y}%;" aria-hidden="true"></div>
             ${MOLIS_SPOTS.map((s, i) => `
               <button class="cn-pin${i === 0 ? " is-active" : ""}" type="button" data-pin="${i}" style="left:${s.x}%;top:${s.y}%;" aria-pressed="${i === 0}" aria-label="Titik fokus ${s.id} (${s.kode}): ${s.judul}">
@@ -628,11 +627,6 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
             <span class="molis-hud-chip" id="molis-hud-chip">0${first.id} / 0${MOLIS_SPOTS.length} · ${first.kode}</span>
             <strong id="molis-hud-title">${first.judul}</strong>
             <span id="molis-hud-text">${first.teks}</span>
-          </div>
-          <div class="molis-hud-nav">
-            <button type="button" class="molis-zoom-btn" id="molis-zoom-btn" data-molis-zoom aria-pressed="false">Zoom 2×</button>
-            <button type="button" class="molis-nav-btn" data-molis-dir="-1" aria-label="Titik fokus sebelumnya">←</button>
-            <button type="button" class="molis-nav-btn" data-molis-dir="1" aria-label="Titik fokus berikutnya">→</button>
           </div>
         </div>
       </div>
@@ -654,8 +648,6 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
 
   const applyCamera = (s, shouldZoom) => {
     const canvas = host.querySelector("#molis-canvas");
-    const zoomBtn = host.querySelector("#molis-zoom-btn");
-    const hint = host.querySelector("#molis-zoom-hint");
     if (!canvas) return;
     const z = shouldZoom ? ZOOM_LEVEL : 1;
     let tx = 0;
@@ -669,12 +661,6 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
     canvas.style.setProperty("--mz", String(z));
     canvas.style.transform = `translate3d(${(tx * 100).toFixed(3)}%, ${(ty * 100).toFixed(3)}%, 0) scale(${z})`;
     canvas.classList.toggle("is-zoomed", shouldZoom);
-    if (zoomBtn) {
-      zoomBtn.textContent = shouldZoom ? "Reset 1×" : "Zoom 2×";
-      zoomBtn.setAttribute("aria-pressed", String(shouldZoom));
-      zoomBtn.classList.toggle("is-zoomed", shouldZoom);
-    }
-    if (hint) hint.classList.toggle("is-hidden", shouldZoom);
   };
 
   const setActive = (idx, nextZoom = zoomed) => {
@@ -705,15 +691,6 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
   };
 
   host.addEventListener("click", (e) => {
-    if (e.target.closest("[data-molis-zoom]")) {
-      setActive(active, !zoomed);
-      return;
-    }
-    const dir = e.target.closest("[data-molis-dir]");
-    if (dir) {
-      setActive(active + Number(dir.dataset.molisDir), true);
-      return;
-    }
     const p = e.target.closest("[data-pin]");
     if (p) {
       const targetIdx = Number(p.dataset.pin);
@@ -796,7 +773,7 @@ export function mountGuruRail(selector = "#guru-mount", { showVerifiedBar = true
                 <div class="lanyard-face lanyard-front">
                   <div class="lanyard-slot" aria-hidden="true"></div>
                   <div class="${mediaClass}">
-                    <img src="${g.foto}" alt="${g.nama} — ${g.peran}" loading="lazy" style="object-position:${g.objPos};">
+                    <img src="${g.foto}" alt="${g.nama} · ${g.peran}" loading="lazy" style="object-position:${g.objPos};">
                     <span class="lanyard-status${g.is2026 ? " is-2026" : ""}">${g.badgeStatus}</span>
                   </div>
                   <div class="lanyard-caption">

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <script>try{const t=localStorage.getItem("smekta-color-scheme")||"light";document.documentElement.dataset.theme=t==="dark"?"dusk":"light";document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
-  <title>7 Konsentrasi Keahlian — SMKN 1 Tanjunganom (SMeKTa)</title>
+  <title>7 Konsentrasi Keahlian  · SMKN 1 Tanjunganom (SMeKTa)</title>
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
       <div class="wrap">
         <nav class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><span>7 Konsentrasi Keahlian</span></nav>
         <h1>Tujuh jurusan siap kerja &amp; berprestasi.</h1>
-        <p class="lead">Sesuai struktur resmi AksiBisa SMK / Kemendikdasmen: TPFL, TKR, TBKR, TJKT, DKV, BCF, dan APAT — dilengkapi bengkel nyata, TeFa industri, dan pembinaan LKS.</p>
+        <p class="lead">Sesuai struktur resmi AksiBisa SMK / Kemendikdasmen: TPFL, TKR, TBKR, TJKT, DKV, BCF, dan APAT, dilengkapi bengkel nyata, TeFa industri, dan pembinaan LKS.</p>
       </div>
     </section>
 
@@ -58,7 +58,7 @@
     document.querySelector("#jur-all-grid").innerHTML = JURUSAN.map((j) => `
       <article class="fil-card" data-reveal>
         <a class="fil-bite" href="spmb.html?j=${j.kode}" aria-label="Daftar ${j.kode}">${ic("ne")}</a>
-        <img class="jur-card-img" src="${j.foto}" alt="Praktik ${j.nama}" loading="lazy" data-lightbox="${j.foto}" data-caption="${j.kode} — ${j.nama}" style="cursor:zoom-in;">
+        <img class="jur-card-img" src="${j.foto}" alt="Praktik ${j.nama}" loading="lazy" data-lightbox="${j.foto}" data-caption="${j.kode} · ${j.nama}" style="cursor:zoom-in;">
         <span class="badge" style="background:${j.warna};color:#fff;">${j.kode}</span>
         <h3 style="font-size:1.15rem;font-weight:800;">${j.nama}</h3>
         <p style="font-size:0.88rem;color:var(--ink-2);">${j.singkat}</p>

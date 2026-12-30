@@ -19,7 +19,7 @@ export function initScrollMotions() {
   let lastY = window.scrollY;
   let scrollVel = 0;
 
-  // 2. Renda Songket v2 Real Damped Spring (k=130, d=17 — FigCraft node/2974!)
+  // 2. Renda Songket v2 Real Damped Spring (k=130, d=17 · FigCraft node/2974!)
   const songketSvg = document.querySelector(".songket-svg");
   const skKnots = songketSvg?.querySelector(".sk-knots");
   const skTeal = songketSvg?.querySelector(".sk-teal");
@@ -245,7 +245,7 @@ export function initScrollMotions() {
     c.style.setProperty("--fan-i", String(idx % 4));
   });
 
-  // 7. Denah Kampus v3.4 — DUAL WALKERS (Opsi A + Opsi B) + 10 Scroll-Linked Stops!
+  // 7. Denah Kampus v3.4 · DUAL WALKERS (Opsi A + Opsi B) + 10 Scroll-Linked Stops!
   const denahRunway = document.querySelector("#denah-runway");
   const denahPath = document.querySelector("#denah-rute");
   const pejalan = document.querySelector("#pejalan");
@@ -378,7 +378,7 @@ export function initScrollMotions() {
     btn.addEventListener("click", () => jumpToStopId(btn.dataset.jumpStop));
   });
 
-  // Set initial stop to 01 / 10 (DKV & BCF — walkers stand right at (223, 520) beside DKV door!)
+  // Set initial stop to 01 / 10 (DKV & BCF · walkers stand right at (223, 520) beside DKV door!)
   if (kampusStopsData.length) {
     applyStop(0, false);
     if (denahPath && pejalan && pathLen > 0) {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <script>try{const t=localStorage.getItem("smekta-color-scheme")||"light";document.documentElement.dataset.theme=t==="dark"?"dusk":"light";document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
-  <title>SPMB &amp; Kontak — SMKN 1 Tanjunganom (SMeKTa)</title>
+  <title>SPMB &amp; Kontak  · SMKN 1 Tanjunganom (SMeKTa)</title>
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,7 +106,7 @@
       const kontak = document.querySelector("#c-kontak").value.trim();
       const topik = document.querySelector("#c-topik").value;
       const pesan = document.querySelector("#c-pesan").value.trim();
-      const mailto = `mailto:${SEKOLAH.email}?subject=${encodeURIComponent(`[Web SMeKTa] ${topik} — ${nama}`)}&body=${encodeURIComponent(`Nama: ${nama}\nKontak: ${kontak}\n\n${pesan}`)}`;
+      const mailto = `mailto:${SEKOLAH.email}?subject=${encodeURIComponent(`[Web SMeKTa] ${topik} · ${nama}`)}&body=${encodeURIComponent(`Nama: ${nama}\nKontak: ${kontak}\n\n${pesan}`)}`;
       document.querySelector("#contact-status").textContent = "Membuka aplikasi email dengan pesan siap kirim ke smknegeri1tanjunganom@gmail.com.";
       window.location.href = mailto;
     });

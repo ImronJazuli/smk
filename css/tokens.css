@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SMKN 1 Tanjunganom (SMeKTa) — Design Tokens (Opsi A + Kain Merah-Hitam)
+   SMKN 1 Tanjunganom (SMeKTa) · Design Tokens (Opsi A + Kain Merah-Hitam)
    1:1 transferable to React / Tailwind / CSS Modules.
    ========================================================================== */
 
@@ -9,7 +9,7 @@
   :root {
     color-scheme: light;
 
-    /* Core Merah-Hitam-Emas SMeKTa — ZERO Green / Teal */
+    /* Core Merah-Hitam-Emas SMeKTa · ZERO Green / Teal */
     --dasar: #1a1416;       /* Warm obsidian charcoal */
     --daun: #8e0716;        /* Official crest crimson (secondary/hover) */
     --malam: #3a0f16;       /* Deep maroon panel */
@@ -91,7 +91,7 @@
     --ease-mirador: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Dusk / Malam Mode (Merah-Hitam-Emas Obsidian — zero green!) */
+  /* Dusk / Malam Mode (Merah-Hitam-Emas Obsidian · zero green!) */
   :root[data-theme="dusk"] {
     color-scheme: dark;
     --bg: #140b0d;

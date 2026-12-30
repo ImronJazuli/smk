@@ -49,7 +49,7 @@ export function mountKarcisSpmb(selector = "#karcis-mount") {
             <h3 style="font-size:1.55rem;font-weight:800;line-height:1.12;">${jalur.nama}</h3>
             <div class="karcis-meta">
               <div class="karcis-row"><span>Pilihan 1</span><strong>${state.pilihan[0] || "Belum dipilih"}</strong></div>
-              <div class="karcis-row"><span>Pilihan 2</span><strong>${state.pilihan[1] || "—"}</strong></div>
+              <div class="karcis-row"><span>Pilihan 2</span><strong>${state.pilihan[1] || "-"}</strong></div>
               <div class="karcis-row"><span>Berkas Siap</span><strong class="num">${done} / ${jalur.berkas.length} (${pct}%)</strong></div>
               <div class="karcis-row"><span>SPP Reguler</span><strong>Gratis (SMK Negeri)</strong></div>
             </div>

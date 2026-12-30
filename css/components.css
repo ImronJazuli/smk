@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SMKN 1 Tanjunganom (SMeKTa) — Reusable UI Components
+   SMKN 1 Tanjunganom (SMeKTa) · Reusable UI Components
    Mixes SMA Arunika × Mirador × gapura® Bali in Opsi A palette.
    ========================================================================== */
 
@@ -1861,7 +1861,7 @@
     font-size: 0.92rem;
   }
 
-  /* Denah Kampus v3.4 Sticky Scroll-Linked Section — Balanced Full-Width Proportions (1440px & 1920px!) */
+  /* Denah Kampus v3.4 Sticky Scroll-Linked Section · Balanced Full-Width Proportions (1440px & 1920px!) */
   .wrap--denah {
     width: min(100%, 1480px);
   }
@@ -1923,7 +1923,7 @@
     fill: #ff9aa6;
   }
 
-  /* Right-side asymmetric arched showcase card — fills ENTIRE right column cleanly! */
+  /* Right-side asymmetric arched showcase card · fills ENTIRE right column cleanly! */
   .kampus-showcase {
     width: 100%;
     display: grid;
