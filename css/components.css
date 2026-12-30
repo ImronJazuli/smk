@@ -2113,37 +2113,47 @@
     .kampus-dot { font-size: 0.72rem; padding: 6px 6px; }
   }
   @media (max-width: 960px) {
+    .wrap--denah { padding-inline: 10px; }
     /* KEEP sticky scroll-driven walk LIVE on phones & tablets! */
     .denah-runway { height: 290svh; }
     .denah-sticky-wrap {
       position: sticky;
       top: var(--header-h);
-      min-height: calc(100svh - var(--header-h) - 82px);
-      padding-block: 8px 10px;
+      height: calc(100svh - var(--header-h) - 78px);
+      max-height: calc(100svh - var(--header-h) - 78px);
+      padding-block: 6px 8px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      box-sizing: border-box;
     }
     .denah-map-box {
-      flex: 0 1 auto;
+      flex: 1 1 0;
+      min-height: 0;
       width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
     .denah-map-box svg {
-      width: auto;
-      max-width: min(100%, 316px);
-      max-height: clamp(220px, 42svh, 360px);
+      width: 100%;
+      height: 100%;
+      max-width: 440px;
+      max-height: none;
+      overflow: visible;
     }
     .kampus-showcase {
+      flex: 0 0 auto;
       width: 100%;
-      grid-template-columns: 118px minmax(0, 1fr);
-      gap: 10px 12px;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 8px 10px;
       align-items: center;
       background: var(--surface);
       border: 2px solid var(--dasar);
       border-radius: 16px;
-      padding: 10px;
+      padding: 8px 10px;
       box-shadow: var(--sh-sm);
     }
     :root[data-theme="dusk"] .kampus-showcase {
@@ -2155,17 +2165,17 @@
       border-radius: 42px 24px 10px 10px;
       border-width: 1.5px;
       aspect-ratio: 4 / 3.4;
-      max-height: 104px;
+      max-height: 100px;
       box-shadow: none;
     }
     .kampus-copy { gap: 4px; }
     .kampus-copy .badge { padding: 2px 8px; font-size: 0.58rem; }
-    .kampus-copy h3 { font-size: 1.12rem; line-height: 1.15; }
+    .kampus-copy h3 { font-size: 1.1rem; line-height: 1.15; }
     .kampus-copy p {
       font-size: 0.72rem;
-      line-height: 1.35;
+      line-height: 1.32;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
