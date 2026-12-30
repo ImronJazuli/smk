@@ -391,6 +391,7 @@ export function initScrollMotions() {
   const supportsViewTimeline = Boolean(window.CSS?.supports?.("(animation-timeline: view()) and (animation-range: 0% 100%)"));
   const inkEntries = inkBlocks.map((el) => ({ el, words: [...el.querySelectorAll(".iw")] }));
   const ekRoot = document.querySelector("[data-ek-root]");
+  const jurRoot = document.querySelector("[data-jur-root]");
   const ekTape = ekRoot?.querySelector(".ek-tape") || null;
   const ekHead = ekRoot?.querySelector(".ek-head") || ekRoot;
   const ekGrid = ekRoot?.querySelector("#ek-cards-grid") || null;
@@ -422,6 +423,7 @@ export function initScrollMotions() {
     ...tiraiFigs,
     ...pitaWraps,
     ekRoot,
+    jurRoot,
     ekHomeGrid,
     ...karcisCards,
     ...lanyards,
@@ -432,10 +434,16 @@ export function initScrollMotions() {
 
   if ("IntersectionObserver" in window) {
     const visIO = new IntersectionObserver((entries) => {
+      let anyEntered = false;
       for (const en of entries) {
-        if (en.isIntersecting) visible.add(en.target);
-        else visible.delete(en.target);
+        if (en.isIntersecting) {
+          visible.add(en.target);
+          anyEntered = true;
+        } else {
+          visible.delete(en.target);
+        }
       }
+      if (anyEntered) onScroll();
     }, { rootMargin: "240px 0px" });
     trackTargets.forEach((el) => visIO.observe(el));
 
@@ -481,6 +489,7 @@ export function initScrollMotions() {
       ? pitaWraps.filter((pw) => forceAll || visible.has(pw)).map((pw) => [pw, pw.getBoundingClientRect()])
       : [];
     const doEk = !reduce && ekRoot && (forceAll || visible.has(ekRoot));
+    const rJur = !reduce && jurRoot && (forceAll || visible.has(jurRoot)) ? jurRoot.getBoundingClientRect() : null;
     const rEkRoot = doEk ? ekRoot.getBoundingClientRect() : null;
     const rEkHead = doEk && ekTape && ekHead ? ekHead.getBoundingClientRect() : rEkRoot;
     const rEkRows = doEk && ekGrid ? ekRowSamples.map((s) => (s ? s.getBoundingClientRect() : null)) : [];
@@ -599,6 +608,13 @@ export function initScrollMotions() {
     if (rEkHome && ekHomeGrid) {
       const ep = clamp01((vh - rEkHome.top) / (vh * 0.55));
       ekHomeGrid.style.setProperty("--ep", ep.toFixed(3));
+    }
+
+    // E2b. Section 7 Jurusan v2 Scroll-Linked Gapura Curtain & Dome Parallax
+    if (rJur && jurRoot) {
+      const jp = clamp01((vh * 0.96 - rJur.top) / (vh * 0.62));
+      jurRoot.style.setProperty("--jur-p", jp.toFixed(3));
+      if (rJur.top < vh * 0.88) jurRoot.classList.add("is-jur-in");
     }
 
     // E3. Karcis Ticket Stand-Up

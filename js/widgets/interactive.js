@@ -47,7 +47,7 @@ export function mountJurusanTabs(selector = "#jurusan-tabs-mount", { showCatalog
   const host = document.querySelector(selector);
   if (!host) return;
   const params = new URLSearchParams(window.location.search);
-  const startCode = (params.get("j") || "TKR").toUpperCase();
+  const startCode = (params.get("j") || "TPFL").toUpperCase();
   let activeIdx = Math.max(0, JURUSAN.findIndex((j) => j.kode === startCode));
 
   const buildTiles = (j) => [
@@ -240,6 +240,11 @@ export function mountJurusanTabs(selector = "#jurusan-tabs-mount", { showCatalog
     activeIdx = (idx + JURUSAN.length) % JURUSAN.length;
     const j = JURUSAN[activeIdx];
     const num = String(activeIdx + 1).padStart(2, "0");
+    const rootEl = host.querySelector("[data-jur-root]");
+    if (rootEl) {
+      rootEl.classList.add("is-jur-in");
+      rootEl.style.setProperty("--jur-p", "1");
+    }
 
     const pill = host.querySelector("#jur-idx-pill");
     if (pill) pill.textContent = `${num} / 0${JURUSAN.length} · ${j.kode} AKTIF`;
