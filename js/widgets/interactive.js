@@ -603,14 +603,17 @@ export function mountEkskulGrid(selector = "#ekskul-mount", { showHeader = true 
 export function mountMolisSpotlight(selector = "#molis-mount") {
   const host = document.querySelector(selector);
   if (!host) return;
+  const ZOOM_LEVEL = 2.0;
   let active = 0;
+  let zoomed = false;
 
   const first = MOLIS_SPOTS[0];
   host.innerHTML = `
     <div class="molis-v2">
       <div class="molis-frame-wrap">
         <div class="molis-stage">
-          <div class="molis-canvas">
+          <span class="molis-zoom-hint" id="molis-zoom-hint" aria-hidden="true">Klik angka 1–4 untuk zoom 2×</span>
+          <div class="molis-canvas" id="molis-canvas" style="--mz:1;">
             <img id="molis-img" src="assets/img/molis_wa.jpg" width="1152" height="519" alt="Mobil Listrik (MoLis) karya kolaborasi siswa TKR, TPFL, dan TBKR SMKN 1 Tanjunganom">
             <div class="molis-reticle" id="molis-reticle" style="left:${first.x}%;top:${first.y}%;" aria-hidden="true"></div>
             ${MOLIS_SPOTS.map((s, i) => `
@@ -627,6 +630,7 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
             <span id="molis-hud-text">${first.teks}</span>
           </div>
           <div class="molis-hud-nav">
+            <button type="button" class="molis-zoom-btn" id="molis-zoom-btn" data-molis-zoom aria-pressed="false">Zoom 2×</button>
             <button type="button" class="molis-nav-btn" data-molis-dir="-1" aria-label="Titik fokus sebelumnya">←</button>
             <button type="button" class="molis-nav-btn" data-molis-dir="1" aria-label="Titik fokus berikutnya">→</button>
           </div>
@@ -648,8 +652,34 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
     </div>
   `;
 
-  const setActive = (idx) => {
+  const applyCamera = (s, shouldZoom) => {
+    const canvas = host.querySelector("#molis-canvas");
+    const zoomBtn = host.querySelector("#molis-zoom-btn");
+    const hint = host.querySelector("#molis-zoom-hint");
+    if (!canvas) return;
+    const z = shouldZoom ? ZOOM_LEVEL : 1;
+    let tx = 0;
+    let ty = 0;
+    if (shouldZoom) {
+      const px = s.x / 100;
+      const py = s.y / 100;
+      tx = Math.min(0, Math.max(1 - z, 0.5 - px * z));
+      ty = Math.min(0, Math.max(1 - z, 0.5 - py * z));
+    }
+    canvas.style.setProperty("--mz", String(z));
+    canvas.style.transform = `translate3d(${(tx * 100).toFixed(3)}%, ${(ty * 100).toFixed(3)}%, 0) scale(${z})`;
+    canvas.classList.toggle("is-zoomed", shouldZoom);
+    if (zoomBtn) {
+      zoomBtn.textContent = shouldZoom ? "Reset 1×" : "Zoom 2×";
+      zoomBtn.setAttribute("aria-pressed", String(shouldZoom));
+      zoomBtn.classList.toggle("is-zoomed", shouldZoom);
+    }
+    if (hint) hint.classList.toggle("is-hidden", shouldZoom);
+  };
+
+  const setActive = (idx, nextZoom = zoomed) => {
     active = (idx + MOLIS_SPOTS.length) % MOLIS_SPOTS.length;
+    zoomed = nextZoom;
     const s = MOLIS_SPOTS[active];
     const reticle = host.querySelector("#molis-reticle");
     const chip = host.querySelector("#molis-hud-chip");
@@ -670,16 +700,32 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
       el.classList.toggle("is-active", isAct);
       el.setAttribute("aria-pressed", String(isAct));
     });
+
+    applyCamera(s, zoomed);
   };
 
   host.addEventListener("click", (e) => {
+    if (e.target.closest("[data-molis-zoom]")) {
+      setActive(active, !zoomed);
+      return;
+    }
     const dir = e.target.closest("[data-molis-dir]");
     if (dir) {
-      setActive(active + Number(dir.dataset.molisDir));
+      setActive(active + Number(dir.dataset.molisDir), true);
       return;
     }
     const p = e.target.closest("[data-pin]");
-    if (p) setActive(Number(p.dataset.pin));
+    if (p) {
+      const targetIdx = Number(p.dataset.pin);
+      const shouldZoom = targetIdx === active ? !zoomed : true;
+      setActive(targetIdx, shouldZoom);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && zoomed) {
+      setActive(active, false);
+    }
   });
 }
 

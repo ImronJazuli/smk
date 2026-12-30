@@ -352,10 +352,33 @@
     overflow: hidden;
     background: #120b0d;
   }
+  .molis-zoom-hint {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    z-index: 6;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(24, 15, 18, 0.86);
+    border: 1px solid rgba(247, 192, 11, 0.55);
+    color: var(--mangga);
+    font-size: 0.72rem;
+    font-weight: 700;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .molis-zoom-hint.is-hidden {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
   .molis-canvas {
     position: relative;
     width: 100%;
     aspect-ratio: 1152 / 519;
+    transform-origin: 0 0;
+    transform: translate3d(0%, 0%, 0) scale(1);
+    transition: transform 0.72s var(--ease-gapura);
+    will-change: transform;
   }
   .molis-canvas img {
     display: block;
@@ -365,25 +388,26 @@
   }
   .molis-reticle {
     position: absolute;
-    width: 74px;
-    height: 74px;
+    width: 78px;
+    height: 78px;
     border-radius: 50%;
-    border: 2px dashed rgba(247, 192, 11, 0.9);
-    background: radial-gradient(circle, rgba(247, 192, 11, 0.22) 0%, transparent 72%);
-    transform: translate(-50%, -50%);
+    border: 2px dashed rgba(247, 192, 11, 0.92);
+    background: radial-gradient(circle, rgba(247, 192, 11, 0.2) 0%, transparent 72%);
+    transform: translate(-50%, -50%) scale(calc(1 / var(--mz, 1)));
     pointer-events: none;
-    transition: left 0.42s var(--ease-gapura), top 0.42s var(--ease-gapura);
+    transition: left 0.42s var(--ease-gapura), top 0.42s var(--ease-gapura), transform 0.72s var(--ease-gapura);
   }
   .molis-reticle.is-pulse {
-    animation: molisBeacon 0.55s var(--ease-pegas);
+    animation: molisBeacon 0.58s var(--ease-pegas);
   }
   @keyframes molisBeacon {
-    0% { transform: translate(-50%, -50%) scale(0.55); opacity: 0.4; }
-    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    0% { transform: translate(-50%, -50%) scale(calc(0.58 / var(--mz, 1))); opacity: 0.35; }
+    100% { transform: translate(-50%, -50%) scale(calc(1 / var(--mz, 1))); opacity: 1; }
   }
   .cn-pin {
+    --pin-s: 1;
     position: absolute;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scale(calc(var(--pin-s) / var(--mz, 1)));
     width: 34px;
     height: 34px;
     border-radius: 50%;
@@ -397,17 +421,23 @@
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     z-index: 2;
-    transition: transform 0.25s var(--ease-pegas), background-color 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.32s var(--ease-pegas), background-color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
+  }
+  .molis-canvas.is-zoomed .cn-pin:not(.is-active) {
+    opacity: 0.5;
+  }
+  .molis-canvas.is-zoomed .cn-pin:not(.is-active):hover {
+    opacity: 1;
   }
   .cn-pin:hover {
-    transform: translate(-50%, -50%) scale(1.12);
+    --pin-s: 1.12;
     z-index: 4;
   }
   .cn-pin.is-active {
+    --pin-s: 1.18;
     background: var(--mangga);
     color: var(--dasar);
     border-color: var(--dasar);
-    transform: translate(-50%, -50%) scale(1.18);
     z-index: 5;
   }
   .cn-pin-tip {
@@ -472,6 +502,29 @@
     display: flex;
     gap: 8px;
     flex-shrink: 0;
+    align-items: center;
+  }
+  .molis-zoom-btn {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(247, 192, 11, 0.55);
+    background: #2d181e;
+    color: var(--mangga);
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .molis-zoom-btn:hover,
+  .molis-zoom-btn.is-zoomed {
+    background: var(--mangga);
+    color: var(--dasar);
+    border-color: var(--dasar);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .molis-canvas, .molis-reticle, .cn-pin { transition: none; animation: none; }
   }
   .molis-nav-btn {
     width: 36px;
@@ -562,6 +615,7 @@
   @media (max-width: 600px) {
     .molis-steps { grid-template-columns: minmax(0, 1fr); }
     .cn-pin { display: none; }
+    .molis-zoom-hint { display: none; }
     .molis-reticle { width: 48px; height: 48px; }
     .molis-frame-wrap { box-shadow: none; }
   }
