@@ -675,14 +675,23 @@
     .tirai-b { right: 0; transform: translateX(calc(var(--tp, 0) * 102%)); }
 
     .pita-track {
-      display: flex; gap: 32px; width: max-content;
-      transform: translateX(calc(-10% - var(--pita, 0) * 26%));
+      display: flex; gap: 0; width: max-content;
+      transform: translate3d(calc(-160px - var(--pita, 0) * 240px), 0, 0);
+      will-change: transform;
     }
-    .pita-track--rev { transform: translateX(calc(-34% + var(--pita, 0) * 26%)); }
-    .pita-drift { display: inline-block; animation: pita-drift 28s linear infinite; }
-    .pita-track--rev .pita-drift { animation-direction: reverse; animation-duration: 34s; }
+    .pita-track--rev {
+      transform: translate3d(calc(-400px + var(--pita, 0) * 240px), 0, 0);
+    }
+    .pita-drift {
+      display: flex; align-items: center; gap: 0; width: max-content;
+      animation: pita-drift 42s linear infinite;
+      will-change: transform;
+    }
+    .pita-track--rev .pita-drift { animation-direction: reverse; animation-duration: 54s; }
+    .pita-half { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+    .pita-half span { white-space: nowrap; flex-shrink: 0; padding-right: 0.45em; }
     .pita-wrap.is-paused .pita-drift { animation-play-state: paused; }
-    @keyframes pita-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes pita-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 
     .lanyard-pendulum {
       transform-origin: 50% -18px;
@@ -954,22 +963,48 @@
     will-change: transform, opacity;
   }
 
-  /* #7 Mobil Listrik MoLis: smooth panoramic frame scale + card deck stagger */
+  /* #7 Mobil Listrik MoLis: unmistakable 3D scroll stand-up + opposing header parallax + card cascade */
+  .molis-head-copy {
+    transform: translate3d(calc((1 - var(--mol-in, 1)) * -32px), calc((1 - var(--mol-in, 1)) * 22px + (var(--mol-pass, 0.5) - 0.5) * -18px), 0);
+    will-change: transform;
+  }
+  .molis-tape {
+    transform: rotate(calc(-6deg + var(--mol-in, 1) * 4deg)) translateY(calc((1 - var(--mol-in, 1)) * -10px));
+    will-change: transform;
+  }
+  .molis-collab-pills {
+    transform: translate3d(calc((1 - var(--mol-in, 1)) * 38px), calc((1 - var(--mol-in, 1)) * 18px + (var(--mol-pass, 0.5) - 0.5) * -28px), 0);
+    will-change: transform;
+  }
   .molis-v2 .molis-frame-wrap {
-    transform: translateY(calc((1 - var(--mol-p, 1)) * 30px)) scale(calc(0.955 + var(--mol-p, 1) * 0.045));
-    opacity: calc(0.45 + var(--mol-p, 1) * 0.55);
-    transform-origin: 50% 60%;
+    transform: perspective(1200px) rotateX(calc((1 - var(--mol-in, 1)) * 11deg)) translate3d(0, calc((1 - var(--mol-in, 1)) * 72px + (var(--mol-pass, 0.5) - 0.5) * -12px), 0) scale(calc(0.84 + var(--mol-in, 1) * 0.16));
+    opacity: calc(0.32 + var(--mol-in, 1) * 0.68);
+    transform-origin: 50% 65%;
     will-change: transform, opacity;
+  }
+  .molis-v2 .molis-hud {
+    transform: translateY(calc((1 - var(--mol-in, 1)) * 24px));
+    will-change: transform;
   }
   .molis-v2 .molis-step {
     opacity: 1;
-    transform: translateY(0);
-    transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.52s var(--ease-gapura), opacity 0.48s var(--ease-lembut);
+    translate: 0 0;
+    scale: 1;
+    transform: perspective(900px) rotateX(0deg);
+    transition: border-color 0.22s ease, background-color 0.22s ease, translate 0.58s var(--ease-gapura), scale 0.58s var(--ease-gapura), transform 0.58s var(--ease-gapura), opacity 0.5s var(--ease-lembut);
   }
-  .js-ready .molis-v2:not(.is-mol-in) .molis-step { opacity: 0; transform: translateY(22px); }
-  .molis-v2.is-mol-in .molis-step:nth-child(2) { transition-delay: 65ms; }
-  .molis-v2.is-mol-in .molis-step:nth-child(3) { transition-delay: 130ms; }
-  .molis-v2.is-mol-in .molis-step:nth-child(4) { transition-delay: 195ms; }
+  .js-ready .molis-v2:not(.is-mol-in) .molis-step {
+    opacity: 0;
+    translate: 0 42px;
+    scale: 0.94;
+    transform: perspective(900px) rotateX(14deg);
+  }
+  .molis-v2.is-mol-in .molis-step:hover {
+    translate: 0 -3px;
+  }
+  .molis-v2.is-mol-in .molis-step:nth-child(2) { transition-delay: 80ms; }
+  .molis-v2.is-mol-in .molis-step:nth-child(3) { transition-delay: 160ms; }
+  .molis-v2.is-mol-in .molis-step:nth-child(4) { transition-delay: 240ms; }
 
   /* #9 Kalender Akademik Roda SVG: subtle scroll-linked wheel drift & panel rise */
   .kal-panel {
@@ -1066,10 +1101,13 @@
     .ek-card-flip { transition-duration: 0.01ms !important; }
     .hero-real-tree, .hero-flag-cloth-wrap, .hero-flag-cloth, .hero-petal, .facade-cloud--1, .facade-cloud--2 { animation: none !important; }
     .hero-petals { display: none; }
-    .helai-daftar, .molis-v2 .molis-frame-wrap, .kal-panel, .kal-wheel,
+    .helai-daftar, .molis-head-copy, .molis-tape, .molis-collab-pills,
+    .molis-v2 .molis-frame-wrap, .molis-v2 .molis-hud, .kal-panel, .kal-wheel,
     .js-ready .janji-list:not(.is-in) .janji-check,
     .js-ready .molis-v2:not(.is-mol-in) .molis-step,
-    .js-ready .accordion:not(.is-faq-in) details { opacity: 1 !important; transform: none !important; }
+    .js-ready .accordion:not(.is-faq-in) details { opacity: 1 !important; transform: none !important; translate: none !important; scale: 1 !important; }
+    .pita-drift { animation: none !important; transform: none !important; }
+    .pita-track, .pita-track--rev { transform: none !important; }
     [data-ink] .iw { opacity: 1; }
   }
 }

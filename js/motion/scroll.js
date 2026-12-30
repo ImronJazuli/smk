@@ -8,7 +8,7 @@
  *    Hide-on-scroll header
  *  - Mirador: Smooth photo parallax ([data-parallax])
  */
-import { KAMPUS_STOPS } from "../data/smekta.js?v=11";
+import { KAMPUS_STOPS } from "../data/smekta.js?v=12";
 
 export function initScrollMotions() {
   document.documentElement.classList.add("js-ready");
@@ -415,6 +415,7 @@ export function initScrollMotions() {
   const jurRoot = document.querySelector("[data-jur-root]");
   const kainBolt = document.querySelector(".helai-daftar");
   const molisV2 = document.querySelector(".molis-v2");
+  const molisSec = molisV2?.closest("section") || molisV2;
   const kalPanel = document.querySelector(".kal-panel");
   const faqAcc = document.querySelector(".accordion");
 
@@ -472,7 +473,7 @@ export function initScrollMotions() {
     ekRoot,
     jurRoot,
     kainBolt,
-    molisV2,
+    molisSec,
     kalPanel,
     faqAcc,
     ekHomeGrid,
@@ -542,7 +543,7 @@ export function initScrollMotions() {
     const doEk = !reduce && ekRoot && (forceAll || visible.has(ekRoot));
     const rJur = !reduce && jurRoot && (forceAll || visible.has(jurRoot)) ? jurRoot.getBoundingClientRect() : null;
     const rKain = !reduce && kainBolt && (forceAll || visible.has(kainBolt)) ? kainBolt.getBoundingClientRect() : null;
-    const rMol = !reduce && molisV2 && (forceAll || visible.has(molisV2)) ? molisV2.getBoundingClientRect() : null;
+    const rMol = !reduce && molisSec && (forceAll || visible.has(molisSec)) ? molisSec.getBoundingClientRect() : null;
     const rKal = !reduce && kalPanel && (forceAll || visible.has(kalPanel)) ? kalPanel.getBoundingClientRect() : null;
     const rFaq = !reduce && faqAcc && (forceAll || visible.has(faqAcc)) ? faqAcc.getBoundingClientRect() : null;
     const rEkRoot = doEk ? ekRoot.getBoundingClientRect() : null;
@@ -681,11 +682,16 @@ export function initScrollMotions() {
       kainBolt.style.setProperty("--kain-p", kp.toFixed(3));
     }
 
-    // E2d. MoLis Panoramic Frame Unbox + 4-Card Stagger
-    if (rMol && molisV2) {
-      const mp = clamp01((vh * 0.96 - rMol.top) / (vh * 0.54));
-      molisV2.style.setProperty("--mol-p", mp.toFixed(3));
-      if (rMol.top < vh * 0.86) molisV2.classList.add("is-mol-in");
+    // E2d. MoLis Panoramic Frame 3D Unbox + Header Parallax + 4-Card Stagger
+    if (rMol && molisSec) {
+      const mIn = clamp01((vh * 1.06 - rMol.top) / (vh * 0.88));
+      const mPass = clamp01((vh - rMol.top) / (vh + rMol.height));
+      molisSec.style.setProperty("--mol-in", mIn.toFixed(3));
+      molisSec.style.setProperty("--mol-pass", mPass.toFixed(3));
+      if (molisV2) {
+        molisV2.style.setProperty("--mol-p", mIn.toFixed(3));
+        if (rMol.top < vh * 0.72) molisV2.classList.add("is-mol-in");
+      }
     }
 
     // E2e. Kalender Roda SVG Scroll Drift (--kal-p)

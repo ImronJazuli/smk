@@ -6,8 +6,8 @@
  * - MoLis Spotlight Pins (gapura® Bali .cn-bab)
  * - Lightbox Gallery (<dialog>)
  */
-import { EMPAT_KAIN, JURUSAN, EKSKUL, MOLIS_SPOTS, GURU_FOTO, PIMPINAN_TERVERIFIKASI } from "../data/smekta.js?v=11";
-import { ic } from "./chrome.js?v=10";
+import { EMPAT_KAIN, JURUSAN, EKSKUL, MOLIS_SPOTS, GURU_FOTO, PIMPINAN_TERVERIFIKASI } from "../data/smekta.js?v=12";
+import { ic } from "./chrome.js?v=11";
 
 export function mountHelaiKain(selector = "#helai-mount") {
   const host = document.querySelector(selector);

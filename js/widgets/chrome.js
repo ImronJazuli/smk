@@ -2,7 +2,7 @@
  * Shared Site Chrome (Header Songket, Mobile Dock + Bottom Sheet, Footer Hatched Wordmark)
  * 1:1 equivalent to React <SiteHeader />, <MobileDock />, and <SiteFooter />.
  */
-import { SEKOLAH } from "../data/smekta.js?v=11";
+import { SEKOLAH } from "../data/smekta.js?v=12";
 
 const NAV_ITEMS = [
   { id: "beranda", label: "Beranda", href: "index.html", sub: "Halaman utama", icon: "rumah" },

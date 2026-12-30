@@ -257,33 +257,39 @@
   .pita-wrap {
     position: relative;
     overflow: hidden;
-    padding-block: 10px;
+    padding-block: 18px 28px;
   }
   .pita {
+    position: relative;
     overflow: hidden;
-    padding-block: 12px;
+    padding-block: 13px;
     font-weight: 800;
-    font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+    font-size: clamp(0.95rem, 1.55vw, 1.2rem);
     letter-spacing: 0.04em;
     border-block: 2px solid var(--dasar);
   }
   .pita--gold {
+    z-index: 2;
     background: var(--mangga);
     color: var(--dasar);
-    transform: rotate(-1.2deg);
-    margin-inline: -16px;
+    transform: rotate(-0.55deg);
+    margin-inline: -24px;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.24);
   }
   .pita--dark {
+    z-index: 1;
     background: var(--dasar);
     color: var(--mangga);
-    transform: rotate(1deg);
-    margin-top: 4px;
-    margin-inline: -16px;
+    transform: rotate(0.55deg);
+    margin-top: 16px;
+    margin-inline: -24px;
   }
   .pita-ctrl {
+    position: relative;
+    z-index: 3;
     display: block;
-    margin: 0 clamp(16px, 3vw, 48px) 10px auto;
-    padding: 6px 14px;
+    margin: 0 clamp(16px, 3vw, 48px) 22px auto;
+    padding: 6px 15px;
     border-radius: var(--r-pill);
     background: var(--panel);
     color: var(--mangga);
@@ -291,6 +297,11 @@
     font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
+    box-shadow: var(--sh-sm);
+  }
+  .pita-ctrl:hover {
+    background: var(--mangga);
+    color: var(--dasar);
   }
 
   /* ---------- Spotlight MoLis v2 (Panoramic 1152/519 + Locked Radar Pins + 4-Col Deck) ---------- */
@@ -300,9 +311,16 @@
     align-items: flex-end;
     gap: 24px;
     flex-wrap: wrap;
-    margin-bottom: 24px;
+    margin-bottom: 30px;
   }
-  .molis-head-copy { max-width: 620px; }
+  .molis-head-copy { max-width: 720px; }
+  .molis-head-copy h2 {
+    font-size: clamp(2.15rem, 3.9vw, 3.15rem);
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+  }
   .molis-tape {
     display: inline-block;
     padding: 5px 12px;
@@ -315,7 +333,7 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     transform: rotate(-2deg);
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
   .molis-collab-pills {
     display: flex;

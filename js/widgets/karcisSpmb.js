@@ -2,7 +2,7 @@
  * Karcis Simulator Jalur SPMB Jatim 2026 (gapura® Bali .karcis + Arunika Berkas Checklist)
  * Pengganti Slip Biaya karena SMKN 1 Tanjunganom adalah SMK Negeri bebas SPP reguler.
  */
-import { SPMB_JALUR, JURUSAN, SEKOLAH } from "../data/smekta.js?v=11";
+import { SPMB_JALUR, JURUSAN, SEKOLAH } from "../data/smekta.js?v=12";
 
 export function mountKarcisSpmb(selector = "#karcis-mount") {
   const host = document.querySelector(selector);
