@@ -6,13 +6,13 @@
  * - MoLis Spotlight Pins (gapura® Bali .cn-bab)
  * - Lightbox Gallery (<dialog>)
  */
-import { EMPAT_KAIN, JURUSAN, EKSKUL, MOLIS_SPOTS, GURU_FOTO, PIMPINAN_TERVERIFIKASI } from "../data/smekta.js?v=10";
-import { ic } from "./chrome.js?v=9";
+import { EMPAT_KAIN, JURUSAN, EKSKUL, MOLIS_SPOTS, GURU_FOTO, PIMPINAN_TERVERIFIKASI } from "../data/smekta.js?v=11";
+import { ic } from "./chrome.js?v=10";
 
 export function mountHelaiKain(selector = "#helai-mount") {
   const host = document.querySelector(selector);
   if (!host) return;
-  host.innerHTML = `<div class="helai-daftar" role="tablist" aria-label="Empat kain identitas SMeKTa">
+  host.innerHTML = `<div class="helai-daftar" role="group" aria-label="Empat kain identitas SMeKTa">
     ${EMPAT_KAIN.map(
       (k, i) => `
       <article class="helai-item${i === 0 ? " is-open" : ""}" data-helai="${i}">
@@ -112,7 +112,7 @@ export function mountJurusanTabs(selector = "#jurusan-tabs-mount", { showCatalog
         <div class="jur-v2-left">
           <div class="jur-v2-arch-wrap">
             <span class="jur-v2-tape-hero">KONSENTRASI KEAHLIAN ${num} · ${j.kode}</span>
-            <div class="jur-v2-arch" data-lightbox="${j.foto}" data-caption="${j.kode} — ${j.nama}" role="button" tabindex="0" aria-label="Perbesar foto ${j.nama}">
+            <div class="jur-v2-arch" data-lightbox="${j.foto}" data-caption="${j.kode} — ${j.nama}" role="button" tabindex="0" aria-label="Perbesar foto ${j.nama} (${j.lksShort})">
               <img src="${j.foto}" alt="Praktik ${j.nama} SMKN 1 Tanjunganom">
               <span class="jur-v2-arch-curtain jur-v2-arch-curtain--l" aria-hidden="true"></span>
               <span class="jur-v2-arch-curtain jur-v2-arch-curtain--r" aria-hidden="true"></span>
@@ -262,8 +262,7 @@ export function mountJurusanTabs(selector = "#jurusan-tabs-mount", { showCatalog
     if (mount) {
       mount.innerHTML = renderStageInner(activeIdx);
       mount.classList.remove("is-swapping");
-      void mount.offsetWidth;
-      mount.classList.add("is-swapping");
+      requestAnimationFrame(() => mount.classList.add("is-swapping"));
     }
   };
 
@@ -531,7 +530,7 @@ export function mountEkskulGrid(selector = "#ekskul-mount", { showHeader = true 
         ${EKSKUL.map((e, i) => `
           <div class="ek-card-slot ek-shape--${e.shape}${i % 2 === 1 ? " is-stagger-down" : ""}" data-ek-kode="${e.kode}" data-kat="${e.kat}" data-hari="${e.hari}" style="--k:${i % 4};--row:${Math.floor(i / 4)}">
             <div class="ek-card-shadow" aria-hidden="true"></div>
-            <div class="ek-card-flip" role="button" tabindex="0" aria-pressed="false" aria-label="Balik kartu ${e.nama}">
+            <div class="ek-card-flip" role="button" tabindex="0" aria-pressed="false" aria-label="${e.nama} — ${e.hari} · ${e.lokasi} (klik untuk balik)">
               ${cardInnerFront(e)}
               <div class="ek-back ek-back--${e.shape}">
                 <div class="ek-back-panel">
@@ -660,8 +659,7 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
       reticle.style.left = `${s.x}%`;
       reticle.style.top = `${s.y}%`;
       reticle.classList.remove("is-pulse");
-      void reticle.offsetWidth;
-      reticle.classList.add("is-pulse");
+      requestAnimationFrame(() => reticle.classList.add("is-pulse"));
     }
     if (chip) chip.textContent = `0${s.id} / 0${MOLIS_SPOTS.length} · ${s.kode}`;
     if (title) title.textContent = s.judul;

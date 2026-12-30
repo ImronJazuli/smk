@@ -52,7 +52,6 @@
     opacity: 0.055;
     transform: translateY(calc((var(--bp, 0.5) - 0.5) * 140px));
     pointer-events: none;
-    will-change: transform;
   }
   .has-batik--dark::before {
     opacity: 0.14;

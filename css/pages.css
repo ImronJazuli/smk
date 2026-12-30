@@ -561,9 +561,8 @@
   }
   @media (max-width: 600px) {
     .molis-steps { grid-template-columns: minmax(0, 1fr); }
-    .cn-pin { width: 26px; height: 26px; font-size: 0.72rem; border-width: 2px; }
-    .cn-pin-tip { display: none; }
-    .molis-reticle { width: 52px; height: 52px; }
+    .cn-pin { display: none; }
+    .molis-reticle { width: 48px; height: 48px; }
     .molis-frame-wrap { box-shadow: none; }
   }
 

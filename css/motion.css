@@ -189,15 +189,12 @@
      At 0% the 1280x853 photo fits inside ~330x310px = 3.7x Retina SUPERSAMPLED SHARP (zero blurry nose crop!). */
   .hero-masuk {
     position: absolute;
-    top: var(--m-t, 58%);
-    right: var(--m-r, 38%);
-    bottom: var(--m-b, 5%);
-    left: var(--m-l, 38%);
+    inset: 0;
     z-index: 12;
     pointer-events: none;
     overflow: hidden;
-    border-radius: var(--m-rad, 170px) var(--m-rad, 170px) 0 0;
-    will-change: top, right, bottom, left, border-radius;
+    clip-path: inset(var(--m-t, 58%) var(--m-r, 38%) var(--m-b, 5%) var(--m-l, 38%) round var(--m-rad, 170px) var(--m-rad, 170px) 0 0);
+    will-change: clip-path;
   }
   .hero-masuk img {
     width: 100%;
@@ -269,6 +266,7 @@
     color: #faf7f0;
     box-shadow: 0 3px 10px -2px rgb(26 20 22 / 0.25);
     white-space: nowrap;
+    opacity: max(0, calc(1 - var(--m-maju, 0) * 3.8));
   }
   .hero-arch-label--gold { background: #f7c00b; color: #1a1416; }
   .hero-arch-label--maroon { background: #8e0716; color: #faf7f0; }
@@ -347,7 +345,7 @@
     z-index: 6;
     pointer-events: none;
     background: linear-gradient(115deg, transparent 36%, rgb(255 255 255 / 0.14) 49%, transparent 62%);
-    background-size: 240% 100%;
+    transform: translateX(-110%);
   }
 
   /* 3. Renda Songket v3 Header Spring SVG (Merah-Hitam-Emas!) */
@@ -450,8 +448,8 @@
   @media (prefers-reduced-motion: no-preference) {
     .hero-glint { animation: glint-sweep 7.5s ease-in-out infinite; }
     @keyframes glint-sweep {
-      0% { background-position: 180% 0; }
-      45%, 100% { background-position: -80% 0; }
+      0% { transform: translateX(-110%); }
+      45%, 100% { transform: translateX(110%); }
     }
     .hero-cross { animation: nafas-cross 4.8s ease-in-out infinite; }
     @keyframes nafas-cross {
@@ -492,18 +490,15 @@
 
     .surat-kepsek {
       transform: rotate(calc(-8.5deg + var(--sp, 1) * 7.7deg)) translateY(calc((1 - var(--sp, 1)) * 22px));
-      will-change: transform;
     }
     /* Arunika jepit: Kepsek portrait pins onto the letter slightly after it lands! */
     .surat-sig img {
       transform: translate(calc((1 - var(--jp, 1)) * 32px), calc((1 - var(--jp, 1)) * -18px)) rotate(calc((1 - var(--jp, 1)) * 18deg));
-      will-change: transform;
     }
     /* Arunika berdiri: Closing night signboard stands upright on scroll! */
     .night-strip-copy {
       transform-origin: 50% 130%;
       transform: perspective(1200px) rotateX(calc((1 - min(1, var(--np, 1) * 1.65)) * -42deg));
-      will-change: transform;
     }
 
     .js-ready .janji-check {
@@ -535,20 +530,17 @@
       translate: calc((1.5 - var(--k, 0)) * (1 - var(--ep, 1)) * 32%) calc((1 - var(--ep, 1)) * 22%);
       rotate: calc((var(--k, 0) - 1.5) * (1 - var(--ep, 1)) * 9deg);
       scale: calc(0.86 + var(--ep, 1) * 0.14);
-      will-change: translate, rotate, scale;
     }
 
     .ekskul-grid .flip-card {
       translate: calc((var(--fan-i, 0) - 1.5) * (1 - var(--ep, 1)) * 22px) calc((1 - var(--ep, 1)) * 34px);
       rotate: calc((var(--fan-i, 0) - 1.5) * (1 - var(--ep, 1)) * 4.5deg);
       scale: calc(0.88 + var(--ep, 1) * 0.12);
-      will-change: translate, rotate, scale;
     }
 
     .karcis {
       transform-origin: center bottom;
       transform: perspective(1200px) rotateX(calc((1 - var(--kp, 1)) * 26deg)) translateY(calc((1 - var(--kp, 1)) * 44px));
-      will-change: transform;
     }
 
     /* Denah Showcase Card subtle settle transition */
@@ -560,11 +552,10 @@
 
     .night-shutter {
       transform: scaleX(calc(0.14 + min(1, max(0, (var(--np, 0) - var(--wi, 0) * 0.08) * 1.9)) * 0.86));
-      will-change: transform;
     }
 
     .momen-fig { position: relative; overflow: hidden; }
-    .tirai { position: absolute; top: 0; bottom: 0; width: 50%; pointer-events: none; will-change: transform; }
+    .tirai { position: absolute; top: 0; bottom: 0; width: 50%; pointer-events: none; }
     .tirai::after {
       content: ""; position: absolute; inset: 0;
       background: linear-gradient(90deg, rgb(0 0 0 / 0.28), transparent 22%, rgb(255 255 255 / 0.14) 50%, transparent 78%, rgb(0 0 0 / 0.28));
@@ -575,7 +566,6 @@
     .pita-track {
       display: flex; gap: 32px; width: max-content;
       transform: translateX(calc(-10% - var(--pita, 0) * 26%));
-      will-change: transform;
     }
     .pita-track--rev { transform: translateX(calc(-34% + var(--pita, 0) * 26%)); }
     .pita-drift { display: inline-block; animation: pita-drift 28s linear infinite; }
@@ -588,7 +578,6 @@
       transform: rotate(calc(var(--swing, 0) * 0.36deg));
       animation: lanyard-breeze 6.4s ease-in-out infinite;
       animation-delay: calc(var(--i, 0) * -1.35s);
-      will-change: transform;
     }
     .lanyard-pendulum:hover,
     .lanyard-pendulum:focus-within,
@@ -602,16 +591,19 @@
       transform: rotate(calc(var(--swing, 0) * 1deg));
       animation: lanyard-breeze 5.6s ease-in-out infinite;
       animation-delay: calc(var(--i, 0) * -1.4s);
-      will-change: transform;
     }
     @keyframes lanyard-breeze { 0%, 100% { rotate: -1.1deg; } 50% { rotate: 1.1deg; } }
 
     .cn-pin::after {
       content: ""; position: absolute; inset: -4px; border-radius: 50%;
-      box-shadow: 0 0 0 0 rgb(247 192 11 / 0.78);
+      border: 2.5px solid rgb(247 192 11 / 0.82);
+      pointer-events: none;
       animation: cs-pulse 2s ease-out infinite;
     }
-    @keyframes cs-pulse { 70% { box-shadow: 0 0 0 14px rgb(247 192 11 / 0); } 100% { box-shadow: 0 0 0 0 rgb(247 192 11 / 0); } }
+    @keyframes cs-pulse {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70%, 100% { transform: scale(1.68); opacity: 0; }
+    }
 
     .karcis-stub .is-sobek > * { animation: sobek 0.5s var(--ease-lembut) both; }
     .karcis-stub .is-sobek > *:nth-child(2) { animation-delay: 50ms; }
@@ -652,6 +644,13 @@
       transform-origin: 130px 130px;
       transition: transform 0.85s var(--ease-gapura);
     }
+  }
+
+  [data-offscreen],
+  [data-offscreen] *,
+  [data-offscreen] *::before,
+  [data-offscreen] *::after {
+    animation-play-state: paused !important;
   }
 
   /* Responsive Hero Arches (mobile 390px -> clean static fallback with photo inside arch!) */

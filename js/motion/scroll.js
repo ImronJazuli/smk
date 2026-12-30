@@ -8,7 +8,7 @@
  *    Hide-on-scroll header
  *  - Mirador: Smooth photo parallax ([data-parallax])
  */
-import { KAMPUS_STOPS } from "../data/smekta.js?v=8";
+import { KAMPUS_STOPS } from "../data/smekta.js?v=11";
 
 export function initScrollMotions() {
   document.documentElement.classList.add("js-ready");
@@ -51,13 +51,24 @@ export function initScrollMotions() {
   const ptrSpring = makeSpring(window.innerWidth * 0.5, 130, 17);
   const swaySpring = makeSpring(0, 90, 12);
 
-  const getNavCenterX = (el) => {
-    if (!el || !songketSvg || el.offsetParent === null) return (songketSvg?.clientWidth || window.innerWidth) * 0.5;
-    const r = el.getBoundingClientRect();
+  const navCenterCache = new WeakMap();
+  let songketWidth = songketSvg?.clientWidth || window.innerWidth;
+  const measureNavCenters = () => {
+    if (!songketSvg) return;
+    songketWidth = songketSvg.clientWidth || window.innerWidth;
     const sr = songketSvg.getBoundingClientRect();
-    return r.left + r.width / 2 - sr.left;
+    navLinks.forEach((lk) => {
+      if (lk.offsetParent === null) return;
+      const r = lk.getBoundingClientRect();
+      navCenterCache.set(lk, r.left + r.width / 2 - sr.left);
+    });
   };
-
+  const getNavCenterX = (el) => {
+    if (!el || !songketSvg) return songketWidth * 0.5;
+    return navCenterCache.get(el) ?? songketWidth * 0.5;
+  };
+  measureNavCenters();
+  if (document.fonts?.ready) document.fonts.ready.then(measureNavCenters);
   if (activeNav) ptrSpring.x = ptrSpring.target = getNavCenterX(activeNav);
   navLinks.forEach((lk) => {
     lk.addEventListener("pointerenter", () => { hoveredNav = lk; kickLoop(); });
@@ -66,13 +77,22 @@ export function initScrollMotions() {
     lk.addEventListener("blur", () => { hoveredNav = null; kickLoop(); });
   });
 
-  const drawSongket = () => {
+  let lastSongketPtr = -999;
+  let lastSongketSway = -999;
+  let lastSongketW = -1;
+  const drawSongket = (force = false) => {
     if (!songketSvg || !skTeal) return;
-    const w = songketSvg.clientWidth || 1200;
-    const step = 36;
-    const n = Math.ceil(w / step);
+    const w = songketWidth || 1200;
     const ptr = ptrSpring.x;
     const sway = Math.max(-14, Math.min(14, swaySpring.x));
+    if (!force && w === lastSongketW && Math.abs(ptr - lastSongketPtr) < 0.08 && Math.abs(sway - lastSongketSway) < 0.08) {
+      return;
+    }
+    lastSongketW = w;
+    lastSongketPtr = ptr;
+    lastSongketSway = sway;
+    const step = 36;
+    const n = Math.ceil(w / step);
 
     let dKnots = "";
     let dTeal = "";
@@ -305,14 +325,23 @@ export function initScrollMotions() {
     if (kampusTitle) kampusTitle.textContent = st.judul;
     if (kampusDesc) kampusDesc.textContent = st.teks;
     if (kampusFrame) {
-      kampusFrame.innerHTML = st.foto === "__KANTIN__"
-        ? kantinSvgMarkup
-        : `<img src="${st.foto}" alt="${escapeHtml(st.alt)}" loading="lazy">`;
+      if (st.foto === "__KANTIN__") {
+        kampusFrame.innerHTML = kantinSvgMarkup;
+      } else {
+        let imgEl = kampusFrame.querySelector("img");
+        if (!imgEl) {
+          kampusFrame.innerHTML = "";
+          imgEl = document.createElement("img");
+          imgEl.decoding = "async";
+          kampusFrame.appendChild(imgEl);
+        }
+        if (imgEl.getAttribute("src") !== st.foto) imgEl.src = st.foto;
+        imgEl.alt = st.alt;
+      }
     }
     if (animate && kampusCard && !reduce) {
       kampusCard.classList.remove("kampus-card-anim");
-      void kampusCard.offsetWidth;
-      kampusCard.classList.add("kampus-card-anim");
+      requestAnimationFrame(() => kampusCard.classList.add("kampus-card-anim"));
     }
     if (pejalan && pathLen > 0) {
       const pt = denahPath.getPointAtLength(stopLengths[clamped]);
@@ -358,14 +387,125 @@ export function initScrollMotions() {
     }
   }
 
-  const updateScrollScenes = () => {
+  // Pre-cache DOM lists, dimensions, and IntersectionObserver visibility set (zero per-frame querying/thrashing!)
+  const supportsViewTimeline = Boolean(window.CSS?.supports?.("(animation-timeline: view()) and (animation-range: 0% 100%)"));
+  const inkEntries = inkBlocks.map((el) => ({ el, words: [...el.querySelectorAll(".iw")] }));
+  const ekRoot = document.querySelector("[data-ek-root]");
+  const ekTape = ekRoot?.querySelector(".ek-tape") || null;
+  const ekHead = ekRoot?.querySelector(".ek-head") || ekRoot;
+  const ekGrid = ekRoot?.querySelector("#ek-cards-grid") || null;
+  const ekCards = ekGrid ? [...ekGrid.querySelectorAll(".ek-card-slot")].map((el) => ({
+    el,
+    row: Number(el.style.getPropertyValue("--row") || 0),
+  })) : [];
+  const ekRowSamples = [0, 1, 2].map((ri) => ekGrid?.querySelector(`.ek-card-slot[style*="--row:${ri}"]`) || null);
+  const ekHomeGrid = ekskulSec?.querySelector(".ekskul-grid") || null;
+  const ekHomeCards = ekHomeGrid ? [...ekHomeGrid.querySelectorAll(".flip-card")] : [];
+  ekHomeCards.forEach((c, idx) => c.style.setProperty("--fan-i", String(idx % 4)));
+
+  let headerH = header?.offsetHeight || 74;
+  let heroScrollable = heroTrack ? Math.max(1, heroTrack.offsetHeight - window.innerHeight) : 1;
+  let denahSpan = denahRunway ? Math.max(400, denahRunway.offsetHeight - (window.innerHeight - headerH)) : 400;
+  const measureDims = () => {
+    headerH = header?.offsetHeight || 74;
+    if (heroTrack) heroScrollable = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
+    if (denahRunway) denahSpan = Math.max(400, denahRunway.offsetHeight - (window.innerHeight - headerH));
+  };
+
+  // Visibility tracker: only scroll-scrub elements near/in viewport
+  const visible = new Set();
+  const trackTargets = [
+    heroTrack,
+    ...(!supportsViewTimeline ? batikSections : []),
+    ...inkBlocks,
+    ...suratList,
+    ...tiraiFigs,
+    ...pitaWraps,
+    ekRoot,
+    ekHomeGrid,
+    ...karcisCards,
+    ...lanyards,
+    ...parallaxImgs.map((img) => img.parentElement),
+    denahRunway,
+    nightStrip,
+  ].filter(Boolean);
+
+  if ("IntersectionObserver" in window) {
+    const visIO = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (en.isIntersecting) visible.add(en.target);
+        else visible.delete(en.target);
+      }
+    }, { rootMargin: "240px 0px" });
+    trackTargets.forEach((el) => visIO.observe(el));
+
+    // Pause continuous infinite CSS animations when far offscreen (saves CPU/GPU!)
+    const animTargets = [
+      document.querySelector(".hero-sticky"),
+      ...pitaWraps,
+      ...document.querySelectorAll(".lanyard-pendulum"),
+      document.querySelector(".molis-canvas"),
+    ].filter(Boolean);
+    const animIO = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        en.target.toggleAttribute("data-offscreen", !en.isIntersecting);
+      }
+    }, { rootMargin: "120px 0px" });
+    animTargets.forEach((el) => animIO.observe(el));
+  } else {
+    trackTargets.forEach((el) => visible.add(el));
+  }
+
+  const updateScrollScenes = (forceAll = false) => {
+    // ===== PHASE 1: ALL LAYOUT READS (zero style writes here!) =====
     const vh = window.innerHeight;
+    const vw = window.innerWidth;
     const y = window.scrollY;
     scrollVel = y - lastY;
+    lastY = y;
+
+    const rHero = !reduce && heroTrack && (forceAll || visible.has(heroTrack)) ? heroTrack.getBoundingClientRect() : null;
+    const batikReads = !reduce && !supportsViewTimeline
+      ? batikSections.filter((bs) => forceAll || visible.has(bs)).map((bs) => [bs, bs.getBoundingClientRect()])
+      : [];
+    const inkReads = !reduce
+      ? inkEntries.filter((e) => forceAll || visible.has(e.el)).map((e) => [e, e.el.getBoundingClientRect()])
+      : [];
+    const suratReads = !reduce
+      ? suratList.filter((s) => forceAll || visible.has(s)).map((s) => [s, s.getBoundingClientRect()])
+      : [];
+    const tiraiReads = !reduce
+      ? tiraiFigs.filter((mf) => forceAll || visible.has(mf)).map((mf) => [mf, mf.getBoundingClientRect()])
+      : [];
+    const pitaReads = !reduce
+      ? pitaWraps.filter((pw) => forceAll || visible.has(pw)).map((pw) => [pw, pw.getBoundingClientRect()])
+      : [];
+    const doEk = !reduce && ekRoot && (forceAll || visible.has(ekRoot));
+    const rEkRoot = doEk ? ekRoot.getBoundingClientRect() : null;
+    const rEkHead = doEk && ekTape && ekHead ? ekHead.getBoundingClientRect() : rEkRoot;
+    const rEkRows = doEk && ekGrid ? ekRowSamples.map((s) => (s ? s.getBoundingClientRect() : null)) : [];
+    const rEkHome = !reduce && ekHomeGrid && (forceAll || visible.has(ekHomeGrid)) ? ekHomeGrid.getBoundingClientRect() : null;
+    const karcisReads = !reduce
+      ? karcisCards.filter((kc) => forceAll || visible.has(kc)).map((kc) => [kc, kc.getBoundingClientRect()])
+      : [];
+    const lanyardReads = [];
+    if (!reduce) {
+      for (let i = 0; i < lanyards.length; i++) {
+        const c = lanyards[i];
+        if (forceAll || visible.has(c)) lanyardReads.push([c, c.getBoundingClientRect(), i]);
+      }
+    }
+    const parallaxReads = !reduce
+      ? parallaxImgs.filter((img) => img.parentElement && (forceAll || visible.has(img.parentElement))).map((img) => [img, img.parentElement.getBoundingClientRect()])
+      : [];
+    const doDenah = !reduce && denahRunway && denahPath && pejalan && pathLen > 0 && vw > 960 && (forceAll || visible.has(denahRunway));
+    const rDenah = doDenah ? denahRunway.getBoundingClientRect() : null;
+    const rNight = !reduce && nightStrip && (forceAll || visible.has(nightStrip)) ? nightStrip.getBoundingClientRect() : null;
+
+    // ===== PHASE 2: ALL DOM WRITES (zero layout reads after this line!) =====
     if (header) {
       header.classList.toggle("is-scrolled", y > 20);
-      // Keep header & Renda Songket v2 lace visible on desktop (like SMA Arunika!) so spring sway shines
-      if (window.innerWidth <= 1080) {
+      if (vw <= 1080) {
         if (y > 220 && scrollVel > 7) header.classList.add("is-hidden");
         else if (scrollVel < -6 || y < 140) header.classList.remove("is-hidden");
       } else {
@@ -373,22 +513,19 @@ export function initScrollMotions() {
       }
     }
     swaySpring.target = Math.max(-14, Math.min(14, scrollVel * 0.65));
-    lastY = y;
 
     if (reduce) return;
 
-    // A. Sticky Hero Full-Viewport Portal Expansion (EXACT SMA Arunika .masuk!)
-    if (heroTrack) {
-      const r = heroTrack.getBoundingClientRect();
-      const scrollable = Math.max(1, heroTrack.offsetHeight - vh);
-      const hp = Math.max(0, Math.min(1, -r.top / scrollable));
-      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
-      const mCopy  = clamp01((hp - 0.04) / 0.42);   // contain 4% -> 46%
-      const mMaju  = clamp01(hp / 0.72);            // contain 0% -> 72%
-      const mMasuk = easeArunikaMasuk(clamp01(hp / 0.78)); // ease-in dramatic expansion!
-      const mScrim = clamp01((hp - 0.52) / 0.26);   // contain 52% -> 78%
-      const mFakta = clamp01((hp - 0.58) / 0.28);   // contain 58% -> 86%
+    // A. Sticky Hero Full-Viewport Portal Expansion (compositor clip-path, ZERO layout thrash!)
+    if (rHero && heroTrack) {
+      const hp = clamp01(-rHero.top / heroScrollable);
+      const mCopy  = clamp01((hp - 0.04) / 0.42);
+      const mMaju  = clamp01(hp / 0.72);
+      const mMasuk = easeArunikaMasuk(clamp01(hp / 0.78));
+      const mScrim = clamp01((hp - 0.36) / 0.24);
+      const mFakta = clamp01((hp - 0.50) / 0.26);
 
       heroTrack.style.setProperty("--hp", hp.toFixed(4));
       heroTrack.style.setProperty("--m-copy", mCopy.toFixed(4));
@@ -407,122 +544,87 @@ export function initScrollMotions() {
       }
     }
 
-    // A2. Parallax Batik Fabrics (Arunika geser-kain!)
-    for (const bs of batikSections) {
-      const r = bs.getBoundingClientRect();
-      const bp = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+    // A2. Parallax Batik fallback (only when native animation-timeline: view() isn't supported)
+    for (const [bs, r] of batikReads) {
+      const bp = clamp01((vh - r.top) / (vh + r.height));
       bs.style.setProperty("--bp", bp.toFixed(3));
     }
 
-    // B. Continuous Ink Reveal (reaches crisp 1.0 well before section leaves)
-    for (const el of inkBlocks) {
-      const r = el.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / Math.max(180, r.height + vh * 0.16)));
-      const ws = el.querySelectorAll(".iw");
-      ws.forEach((w, i) => {
-        const start = (i / Math.max(1, ws.length)) * 0.72;
+    // B. Continuous Ink Reveal
+    for (const [entry, r] of inkReads) {
+      const p = clamp01((vh * 0.9 - r.top) / Math.max(180, r.height + vh * 0.16));
+      const ws = entry.words;
+      const len = Math.max(1, ws.length);
+      for (let i = 0; i < ws.length; i++) {
+        const start = (i / len) * 0.72;
         const o = Math.max(0.2, Math.min(1, (p - start) / 0.18));
-        w.style.setProperty("--iw-o", o.toFixed(3));
-      });
+        ws[i].style.setProperty("--iw-o", o.toFixed(3));
+      }
     }
 
-    // C. Ruled Letter Tilted Slide (-8.5° -> -0.8°) + delayed Kepsek photo pin-in (jepit!)
-    for (const s of suratList) {
-      const r = s.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.72)));
-      const jp = Math.max(0, Math.min(1, (vh - r.top - vh * 0.14) / (vh * 0.55)));
+    // C. Ruled Letter Tilted Slide + Kepsek photo pin-in
+    for (const [s, r] of suratReads) {
+      const p = clamp01((vh - r.top) / (vh * 0.72));
+      const jp = clamp01((vh - r.top - vh * 0.14) / (vh * 0.55));
       s.style.setProperty("--sp", p.toFixed(3));
       s.style.setProperty("--jp", jp.toFixed(3));
     }
 
-    // D. Kain Tirai Curtains Parting smoothly with scroll
-    for (const mf of tiraiFigs) {
-      const r = mf.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.56)));
+    // D. Kain Tirai Curtains Parting
+    for (const [mf, r] of tiraiReads) {
+      const p = clamp01((vh * 0.92 - r.top) / (vh * 0.56));
       mf.style.setProperty("--tp", p.toFixed(3));
     }
 
     // E. Opposite Double Marquee (--pita)
-    for (const pw of pitaWraps) {
-      const r = pw.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+    for (const [pw, r] of pitaReads) {
+      const p = clamp01((vh - r.top) / (vh + r.height));
       pw.style.setProperty("--pita", p.toFixed(4));
     }
 
-    // E2. Ekskul v2 Scroll Choreography (gores, tempelkan, tumbul & bagikan per-row card fan!)
-    const ekRoot = document.querySelector("[data-ek-root]");
-    if (ekRoot) {
-      const er = ekRoot.getBoundingClientRect();
-      if (er.top < vh * 0.92) ekRoot.classList.add("is-in");
-      const tapeEl = ekRoot.querySelector(".ek-tape");
-      if (tapeEl) {
-        const hr = ekRoot.querySelector(".ek-head")?.getBoundingClientRect() || er;
-        const gp = Math.max(0, Math.min(1, (vh * 0.88 - hr.top) / (vh * 0.34)));
+    // E2. Ekskul v2 Scroll Choreography
+    if (doEk && rEkRoot) {
+      if (rEkRoot.top < vh * 0.92) ekRoot.classList.add("is-in");
+      if (ekTape && rEkHead) {
+        const gp = clamp01((vh * 0.88 - rEkHead.top) / (vh * 0.34));
         ekRoot.style.setProperty("--gp", gp.toFixed(3));
       }
-      const ekGrid = ekRoot.querySelector("#ek-cards-grid");
-      if (ekGrid) {
-        const cards = ekGrid.querySelectorAll(".ek-card-slot");
-        const rRows = [0, 1, 2];
-        const rowProgress = {};
-        rRows.forEach((ri) => {
-          const sample = ekGrid.querySelector(`.ek-card-slot[style*="--row:${ri}"]`);
-          if (sample) {
-            const sr = sample.getBoundingClientRect();
-            rowProgress[ri] = Math.max(0, Math.min(1, (vh * 0.96 - sr.top) / (vh * 0.44)));
-          } else {
-            rowProgress[ri] = 1;
-          }
-        });
-        cards.forEach((c) => {
-          const row = Number(c.style.getPropertyValue("--row") || 0);
-          c.style.setProperty("--ep", (rowProgress[row] ?? 1).toFixed(3));
-        });
+      if (ekGrid && ekCards.length) {
+        const rowP = rEkRows.map((sr) => (sr ? clamp01((vh * 0.96 - sr.top) / (vh * 0.44)) : 1));
+        for (const c of ekCards) {
+          c.el.style.setProperty("--ep", (rowP[c.row] ?? 1).toFixed(3));
+        }
       }
     }
-    if (ekskulSec) {
-      const grid = ekskulSec.querySelector(".ekskul-grid");
-      if (grid) {
-        const r = grid.getBoundingClientRect();
-        const ep = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.55)));
-        grid.style.setProperty("--ep", ep.toFixed(3));
-        grid.querySelectorAll(".flip-card").forEach((c, idx) => {
-          c.style.setProperty("--fan-i", String(idx % 4));
-        });
-      }
+    if (rEkHome && ekHomeGrid) {
+      const ep = clamp01((vh - rEkHome.top) / (vh * 0.55));
+      ekHomeGrid.style.setProperty("--ep", ep.toFixed(3));
     }
 
-    // E3. Karcis Ticket Stand-Up (Arunika tegak!)
-    for (const kc of karcisCards) {
-      const r = kc.getBoundingClientRect();
-      const kp = Math.max(0, Math.min(1, (vh * 0.98 - r.top) / (vh * 0.58)));
+    // E3. Karcis Ticket Stand-Up
+    for (const [kc, r] of karcisReads) {
+      const kp = clamp01((vh * 0.98 - r.top) / (vh * 0.58));
       kc.style.setProperty("--kp", kp.toFixed(3));
     }
 
-    // F. Damped Pendulum Lanyard Swing (15° -> -9° -> 5° -> 0°)
-    for (let i = 0; i < lanyards.length; i++) {
-      const c = lanyards[i];
-      const r = c.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.82)));
+    // F. Damped Pendulum Lanyard Swing
+    for (const [c, r, i] of lanyardReads) {
+      const p = clamp01((vh - r.top) / (vh * 0.82));
       const amp = (1 - p) * 14;
       const swing = Math.sin(p * Math.PI * 3 + i * 0.9) * amp;
       c.style.setProperty("--swing", swing.toFixed(2));
     }
 
     // G. Mirador Photo Parallax
-    for (const img of parallaxImgs) {
+    for (const [img, r] of parallaxReads) {
       const a = parseFloat(img.dataset.parallax) || 10;
-      const r = img.parentElement.getBoundingClientRect();
       const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
       img.style.transform = `scale(1.12) translateY(${(p * a).toFixed(2)}%)`;
     }
 
-    // H. Denah Kampus v3.4 — DUAL WALKERS (Opsi A + B) + 10 scroll-synced rooms!
-    if (denahRunway && denahPath && pejalan && pathLen > 0 && window.innerWidth > 960) {
-      const hh = header?.offsetHeight || 74;
-      const r = denahRunway.getBoundingClientRect();
-      const span = Math.max(400, denahRunway.offsetHeight - (vh - hh));
-      const p = Math.max(0, Math.min(1, (hh - r.top) / span));
+    // H. Denah Kampus Dual Walkers
+    if (rDenah) {
+      const p = clamp01((headerH - rDenah.top) / denahSpan);
       const pt = denahPath.getPointAtLength(p * pathLen);
       if (Math.abs(pt.x - lastPx) > 0.35) facing = pt.x >= lastPx ? 1 : -1;
       lastPx = pt.x;
@@ -530,7 +632,7 @@ export function initScrollMotions() {
       pejalan.style.setProperty("--f", (p * Math.PI * 18).toFixed(2));
       pejalan.style.setProperty("--arah", String(facing));
 
-      if (kampusStopsData.length) {
+      if (kampusStopsData.length && rDenah.top < vh * 0.65 && rDenah.bottom > vh * 0.25) {
         const curLen = p * pathLen;
         let stopIdx = 0;
         let bestD = Infinity;
@@ -538,19 +640,18 @@ export function initScrollMotions() {
           const d = Math.abs(curLen - stopLengths[i]);
           if (d < bestD) { bestD = d; stopIdx = i; }
         }
-        if (r.top < vh * 0.65 && r.bottom > vh * 0.25) applyStop(stopIdx, true);
+        applyStop(stopIdx, true);
       }
     }
 
-    // I. Closing Night Arched Window Shutters sequentially close near footer (Arunika!)
-    if (nightStrip) {
-      const r = nightStrip.getBoundingClientRect();
-      const np = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.85)));
+    // I. Closing Night Arched Window Shutters
+    if (rNight && nightStrip) {
+      const np = clamp01((vh - rNight.top) / (vh * 0.85));
       nightStrip.style.setProperty("--np", np.toFixed(3));
     }
   };
 
-  // Unified rAF loop for spring physics (auto-sleeps when settled!)
+  // Unified rAF loop for spring physics (auto-sleeps when settled, zero layout reads!)
   let rafId = 0;
   let lastT = performance.now();
   const loop = (now) => {
@@ -578,16 +679,30 @@ export function initScrollMotions() {
     if (!scrollRaf) {
       scrollRaf = requestAnimationFrame(() => {
         scrollRaf = 0;
-        updateScrollScenes();
+        updateScrollScenes(false);
         kickLoop();
       });
     }
   };
+  const onResize = () => {
+    measureNavCenters();
+    measureDims();
+    measurePortal();
+    drawSongket(true);
+    updateScrollScenes(true);
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", () => { drawSongket(); measurePortal(); updateScrollScenes(); }, { passive: true });
-  window.addEventListener("load", () => { measurePortal(); updateScrollScenes(); }, { once: true });
-  drawSongket();
-  updateScrollScenes();
+  window.addEventListener("resize", onResize, { passive: true });
+  window.addEventListener("load", onResize, { once: true });
+  if (ekGrid && "MutationObserver" in window) {
+    new MutationObserver(() => {
+      ekCards.forEach((c) => {
+        c.row = Number(c.el.style.getPropertyValue("--row") || 0);
+      });
+    }).observe(ekGrid, { childList: true });
+  }
+  drawSongket(true);
+  updateScrollScenes(true);
 
   // 8. IntersectionObserver for reveals & staggered checks
   const revealTargets = document.querySelectorAll("[data-reveal], .janji-list");

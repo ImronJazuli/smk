@@ -1,7 +1,7 @@
 /**
  * Rotating 12-Month Academic Calendar Wheel (gapura® Bali .kal #roda)
  */
-import { AGENDA_BULAN } from "../data/smekta.js?v=8";
+import { AGENDA_BULAN } from "../data/smekta.js?v=11";
 
 export function mountRodaKalender(selector = "#kalender-mount") {
   const host = document.querySelector(selector);

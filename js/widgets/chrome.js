@@ -2,7 +2,7 @@
  * Shared Site Chrome (Header Songket, Mobile Dock + Bottom Sheet, Footer Hatched Wordmark)
  * 1:1 equivalent to React <SiteHeader />, <MobileDock />, and <SiteFooter />.
  */
-import { SEKOLAH } from "../data/smekta.js?v=8";
+import { SEKOLAH } from "../data/smekta.js?v=11";
 
 const NAV_ITEMS = [
   { id: "beranda", label: "Beranda", href: "index.html", sub: "Halaman utama", icon: "rumah" },
@@ -44,7 +44,7 @@ export function mountChrome(activePage = "beranda") {
     headerMount.innerHTML = `
       <div class="header-inner wrap">
         <a class="brand" href="index.html">
-          <img src="assets/img/logo.png" alt="Logo SMK Negeri 1 Tanjunganom" width="34" height="44">
+          <img src="assets/img/logo_sm.webp" alt="Logo SMK Negeri 1 Tanjunganom" width="34" height="44">
           <span class="brand-txt"><strong>${SEKOLAH.akronim}</strong><span>${SEKOLAH.nama}</span></span>
         </a>
         <nav class="site-nav" aria-label="Navigasi utama">
