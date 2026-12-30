@@ -372,51 +372,18 @@ export function initScrollMotions() {
   };
 
   let curWalkLen = 0;
-  let walkAnimId = 0;
-  const animateWalkTo = (targetLen) => {
-    if (!denahPath || !pejalan || pathLen <= 0) return;
-    if (reduce || Math.abs(targetLen - curWalkLen) < 2) {
-      curWalkLen = targetLen;
-      const pt = denahPath.getPointAtLength(targetLen);
-      pejalan.style.transform = `translate(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px)`;
-      return;
-    }
-    if (walkAnimId) cancelAnimationFrame(walkAnimId);
-    const fromLen = curWalkLen;
-    const t0 = performance.now();
-    const dur = Math.min(720, Math.max(280, Math.abs(targetLen - fromLen) * 1.1));
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / dur);
-      const ease = 1 - Math.pow(1 - k, 3);
-      const nowLen = fromLen + (targetLen - fromLen) * ease;
-      const pt = denahPath.getPointAtLength(nowLen);
-      if (Math.abs(pt.x - lastPx) > 0.35) facing = pt.x >= lastPx ? 1 : -1;
-      lastPx = pt.x;
-      curWalkLen = nowLen;
-      pejalan.style.transform = `translate(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px)`;
-      pejalan.style.setProperty("--f", (nowLen * 0.085).toFixed(2));
-      pejalan.style.setProperty("--arah", String(facing));
-      if (k < 1) walkAnimId = requestAnimationFrame(step);
-      else walkAnimId = 0;
-    };
-    walkAnimId = requestAnimationFrame(step);
-  };
 
-  // Click any room on SVG map or quick pill to jump smoothly (desktop scroll OR mobile animated walk!)
+  // Click any room on SVG map or quick pill to jump smoothly (scroll sync on BOTH desktop & mobile!)
   const jumpToStopId = (id) => {
     const idx = kampusStopsData.findIndex((s) => s.id === id);
     if (idx < 0) return;
-    if (window.innerWidth > 960 && denahRunway && pathLen > 0) {
-      const hh = header?.offsetHeight || 74;
-      const rTop = denahRunway.getBoundingClientRect().top + window.scrollY - hh;
-      const span = Math.max(1, denahRunway.offsetHeight - (window.innerHeight - hh));
+    if (denahRunway && pathLen > 0) {
+      const rTop = denahRunway.getBoundingClientRect().top + window.scrollY - headerH;
+      const span = Math.max(1, denahRunway.offsetHeight - (window.innerHeight - headerH));
       const frac = stopLengths[idx] / pathLen;
       window.scrollTo({ top: rTop + frac * span + 2, behavior: "smooth" });
-      applyStop(idx, true);
-    } else {
-      applyStop(idx, true, false);
-      if (pathLen > 0 && stopLengths[idx] !== undefined) animateWalkTo(stopLengths[idx]);
     }
+    applyStop(idx, true);
   };
 
   denahRooms.forEach((rm) => {
@@ -625,7 +592,7 @@ export function initScrollMotions() {
     const parallaxReads = !reduce
       ? parallaxImgs.filter((img) => img.parentElement && (forceAll || visible.has(img.parentElement))).map((img) => [img, img.parentElement.getBoundingClientRect()])
       : [];
-    const doDenah = !reduce && denahRunway && denahPath && pejalan && pathLen > 0 && vw > 960 && (forceAll || visible.has(denahRunway));
+    const doDenah = !reduce && denahRunway && denahPath && pejalan && pathLen > 0 && (forceAll || visible.has(denahRunway));
     const rDenah = doDenah ? denahRunway.getBoundingClientRect() : null;
     const rNight = !reduce && nightStrip && (forceAll || visible.has(nightStrip)) ? nightStrip.getBoundingClientRect() : null;
 
@@ -824,7 +791,7 @@ export function initScrollMotions() {
       img.style.transform = `scale(1.12) translateY(${(p * a).toFixed(2)}%)`;
     }
 
-    // H. Denah Kampus Dual Walkers (desktop scroll scrub)
+    // H. Denah Kampus Dual Walkers (LIVE scroll-scrub on BOTH desktop & mobile!)
     if (rDenah) {
       const p = clamp01((headerH - rDenah.top) / denahSpan);
       const targetLen = p * pathLen;

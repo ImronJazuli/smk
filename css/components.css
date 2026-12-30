@@ -1983,8 +1983,13 @@
   .kampus-showcase {
     width: 100%;
     display: grid;
-    gap: clamp(16px, 2.2vh, 24px);
+    gap: clamp(14px, 2vh, 22px);
     align-content: center;
+  }
+  .kampus-copy {
+    width: 100%;
+    display: grid;
+    gap: 10px;
   }
   .kampus-photo-wrap {
     position: relative;
@@ -2019,11 +2024,6 @@
     height: 100%;
     object-fit: cover;
     display: block;
-  }
-  .kampus-copy {
-    width: 100%;
-    display: grid;
-    gap: 12px;
   }
   .kampus-copy h3 {
     font-size: clamp(2rem, 3.2vw, 3rem);
@@ -2073,18 +2073,74 @@
     .kampus-dot { font-size: 0.72rem; padding: 6px 6px; }
   }
   @media (max-width: 960px) {
-    .denah-runway { height: auto; }
+    /* KEEP sticky scroll-driven walk LIVE on phones & tablets! */
+    .denah-runway { height: 290svh; }
     .denah-sticky-wrap {
-      position: relative;
-      top: 0;
-      min-height: auto;
-      padding-block: 12px 0;
-      grid-template-columns: 1fr;
+      position: sticky;
+      top: var(--header-h);
+      min-height: calc(100svh - var(--header-h) - 82px);
+      padding-block: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
     }
-    .denah-map-box svg { max-width: 380px; max-height: none; }
-    .kampus-photo-wrap::after { inset: 80px -10px -10px 10px; clip-path: polygon(calc(100% - 10px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 10px), calc(100% - 10px) calc(100% - 10px)); }
-    .kampus-photo-frame { border-radius: 86px 52px 0 0; max-height: none; }
-    .kampus-dots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .denah-map-box {
+      flex: 0 1 auto;
+      width: 100%;
+    }
+    .denah-map-box svg {
+      width: auto;
+      max-width: min(100%, 316px);
+      max-height: clamp(220px, 42svh, 360px);
+    }
+    .kampus-showcase {
+      width: 100%;
+      grid-template-columns: 118px minmax(0, 1fr);
+      gap: 10px 12px;
+      align-items: center;
+      background: var(--surface);
+      border: 2px solid var(--dasar);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: var(--sh-sm);
+    }
+    :root[data-theme="dusk"] .kampus-showcase {
+      background: #221417;
+      border-color: rgba(247, 192, 11, 0.35);
+    }
+    .kampus-photo-wrap::after { display: none; }
+    .kampus-photo-frame {
+      border-radius: 42px 24px 10px 10px;
+      border-width: 1.5px;
+      aspect-ratio: 4 / 3.4;
+      max-height: 104px;
+      box-shadow: none;
+    }
+    .kampus-copy { gap: 4px; }
+    .kampus-copy .badge { padding: 2px 8px; font-size: 0.58rem; }
+    .kampus-copy h3 { font-size: 1.12rem; line-height: 1.15; }
+    .kampus-copy p {
+      font-size: 0.72rem;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .kampus-dots {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .kampus-dot {
+      font-size: 0.62rem;
+      padding: 6px 2px;
+      touch-action: manipulation;
+    }
+    .denah-room { touch-action: manipulation; }
   }
   @media (max-width: 1080px) {
     .site-nav { display: none; }
