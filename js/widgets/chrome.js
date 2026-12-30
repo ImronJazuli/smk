@@ -45,7 +45,7 @@ export function mountChrome(activePage = "beranda") {
       <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
       <div class="header-inner wrap">
         <a class="brand" href="index.html">
-          <img src="assets/img/logo_sm.webp" alt="Logo SMK Negeri 1 Tanjunganom" width="34" height="44">
+          <img src="assets/img/logo_hd.webp" alt="Logo SMK Negeri 1 Tanjunganom" width="38" height="52">
           <span class="brand-txt"><strong>${SEKOLAH.akronim}</strong><span>${SEKOLAH.nama}</span></span>
         </a>
         <nav class="site-nav" aria-label="Navigasi utama">

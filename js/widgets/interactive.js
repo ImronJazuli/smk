@@ -7,7 +7,7 @@
  * - Lightbox Gallery (<dialog>)
  */
 import { EMPAT_KAIN, PRESTASI_SOROTAN, JURUSAN, EKSKUL, MOLIS_SPOTS, GURU_FOTO, PIMPINAN_TERVERIFIKASI } from "../data/smekta.js?v=13";
-import { ic } from "./chrome.js?v=12";
+import { ic } from "./chrome.js?v=13";
 
 export function mountPrestasiSorotan(selector = "#prestasi-sorotan-mount") {
   const host = document.querySelector(selector);
@@ -15,16 +15,21 @@ export function mountPrestasiSorotan(selector = "#prestasi-sorotan-mount") {
   host.innerHTML = `
     <div class="pres-grid">
       ${PRESTASI_SOROTAN.map((item, i) => `
-        <article class="pres-card${item.hero ? " is-hero" : ""}" style="--pi:${i};">
+        <article class="pres-card" style="--pi:${i};">
           <div class="pres-media" data-lightbox="${item.foto}" data-caption="${item.judul} · ${item.sumber}" role="button" tabindex="0" aria-label="Perbesar bukti foto ${item.judul}">
+            <span class="pres-idx" aria-hidden="true">0${i + 1}</span>
+            <span class="pres-zoom-cue" aria-hidden="true">${ic("camera")}</span>
             <img src="${item.foto}" width="960" height="526" loading="lazy" decoding="async" alt="${item.alt}">
           </div>
           <div class="pres-meta-row">
-            <span class="pres-badge${item.goldBadge ? " is-gold" : item.outlineBadge ? " is-outline" : ""}">${item.badge}</span>
+            <span class="pres-badge">${item.badge}</span>
             <span class="pres-date">${item.meta}</span>
           </div>
           <h3 class="pres-title">${item.judul}</h3>
           <p class="pres-desc">${item.ringkas}</p>
+          <div class="pres-foot">
+            <span class="pres-src">${item.sumber}</span>
+          </div>
         </article>`).join("")}
     </div>
   `;

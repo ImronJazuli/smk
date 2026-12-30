@@ -195,21 +195,85 @@
   }
   :root[data-theme="dusk"] .hand-sign { color: var(--mangga); }
 
+  /* Stabilo Gold Highlighter on "SMeKTa." in Sambutan Kepsek */
+  .stabilo-smekta {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.16em 0.04em;
+    margin-inline: -0.04em;
+    color: #1a1416;
+    background: transparent;
+    isolation: isolate;
+    cursor: default;
+  }
+  .stabilo-smekta::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0.06em -0.06em 0.02em;
+    border-radius: 5px 8px 4px 7px;
+    background: linear-gradient(104deg, #f7c00b 0%, #ffd43b 62%, #f0b100 100%);
+    transform-origin: left center;
+    transform: rotate(-1.6deg) scaleX(calc(0.18 + var(--prof-p, 1) * 0.82));
+    box-shadow: 0 3px 0 rgb(142 7 22 / 0.22);
+    transition: transform 0.36s var(--ease-pegas), box-shadow 0.25s ease, filter 0.25s ease;
+  }
+  .surat-kepsek:hover .stabilo-smekta::before,
+  .stabilo-smekta:hover::before {
+    transform: rotate(-0.8deg) scaleX(1.03) scaleY(1.05);
+    box-shadow: 0 5px 0 rgb(142 7 22 / 0.3);
+    filter: brightness(1.05);
+  }
+  :root[data-theme="dusk"] .stabilo-smekta { color: #1a1416; }
+
   .janji-list {
     display: grid;
-    gap: 12px;
+    gap: 13px;
     margin-top: 20px;
   }
   .janji-item {
+    position: relative;
     display: grid;
     grid-template-columns: 34px 1fr;
     gap: 14px;
     align-items: start;
-    padding: 14px 16px;
+    padding: 15px 18px;
     border-radius: var(--r-md);
-    background: var(--surface);
+    background-color: var(--surface);
     border: 1.5px solid var(--garis-kuat);
+    overflow: hidden;
+    transition:
+      border-color 0.24s ease,
+      box-shadow 0.26s var(--ease-lembut),
+      background-color 0.24s ease,
+      translate 0.26s var(--ease-pegas);
   }
+  .janji-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgb(247 192 11 / 0.14) 0 3px,
+      transparent 3px 10px,
+      rgb(142 7 22 / 0.05) 10px 13px,
+      transparent 13px 20px
+    );
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+  }
+  .janji-item > * { position: relative; z-index: 1; }
+  .janji-item:hover {
+    border-color: var(--dasar);
+    box-shadow: 6px 6px 0 repeating-linear-gradient(-45deg, var(--maroon) 0 3px, var(--mangga) 3px 6px);
+    translate: -2px -3px;
+  }
+  :root[data-theme="dusk"] .janji-item:hover {
+    border-color: var(--mangga);
+    box-shadow: 6px 6px 0 repeating-linear-gradient(-45deg, var(--maroon) 0 3px, rgba(247, 192, 11, 0.72) 3px 6px);
+  }
+  .janji-item:hover::before { opacity: 1; }
   .janji-check {
     width: 30px;
     height: 30px;
@@ -218,6 +282,13 @@
     place-items: center;
     background: var(--daun);
     color: var(--kertas);
+    transition: background-color 0.24s ease, color 0.24s ease, scale 0.28s var(--ease-pegas), rotate 0.28s var(--ease-pegas);
+  }
+  .janji-item:hover .janji-check {
+    background: var(--mangga);
+    color: var(--dasar);
+    scale: 1.12;
+    rotate: -8deg;
   }
 
   /* ---------- Jurusan Grid & Interactive Panel ---------- */
@@ -307,27 +378,64 @@
     border: 1.5px solid #4a3136;
     border-radius: 18px;
     padding: 15px;
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 12px;
-    align-content: start;
-    transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
-  }
-  .pres-card.is-hero {
-    background: #28181d;
-    border: 2px solid var(--mangga);
-    box-shadow: 0 12px 28px rgb(0 0 0 / 0.34);
+    transition: border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.26s var(--ease-lembut), translate 0.26s var(--ease-pegas);
   }
   .pres-card:hover {
+    background: #2a181e;
     border-color: var(--mangga);
-    box-shadow: 0 14px 32px rgb(0 0 0 / 0.42);
+    box-shadow: 7px 7px 0 repeating-linear-gradient(-45deg, rgba(247, 192, 11, 0.56) 0 3px, rgba(142, 7, 22, 0.45) 3px 6px);
+    translate: -2px -5px;
   }
   .pres-media {
+    position: relative;
     border-radius: 12px;
     overflow: hidden;
     aspect-ratio: 960 / 526;
     background: #140b0d;
     cursor: zoom-in;
-    border: 1px solid rgb(247 192 11 / 0.2);
+    border: 1px solid rgb(247 192 11 / 0.22);
+  }
+  .pres-idx {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(26, 20, 22, 0.86);
+    border: 1px solid rgba(247, 192, 11, 0.65);
+    color: var(--mangga);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+  }
+  .pres-zoom-cue {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(26, 20, 22, 0.88);
+    border: 1px solid var(--mangga);
+    color: var(--mangga);
+    opacity: 0;
+    transform: scale(0.76);
+    transition: opacity 0.22s ease, transform 0.26s var(--ease-pegas);
+    pointer-events: none;
+  }
+  .pres-zoom-cue svg { width: 14px; height: 14px; }
+  .pres-card:hover .pres-zoom-cue,
+  .pres-media:focus-visible .pres-zoom-cue {
+    opacity: 1;
+    transform: scale(1);
   }
   .pres-media img {
     width: 100%;
@@ -337,7 +445,7 @@
     transition: transform 0.52s var(--ease-lembut);
   }
   .pres-card:hover .pres-media img {
-    transform: scale(1.05);
+    transform: scale(1.06);
   }
   .pres-meta-row {
     display: flex;
@@ -349,21 +457,19 @@
   .pres-badge {
     padding: 4px 11px;
     border-radius: 999px;
-    background: var(--maroon);
-    color: var(--kertas);
+    background: #3a0f16;
+    border: 1px solid rgba(247, 192, 11, 0.58);
+    color: var(--mangga);
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
   }
-  .pres-badge.is-gold {
+  .pres-card:hover .pres-badge {
     background: var(--mangga);
     color: var(--dasar);
-  }
-  .pres-badge.is-outline {
-    background: #3a0f16;
-    color: var(--mangga);
-    border: 1px solid var(--mangga);
+    border-color: var(--dasar);
   }
   .pres-date {
     font-size: 0.72rem;
@@ -381,6 +487,17 @@
     line-height: 1.48;
     color: #d4c6ac;
     margin: 0;
+  }
+  .pres-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(247, 192, 11, 0.22);
+  }
+  .pres-src {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #c8b6ae;
+    letter-spacing: 0.01em;
   }
   @media (max-width: 1060px) {
     .pres-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

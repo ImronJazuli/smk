@@ -10,12 +10,12 @@
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&family=Reenie+Beanie&family=Young+Serif&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@800&family=Reenie+Beanie&family=Young+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=4">
   <link rel="stylesheet" href="css/patterns.css?v=6">
-  <link rel="stylesheet" href="css/components.css?v=18">
-  <link rel="stylesheet" href="css/pages.css?v=11">
-  <link rel="stylesheet" href="css/motion.css?v=24">
+  <link rel="stylesheet" href="css/components.css?v=19">
+  <link rel="stylesheet" href="css/pages.css?v=12">
+  <link rel="stylesheet" href="css/motion.css?v=27">
 </head>
 <body id="top">
   <a class="skip-link" href="#isi">Lewati ke konten utama</a>
@@ -105,7 +105,7 @@
           <!-- BAND B: Full-Bleed Maroon Scalloped Roof + Proud HTML Plaque with Official Logo -->
           <div class="hero-roof-band">
             <div class="hero-plaque">
-              <img class="hero-plaque-logo" src="assets/img/logo_sm.webp" width="32" height="32" alt="">
+              <img class="hero-plaque-logo" src="assets/img/logo_hd.webp" width="36" height="50" alt="Logo SMK Negeri 1 Tanjunganom">
               <span>SMKN 1 Tanjunganom</span>
             </div>
           </div>
@@ -196,13 +196,13 @@
         <!-- Copy layer floats cleanly above sky band (ZERO overlap on 1280px, 1440px, 1920px, 2560px!) -->
         <div class="wrap hero-copy-layer">
           <p class="hero-greet" id="hero-sapa" style="display:none;"></p>
-          <h1>Selamat pagi, siapa namamu?</h1>
+          <h1 class="hero-mix-title"><span class="hero-mix-sans">Selamat pagi,</span> <em class="hero-mix-serif">siapa namamu?</em></h1>
           <form class="kenalan-form" id="kenalan-form">
             <label class="sr-only" for="input-nama">Nama panggilanmu</label>
             <input id="input-nama" type="text" placeholder="Tulis namamu..." maxlength="32" autocomplete="given-name">
             <button class="tombol tombol--sm" type="submit" style="background:#1a1416;color:#faf7f0;">Masuk Portal</button>
           </form>
-          <p class="hero-sub"><strong>1.490 siswa</strong> berkarya di <strong>7 jurusan</strong>: TPFL, TKR, TBKR, TJKT, DKV, BCF &amp; APAT.</p>
+          <p class="hero-sub"><strong>1.490 siswa</strong> berkarya di <strong>7 jurusan</strong>: <strong class="hero-jur">TPFL, TKR, TBKR, TJKT, DKV, BCF &amp; APAT</strong>.</p>
         </div>
 
         <!-- FULL-VIEWPORT EXPANDING PORTAL BOX (EXACT same Pramuka photo, 3.7x Retina sharp at 0% & full-bleed HD at 95%!) -->
@@ -236,7 +236,7 @@
       <div class="wrap split-2">
         <article class="surat-kepsek kertas-garis arsir-shadow">
           <span class="badge badge--maroon">Sambutan Kepala Sekolah</span>
-          <h2>Halo, keluarga besar SMeKTa.</h2>
+          <h2>Halo, keluarga besar <mark class="stabilo-smekta">SMeKTa.</mark></h2>
           <p data-ink>Sebagai SMK Pusat Keunggulan, kami berkomitmen melahirkan lulusan yang berkarakter, kompeten di bengkel dan studio, berprestasi di tingkat provinsi hingga nasional, serta siap bersaing di dunia kerja maupun perguruan tinggi.</p>
           <div class="surat-sig">
             <img src="assets/img/kepsek_atik_portrait.webp" alt="Atik Qura’atul Aini, S.Pd. menerima Education Awards 2026">
@@ -289,6 +289,8 @@
         <div id="prestasi-sorotan-mount"></div>
       </div>
     </section>
+
+    <div class="tumpal-rim" aria-hidden="true"></div>
 
     <!-- 4. TUJUH KONSENTRASI KEAHLIAN v2 (FigCraft Page 19: Split-Gapura Photo Tabs + Arched Dome + 3x3 Balik Batik) -->
     <section class="jur-v2-section" id="jurusan-home" aria-label="Tujuh konsentrasi keahlian SMKN 1 Tanjunganom">
@@ -440,6 +442,8 @@
       </div>
     </section>
 
+    <div class="tumpal-rim tumpal-rim--sm" aria-hidden="true"></div>
+
     <!-- 8. KARCIS SIMULATOR JALUR SPMB JATIM 2026 (Pengganti Slip Biaya) -->
     <section class="sec" id="spmb-home">
       <div class="wrap">
@@ -459,6 +463,8 @@
       </div>
     </section>
 
+    <div class="tumpal-rim tumpal-rim--sm" aria-hidden="true"></div>
+
     <!-- 10. GURU LANYARD PENDULUM v2 (6 Pendidik Terverifikasi 2025/2026 + 3D Tilt + Flip ID Card) -->
     <section class="sec sec--embun" id="guru-home">
       <div class="wrap">
@@ -469,6 +475,8 @@
         <div id="guru-mount"></div>
       </div>
     </section>
+
+    <div class="tumpal-rim tumpal-rim--sm" aria-hidden="true"></div>
 
     <!-- 11. FAQ ACCORDION (Native Exclusive <details name="faq-smekta">) -->
     <section class="sec" id="faq-home" aria-labelledby="faq-judul">
@@ -530,10 +538,10 @@
   <footer id="site-footer"></footer>
 
   <script type="module">
-    import { mountChrome } from "./js/widgets/chrome.js?v=12";
+    import { mountChrome } from "./js/widgets/chrome.js?v=13";
     import { initThemeToggle } from "./js/motion/theme.js?v=2";
     import { initScrollMotions } from "./js/motion/scroll.js?v=25";
-    import { mountPrestasiSorotan, mountJurusanTabs, mountEkskulGrid, mountMolisSpotlight, mountGuruRail, initLightbox, initExclusiveDetails } from "./js/widgets/interactive.js?v=19";
+    import { mountPrestasiSorotan, mountJurusanTabs, mountEkskulGrid, mountMolisSpotlight, mountGuruRail, initLightbox, initExclusiveDetails } from "./js/widgets/interactive.js?v=21";
     import { mountKarcisSpmb } from "./js/widgets/karcisSpmb.js?v=11";
     import { mountRodaKalender } from "./js/widgets/rodaKalender.js?v=11";
 

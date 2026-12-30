@@ -58,20 +58,51 @@
     will-change: transform, opacity;
     opacity: calc(1 - var(--m-copy, 0));
   }
-  .hero-copy-layer h1 {
-    font-family: var(--font-disp);
-    font-weight: 400;
-    font-size: clamp(2rem, 4.6vw, 4.25rem);
+  .hero-copy-layer h1.hero-mix-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0 0.24em;
+    font-size: clamp(2.1rem, 4.35vw, 3.85rem);
+    line-height: 1.08;
     letter-spacing: -0.025em;
-    line-height: 1.06;
     color: var(--ink);
   }
+  .hero-mix-sans {
+    font-family: "Plus Jakarta Sans", var(--font-body);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .hero-mix-serif {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.08em;
+    letter-spacing: -0.015em;
+    color: var(--maroon);
+  }
+  :root[data-theme="dusk"] .hero-mix-serif {
+    color: var(--mangga);
+  }
   .hero-copy-layer .hero-sub {
-    font-size: clamp(0.88rem, 1.08vw, 1.02rem);
+    font-size: clamp(0.98rem, 1.24vw, 1.14rem);
     color: var(--ink-2);
-    max-width: 46ch;
+    max-width: 52ch;
     text-wrap: balance;
-    line-height: 1.45;
+    line-height: 1.48;
+  }
+  .hero-copy-layer .hero-sub strong {
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .hero-copy-layer .hero-jur {
+    color: var(--maroon);
+    letter-spacing: 0.015em;
+  }
+  :root[data-theme="dusk"] .hero-copy-layer .hero-jur {
+    color: var(--mangga);
   }
 
   /* Unified flex-column architectural facade (LOCKED bands across 1280px / 1440px / 1920px / 2560px!) */
@@ -121,26 +152,27 @@
   .hero-plaque {
     display: inline-flex;
     align-items: center;
-    gap: 11px;
-    margin-top: -26px;
-    padding: 9px 26px 9px 18px;
-    border-radius: 12px;
+    gap: 13px;
+    margin-top: -32px;
+    padding: 8px 26px 8px 16px;
+    border-radius: 14px;
     background: #faf7f0;
     color: #1a1416;
     border: 3px solid #1a1416;
     font-family: var(--font-body);
-    font-size: clamp(1.05rem, 1.4vw, 1.32rem);
+    font-size: clamp(1.08rem, 1.45vw, 1.36rem);
     font-weight: 800;
     letter-spacing: -0.02em;
-    box-shadow: 0 6px 18px -6px rgb(26 20 22 / 0.35);
+    box-shadow: 0 8px 22px -6px rgb(26 20 22 / 0.38);
     white-space: nowrap;
   }
   .hero-plaque-logo {
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 50px;
     object-fit: contain;
     flex-shrink: 0;
     display: block;
+    filter: drop-shadow(0 1px 2px rgb(26 20 22 / 0.2));
   }
   :root[data-theme="dusk"] .hero-plaque {
     background: #221417;
@@ -979,9 +1011,6 @@
     opacity: calc(0.62 + var(--pres-lag) * 0.38);
     will-change: transform;
   }
-  .pres-card:hover {
-    translate: 0 -4px;
-  }
 
   /* #7 Mobil Listrik MoLis: unmistakable 3D scroll stand-up + opposing header parallax (bi-directional) */
   .molis-head-copy {
@@ -1106,6 +1135,8 @@
     .ek-card-flip { transition-duration: 0.01ms !important; }
     .hero-real-tree, .hero-flag-cloth-wrap, .hero-flag-cloth, .hero-petal, .facade-cloud--1, .facade-cloud--2 { animation: none !important; }
     .hero-petals { display: none; }
+    .stabilo-smekta::before { transform: rotate(-1.4deg) scaleX(1) !important; transition: none !important; }
+    .janji-item:hover, .pres-card:hover { translate: none !important; }
     .pres-head-copy, .pres-head > a, .pres-card,
     .janji-item, .janji-check,
     .molis-head-copy, .molis-tape, .molis-collab-pills,
