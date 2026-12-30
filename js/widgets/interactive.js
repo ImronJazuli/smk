@@ -246,7 +246,7 @@ export function mountJurusanTabs(selector = "#jurusan-tabs-mount", { showCatalog
                     <span class="jur-gtab-shutter jur-gtab-shutter--r" aria-hidden="true"></span>
                     <span class="jur-gtab-code" aria-hidden="true">${j.kode}</span>
                   </span>
-                  <span class="jur-gtab-label">${sel ? `${j.kode} · ${j.short}` : j.short}</span>
+                  <span class="jur-gtab-label"><span class="jur-gtab-lbl-full">${sel ? `${j.kode} · ${j.short}` : j.short}</span><span class="jur-gtab-lbl-kode">${j.kode}</span></span>
                 </button>`;
             }).join("")}
           </div>
@@ -275,17 +275,19 @@ export function mountJurusanTabs(selector = "#jurusan-tabs-mount", { showCatalog
     const pill = host.querySelector("#jur-idx-pill");
     if (pill) pill.textContent = `${num} / 0${JURUSAN.length} · ${j.kode} AKTIF`;
 
+    const tabsEl = host.querySelector(".jur-v2-tabs");
+    const canScrollX = Boolean(tabsEl && tabsEl.scrollWidth > tabsEl.clientWidth + 4);
     host.querySelectorAll("[data-j-idx]").forEach((btn) => {
       const bi = Number(btn.dataset.jIdx);
       const sel = bi === activeIdx;
       const bj = JURUSAN[bi];
       btn.classList.toggle("is-active", sel);
       btn.setAttribute("aria-selected", String(sel));
-      const lbl = btn.querySelector(".jur-gtab-label");
-      if (lbl) lbl.textContent = sel ? `${bj.kode} · ${bj.short}` : bj.short;
+      const lblFull = btn.querySelector(".jur-gtab-lbl-full");
+      if (lblFull) lblFull.textContent = sel ? `${bj.kode} · ${bj.short}` : bj.short;
       if (sel) {
         if (focusTab) btn.focus();
-        btn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+        if (canScrollX) btn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
       }
     });
 
@@ -666,6 +668,10 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
             <strong id="molis-hud-title">${first.judul}</strong>
             <span id="molis-hud-text">${first.teks}</span>
           </div>
+          <div class="molis-hud-meta">
+            <span class="molis-hud-out" id="molis-hud-out">${first.output}</span>
+            <button class="molis-reset-btn" id="molis-reset-btn" type="button" data-zoom-reset hidden>Reset 1&times;</button>
+          </div>
           <div class="molis-mob-pills" role="group" aria-label="Pilih titik fokus MoLis">
             ${MOLIS_SPOTS.map((s, i) => `<button class="molis-mob-pill${i === 0 ? " is-active" : ""}" type="button" data-pin="${i}" aria-pressed="${i === 0}">${s.id} · ${s.kode}</button>`).join("")}
           </div>
@@ -703,6 +709,10 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
       callout.classList.toggle("is-open", shouldZoom);
       callout.setAttribute("aria-hidden", String(!shouldZoom));
     }
+    const resetBtn = host.querySelector("#molis-reset-btn");
+    if (resetBtn) {
+      resetBtn.hidden = !shouldZoom;
+    }
   };
 
   const setActive = (idx, nextZoom = zoomed) => {
@@ -713,6 +723,7 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
     const chip = host.querySelector("#molis-hud-chip");
     const title = host.querySelector("#molis-hud-title");
     const text = host.querySelector("#molis-hud-text");
+    const hudOut = host.querySelector("#molis-hud-out");
     const cChip = host.querySelector("#molis-callout-chip");
     const cTitle = host.querySelector("#molis-callout-title");
     const cDesc = host.querySelector("#molis-callout-desc");
@@ -727,6 +738,7 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
     if (chip) chip.textContent = chipStr;
     if (title) title.textContent = s.judul;
     if (text) text.textContent = s.teks;
+    if (hudOut) hudOut.textContent = s.output;
     if (cChip) cChip.textContent = chipStr;
     if (cTitle) cTitle.textContent = s.judul;
     if (cDesc) cDesc.textContent = s.teks;

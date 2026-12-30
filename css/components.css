@@ -716,6 +716,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .jur-gtab-lbl-kode { display: none; }
   .jur-gtab.is-active .jur-gtab-label {
     background: #1a1416;
     border: 1.5px solid #f7c00b;
@@ -1024,9 +1025,12 @@
     .jur-v2-tabs {
       grid-template-columns: repeat(7, minmax(128px, 1fr));
       overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x;
       -webkit-overflow-scrolling: touch;
       scroll-snap-type: x proximity;
-      padding-bottom: 18px;
+      padding: 18px 2px 18px;
     }
     .jur-gtab { scroll-snap-align: center; }
     .jur-v2-stage-inner { grid-template-columns: minmax(0, 1fr); }
@@ -1036,6 +1040,42 @@
   @media (max-width: 640px) {
     .jur-v2-head-r { justify-items: start; }
     .jur-v2-head-actions { justify-content: flex-start; }
+    .jur-v2-tabs {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px 8px;
+      overflow: visible;
+      scroll-snap-type: none;
+      touch-action: auto;
+      padding: 16px 0 8px;
+    }
+    .jur-gtab { scroll-snap-align: none; }
+    .jur-gtab:nth-child(-n+4) { grid-column: span 3; }
+    .jur-gtab:nth-child(n+5) { grid-column: span 4; }
+    .jur-gtab:hover { transform: translateY(-2px); }
+    .jur-gtab.is-active { transform: translateY(-3px); }
+    .jur-gtab-frame {
+      aspect-ratio: auto;
+      height: 56px;
+      border-radius: 10px;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.28);
+    }
+    .jur-gtab-tape {
+      top: -9px;
+      padding: 2px 6px;
+      font-size: 0.5rem;
+      letter-spacing: 0.03em;
+    }
+    .jur-gtab-code { display: none; }
+    .jur-gtab-label {
+      margin-top: -10px;
+      padding: 3px 9px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      max-width: 100%;
+    }
+    .jur-gtab-lbl-full { display: none; }
+    .jur-gtab-lbl-kode { display: inline; }
     .jur-v2-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .jur-tile, .jur-tile-inner { min-height: 132px; }
     .jur-tile-face { padding: 11px 11px; gap: 6px; border-radius: 12px; }
@@ -1046,8 +1086,8 @@
     .jur-tile:last-child { grid-column: span 2; }
     .jur-tile:last-child, .jur-tile:last-child .jur-tile-inner { min-height: 108px; }
     .jur-v2-arch { box-shadow: none; }
-    .jur-v2-tabs-outer { margin-bottom: -42px; }
-    .jur-v2-stage { padding-top: 66px; }
+    .jur-v2-tabs-outer { margin-bottom: -18px; }
+    .jur-v2-stage { padding-top: 46px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .jur-tile-inner, .jur-gtab-shutter, .jur-gtab-tape, .jur-gtab, .jur-tile, .jur-v2-spec, .jur-v2-arch, .jur-v2-arch img, .jur-v2-arch-curtain { transition: none; }
