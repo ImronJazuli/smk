@@ -119,8 +119,11 @@
     background-color: #4a0812;
   }
   .hero-plaque {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
     margin-top: -26px;
-    padding: 10px 30px;
+    padding: 9px 26px 9px 18px;
     border-radius: 12px;
     background: #faf7f0;
     color: #1a1416;
@@ -131,6 +134,13 @@
     letter-spacing: -0.02em;
     box-shadow: 0 6px 18px -6px rgb(26 20 22 / 0.35);
     white-space: nowrap;
+  }
+  .hero-plaque-logo {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
   }
   :root[data-theme="dusk"] .hero-plaque {
     background: #221417;
@@ -170,10 +180,15 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 68px;
-    height: 2px;
-    background: #1a1416;
+    bottom: 0;
+    height: 76px;
+    background: #ecd8cf;
+    border-top: 2px solid #1a1416;
     z-index: 1;
+  }
+  :root[data-theme="dusk"] .hero-veranda-rail {
+    background: #271317;
+    border-top-color: rgb(247 192 11 / 0.25);
   }
 
   /* Rich Obsidian-Maroon Hatched Bottom Plinth */
@@ -195,8 +210,13 @@
     z-index: 12;
     pointer-events: none;
     overflow: hidden;
+    opacity: 0;
     clip-path: inset(var(--m-t, 58%) var(--m-r, 38%) var(--m-b, 5%) var(--m-l, 38%) round var(--m-rad, 170px) var(--m-rad, 170px) 0 0);
-    will-change: clip-path;
+    transition: opacity 0.28s ease;
+    will-change: clip-path, opacity;
+  }
+  .hero-masuk.is-portal-live {
+    opacity: 1;
   }
   .hero-masuk img {
     width: 100%;
@@ -236,14 +256,14 @@
   .hero-arch-img--mobile { display: none; }
   .hero-portal-slot { background: transparent; box-shadow: none; }
 
-  /* 7 TALL Stately Real HD Arched Photo Windows spanning veranda wall (exact SMA Arunika height!) */
+  /* 7 Architectural Arched Krepyak Windows (SMA Arunika proportions + 3D hinged closed -> open!) */
   .hero-arches-row {
     position: relative;
-    width: min(100% - 24px, 1440px);
-    padding-inline: clamp(10px, 1.6vw, 28px);
+    width: min(100% - 12px, 1440px);
+    padding-inline: clamp(32px, 3.8vw, 56px);
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2.05fr) repeat(3, minmax(0, 1fr));
-    gap: clamp(10px, 1.6vw, 28px);
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.88fr) repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 48px);
     align-items: end;
     z-index: 5;
   }
@@ -254,72 +274,159 @@
     align-items: center;
     text-decoration: none;
     color: inherit;
-    transition: transform 0.35s var(--ease-pegas);
+    transition: transform 0.35s var(--ease-pegas), opacity 0.3s ease;
   }
-  .hero-arch-card:hover { transform: translateY(-6px); }
+  .hero-arch-card--center {
+    margin-inline: clamp(6px, 0.9vw, 14px);
+  }
+  .hero-arch-card:not(.hero-arch-card--center) {
+    opacity: max(0, calc(1 - var(--m-maju, 0) * 1.9));
+  }
+  .hero-arch-card:hover { transform: translateY(-4px); }
+
+  /* UNIFORM badges above all 6 side windows -> shift to Gold #f7c00b on hover/focus! */
   .hero-arch-label {
-    margin-bottom: 8px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: clamp(0.64rem, 0.8vw, 0.76rem);
+    position: relative;
+    z-index: 8;
+    margin-bottom: 10px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: clamp(0.66rem, 0.82vw, 0.78rem);
     font-weight: 800;
-    letter-spacing: 0.03em;
-    background: #1a1416;
+    letter-spacing: 0.02em;
+    background: #380f16;
     color: #faf7f0;
-    box-shadow: 0 3px 10px -2px rgb(26 20 22 / 0.25);
+    border: 1.5px solid #1a1416;
+    box-shadow: 0 3px 10px -2px rgb(26 20 22 / 0.28);
     white-space: nowrap;
     opacity: max(0, calc(1 - var(--m-maju, 0) * 3.8));
+    transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, transform 0.28s var(--ease-pegas), box-shadow 0.24s ease;
   }
-  .hero-arch-label--gold { background: #f7c00b; color: #1a1416; }
-  .hero-arch-label--maroon { background: #8e0716; color: #faf7f0; }
+  :root[data-theme="dusk"] .hero-arch-label {
+    background: #2b1318;
+    border-color: rgb(247 192 11 / 0.55);
+    color: #faf7f0;
+  }
+  .hero-arch-card:hover .hero-arch-label,
+  .hero-arch-card:focus-visible .hero-arch-label {
+    background: #f7c00b;
+    color: #1a1416;
+    border-color: #1a1416;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px -4px rgb(247 192 11 / 0.52);
+  }
 
   .hero-arch-frame {
     position: relative;
     width: 100%;
-    height: clamp(205px, 27svh, 258px);
-    border-radius: 999px 999px 0 0;
+    height: clamp(192px, 24.5svh, 224px);
+    border-radius: 50% 50% 0 0 / 48% 48% 0 0;
     background: #1a1416;
-    padding: 5px 5px 0 5px;
+    border: 3px solid #1a1416;
+    border-bottom: 0;
     overflow: visible;
-    box-shadow: 0 12px 26px -10px rgb(26 20 22 / 0.38);
+    perspective: 920px;
+    transform-style: preserve-3d;
+    box-shadow: 0 12px 26px -10px rgb(26 20 22 / 0.34);
   }
   .hero-arch-card--center .hero-arch-frame {
-    height: clamp(248px, 34svh, 318px);
-    padding: 5px 5px 0 5px;
-    border: 2.5px solid #f7c00b;
+    height: clamp(232px, 31svh, 278px);
+    border-radius: 50% 50% 0 0 / 52% 52% 0 0;
+    border: 3px solid #1a1416;
     border-bottom: 0;
+    perspective: 1120px;
+  }
+  :root[data-theme="dusk"] .hero-arch-frame {
+    border-color: rgb(247 192 11 / 0.5);
+  }
+  .hero-arch-clip {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    z-index: 1;
+    background: #1a1416;
   }
   .hero-arch-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center 22%;
-    border-radius: 999px 999px 0 0;
     display: block;
     transition: transform 0.55s var(--ease-lembut);
   }
-  .hero-arch-card:hover .hero-arch-img { transform: scale(1.06); }
+  .hero-arch-img--center-under { object-position: center 40%; }
+  .hero-arch-card:hover .hero-arch-img { transform: scale(1.07); }
 
-  /* Maroon louvered shutters flanking each tall arch */
+  /* REAL 3D Hinged Twin Maroon Krepyak Shutters: CLOSED (0deg) on fresh load -> swing OPEN (±126deg) center-out! */
   .arch-shutter {
     position: absolute;
+    top: 0;
     bottom: 0;
-    top: 22%;
-    width: 13px;
-    background: repeating-linear-gradient(to bottom, #8e0716 0 7px, #3a0f16 7px 9px);
-    border: 1.8px solid #1a1416;
-    border-radius: 2px;
-    transform-origin: right center;
+    width: 50.5%;
+    z-index: 4;
+    background:
+      linear-gradient(to right, #5e0b15 0 4px, transparent 4px calc(100% - 4px), #5e0b15 calc(100% - 4px) 100%),
+      repeating-linear-gradient(to bottom, #8e0716 0 7px, #430811 7px 9.5px);
+    border: 2px solid #1a1416;
+    backface-visibility: visible;
     pointer-events: none;
-    transition: transform 0.45s var(--ease-pegas);
+    transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    transition-delay: calc(var(--wi, 0) * 110ms + 120ms);
+    box-shadow: inset 0 0 0 1px rgb(247 192 11 / 0.14);
   }
-  .arch-shutter--l { left: -12px; transform: skewY(-10deg); }
-  .arch-shutter--r { right: -12px; transform-origin: left center; transform: skewY(10deg); }
-  .hero-arch-card--center .arch-shutter { width: 18px; top: 14%; }
-  .hero-arch-card--center .arch-shutter--l { left: -16px; }
-  .hero-arch-card--center .arch-shutter--r { right: -16px; }
-  .hero-arch-card:hover .arch-shutter--l { transform: skewY(-10deg) scaleX(0.55); }
-  .hero-arch-card:hover .arch-shutter--r { transform: skewY(10deg) scaleX(0.55); }
+  :root[data-theme="dusk"] .arch-shutter {
+    background:
+      linear-gradient(to right, #3a070d 0 4px, transparent 4px calc(100% - 4px), #3a070d calc(100% - 4px) 100%),
+      repeating-linear-gradient(to bottom, #6d0b17 0 7px, #29060b 7px 9.5px);
+    border-color: #0d0608;
+  }
+  .arch-shutter--l {
+    left: 0;
+    border-radius: 100% 0 0 0 / 48% 0 0 0;
+    transform-origin: left center;
+    transform: rotateY(0deg);
+  }
+  .arch-shutter--r {
+    right: 0;
+    border-radius: 0 100% 0 0 / 0 48% 0 0;
+    transform-origin: right center;
+    transform: rotateY(0deg);
+  }
+  .hero-arch-card--center .arch-shutter--l { border-radius: 100% 0 0 0 / 52% 0 0 0; }
+  .hero-arch-card--center .arch-shutter--r { border-radius: 0 100% 0 0 / 0 52% 0 0; }
+
+  /* Open state applied on load in center-out wave (crisp edge-on angled shutters, ZERO neighbor overlap!) */
+  .hero-arches-row.is-open .arch-shutter--l {
+    transform: rotateY(-106deg);
+  }
+  .hero-arches-row.is-open .arch-shutter--r {
+    transform: rotateY(106deg);
+  }
+  .hero-arches-row.is-open .hero-arch-card--center .arch-shutter--l {
+    transform: rotateY(-102deg);
+  }
+  .hero-arches-row.is-open .hero-arch-card--center .arch-shutter--r {
+    transform: rotateY(102deg);
+  }
+  .hero-arches-row.is-settled .arch-shutter {
+    transition: transform 0.42s var(--ease-pegas), opacity 0.25s ease;
+    transition-delay: 0ms;
+  }
+  /* Hover swings the hovered window's shutters subtly wider open without colliding! */
+  .hero-arches-row.is-open .hero-arch-card:hover .arch-shutter--l {
+    transform: rotateY(-116deg);
+  }
+  .hero-arches-row.is-open .hero-arch-card:hover .arch-shutter--r {
+    transform: rotateY(116deg);
+  }
+  /* Center portal shutters swing cleanly out as user scrolls into portal */
+  .hero-arches-row.is-settled .hero-arch-card--center .arch-shutter--l {
+    transform: rotateY(calc(-102deg - var(--m-maju, 0) * 38deg));
+  }
+  .hero-arches-row.is-settled .hero-arch-card--center .arch-shutter--r {
+    transform: rotateY(calc(102deg + var(--m-maju, 0) * 38deg));
+  }
 
   /* Dusk mode architectural overrides (Merah-Hitam-Emas Night!) */
   .facade-stars { opacity: 0; transition: opacity 0.5s ease; }
@@ -898,6 +1005,10 @@
     .hero-veranda-band { flex: 0 0 auto; padding-top: 14px; }
     .hero-veranda-rail { display: none; }
     .hero-plinth-band { flex: 0 0 22px; }
+    .hero-arches-row.is-open .arch-shutter--l,
+    .arch-shutter--l { transform: rotateY(-106deg) !important; transition: none !important; }
+    .hero-arches-row.is-open .arch-shutter--r,
+    .arch-shutter--r { transform: rotateY(106deg) !important; transition: none !important; }
     .hero-masuk { display: none; }
     .hero-arch-img--mobile { display: block; }
     .hero-portal-slot { background: #1a1416; }
@@ -928,6 +1039,10 @@
     .hero-sticky { position: relative; top: 0; height: auto; min-height: auto; }
     .hero-copy-layer { position: relative; top: 0; left: 0; transform: none; width: 100%; opacity: 1; padding: 32px 16px 24px; }
     .hero-facade-layer { position: relative; transform: none; height: 460px; }
+    .hero-arches-row.is-open .arch-shutter--l,
+    .arch-shutter--l { transform: rotateY(-106deg) !important; transition: none !important; }
+    .hero-arches-row.is-open .arch-shutter--r,
+    .arch-shutter--r { transform: rotateY(106deg) !important; transition: none !important; }
     .hero-masuk { display: none; }
     .hero-arch-img--mobile { display: block; }
     .hero-portal-slot { background: #1a1416; }

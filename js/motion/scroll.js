@@ -191,6 +191,25 @@ export function initScrollMotions() {
   const heroFacade = document.querySelector("#hero-facade-layer");
   const heroPortalSlot = document.querySelector("#hero-portal-slot");
   const heroMasuk = document.querySelector("#hero-masuk");
+  const heroArchesRow = document.querySelector("#hero-arches-row");
+
+  // 7 Arched Krepyak Windows: start closed on fresh open, swing smoothly OPEN center-out!
+  if (heroArchesRow) {
+    if (reduce) {
+      heroArchesRow.classList.add("is-open", "is-settled");
+      heroMasuk?.classList.add("is-portal-live");
+    } else {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          heroArchesRow.classList.add("is-open");
+        }, 220);
+        setTimeout(() => {
+          heroArchesRow.classList.add("is-settled");
+          heroMasuk?.classList.add("is-portal-live");
+        }, 1480);
+      });
+    }
+  }
   const suratList = [...document.querySelectorAll(".surat-kepsek")];
   const tiraiFigs = [...document.querySelectorAll(".momen-fig")];
   const pitaWraps = [...document.querySelectorAll(".pita-wrap")];
@@ -576,6 +595,7 @@ export function initScrollMotions() {
       heroTrack.style.setProperty("--m-img", mMasuk.toFixed(4));
       heroTrack.style.setProperty("--m-scrim", mScrim.toFixed(4));
       heroTrack.style.setProperty("--m-fakta", mFakta.toFixed(4));
+      if (heroMasuk && hp > 0.01) heroMasuk.classList.add("is-portal-live");
 
       if (heroMasuk && portalBase) {
         const k = 1 - mMasuk;

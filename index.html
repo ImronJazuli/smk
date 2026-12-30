@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/patterns.css?v=6">
   <link rel="stylesheet" href="css/components.css?v=18">
   <link rel="stylesheet" href="css/pages.css?v=7">
-  <link rel="stylesheet" href="css/motion.css?v=18">
+  <link rel="stylesheet" href="css/motion.css?v=20">
 </head>
 <body id="top">
   <a class="skip-link" href="#isi">Lewati ke konten utama</a>
@@ -102,72 +102,88 @@
             </div>
           </div>
 
-          <!-- BAND B: Full-Bleed Maroon Scalloped Roof + Proud HTML Plaque (NEVER shifts on 1920px!) -->
+          <!-- BAND B: Full-Bleed Maroon Scalloped Roof + Proud HTML Plaque with Official Logo -->
           <div class="hero-roof-band">
-            <div class="hero-plaque">SMKN 1 Tanjunganom</div>
+            <div class="hero-plaque">
+              <img class="hero-plaque-logo" src="assets/img/logo_sm.webp" width="32" height="32" alt="">
+              <span>SMKN 1 Tanjunganom</span>
+            </div>
           </div>
 
           <!-- BAND C: Crisp 135° Hatched Eave Strip -->
           <div class="hero-eave-band" aria-hidden="true"></div>
 
-          <!-- BAND D: Warm Veranda Wall + 7 Tall Stately Arched Photo Windows -->
+          <!-- BAND D: Warm Veranda Wall + 7 Architectural Arched Krepyak Windows (3D hinged closed -> open!) -->
           <div class="hero-veranda-band">
             <div class="hero-veranda-rail" aria-hidden="true"></div>
-            <div class="hero-arches-row">
-              <a class="hero-arch-card" href="#guru-home">
+            <div class="hero-arches-row" id="hero-arches-row">
+              <a class="hero-arch-card" href="#guru-home" style="--wi:3">
                 <span class="hero-arch-label">Guru</span>
                 <div class="hero-arch-frame">
+                  <div class="hero-arch-clip">
+                    <img class="hero-arch-img" src="assets/img/hero_guru_atik.webp" alt="Kepala SMKN 1 Tanjunganom Atik Qura’atul Aini, S.Pd.">
+                  </div>
                   <span class="arch-shutter arch-shutter--l" aria-hidden="true"></span>
                   <span class="arch-shutter arch-shutter--r" aria-hidden="true"></span>
-                  <img class="hero-arch-img" src="assets/img/hero_guru_atik.webp" alt="Kepala SMKN 1 Tanjunganom Atik Qura’atul Aini, S.Pd.">
                 </div>
               </a>
-              <a class="hero-arch-card" href="jurusan.html" data-hide-xs>
-                <span class="hero-arch-label hero-arch-label--gold">Jurusan</span>
+              <a class="hero-arch-card" href="jurusan.html" data-hide-xs style="--wi:2">
+                <span class="hero-arch-label">Jurusan</span>
                 <div class="hero-arch-frame">
+                  <div class="hero-arch-clip">
+                    <img class="hero-arch-img" src="assets/img/hero_jurusan_tbo.webp" alt="Praktik siswa jurusan otomotif TBO/TBKR SMeKTa">
+                  </div>
                   <span class="arch-shutter arch-shutter--l" aria-hidden="true"></span>
                   <span class="arch-shutter arch-shutter--r" aria-hidden="true"></span>
-                  <img class="hero-arch-img" src="assets/img/hero_jurusan_tbo.webp" alt="Praktik siswa jurusan otomotif TBO/TBKR SMeKTa">
                 </div>
               </a>
-              <a class="hero-arch-card" href="#denah-section" data-hide-sm>
+              <a class="hero-arch-card" href="#denah-section" data-hide-sm style="--wi:1">
                 <span class="hero-arch-label">Sekolah</span>
                 <div class="hero-arch-frame">
+                  <div class="hero-arch-clip">
+                    <img class="hero-arch-img" src="assets/img/hero_kampus_courtyard.webp" alt="Area halaman dan kanopi utama SMeKTa">
+                  </div>
                   <span class="arch-shutter arch-shutter--l" aria-hidden="true"></span>
                   <span class="arch-shutter arch-shutter--r" aria-hidden="true"></span>
-                  <img class="hero-arch-img" src="assets/img/hero_kampus_courtyard.webp" alt="Area halaman dan kanopi utama SMeKTa">
                 </div>
               </a>
-              <div class="hero-arch-card hero-arch-card--center" id="hero-portal-card">
-                <span class="hero-arch-label hero-arch-label--gold">Portal · SMeKTa</span>
+              <div class="hero-arch-card hero-arch-card--center" id="hero-portal-card" style="--wi:0">
                 <div class="hero-arch-frame hero-portal-slot" id="hero-portal-slot">
+                  <div class="hero-arch-clip">
+                    <img class="hero-arch-img hero-arch-img--center-under" src="assets/img/hero_portal_pramuka.webp" alt="Siswa-siswi Pramuka di halaman tengah SMKN 1 Tanjunganom">
+                  </div>
                   <span class="arch-shutter arch-shutter--l" aria-hidden="true"></span>
                   <span class="arch-shutter arch-shutter--r" aria-hidden="true"></span>
-                  <img class="hero-arch-img hero-arch-img--mobile" src="assets/img/hero_portal_pramuka.webp" alt="Siswa-siswi Pramuka di halaman tengah SMKN 1 Tanjunganom">
                 </div>
               </div>
-              <a class="hero-arch-card" href="ekskul.html" data-hide-sm>
+              <a class="hero-arch-card" href="ekskul.html" data-hide-sm style="--wi:1">
                 <span class="hero-arch-label">Ekskul</span>
                 <div class="hero-arch-frame">
+                  <div class="hero-arch-clip">
+                    <img class="hero-arch-img" src="assets/img/paskib_asli.webp" alt="Paskibraka Laskar Kobarreka SMKN 1 Tanjunganom" style="object-position:52% 20%;">
+                  </div>
                   <span class="arch-shutter arch-shutter--l" aria-hidden="true"></span>
                   <span class="arch-shutter arch-shutter--r" aria-hidden="true"></span>
-                  <img class="hero-arch-img" src="assets/img/paskib_asli.webp" alt="Paskibraka Laskar Kobarreka SMKN 1 Tanjunganom" style="object-position:52% 20%;">
                 </div>
               </a>
-              <a class="hero-arch-card" href="prestasi.html" data-hide-xs>
-                <span class="hero-arch-label hero-arch-label--maroon">Prestasi</span>
+              <a class="hero-arch-card" href="prestasi.html" data-hide-xs style="--wi:2">
+                <span class="hero-arch-label">Prestasi</span>
                 <div class="hero-arch-frame">
+                  <div class="hero-arch-clip">
+                    <img class="hero-arch-img" src="assets/img/kepsek_atik_awards.webp" alt="Education Awards 2026 SMKN 1 Tanjunganom" style="object-position:60% 18%;">
+                  </div>
                   <span class="arch-shutter arch-shutter--l" aria-hidden="true"></span>
                   <span class="arch-shutter arch-shutter--r" aria-hidden="true"></span>
-                  <img class="hero-arch-img" src="assets/img/kepsek_atik_awards.webp" alt="Education Awards 2026 SMKN 1 Tanjunganom" style="object-position:60% 18%;">
                 </div>
               </a>
-              <a class="hero-arch-card" href="prestasi.html#berita-filter">
+              <a class="hero-arch-card" href="prestasi.html#berita-filter" style="--wi:3">
                 <span class="hero-arch-label">Mading</span>
                 <div class="hero-arch-frame">
+                  <div class="hero-arch-clip">
+                    <img class="hero-arch-img" src="assets/img/hero_mading_podcast.webp" alt="Studio Podcast resmi SMeKTa Channel" style="object-position:58% 42%;">
+                  </div>
                   <span class="arch-shutter arch-shutter--l" aria-hidden="true"></span>
                   <span class="arch-shutter arch-shutter--r" aria-hidden="true"></span>
-                  <img class="hero-arch-img" src="assets/img/hero_mading_podcast.webp" alt="Studio Podcast resmi SMeKTa Channel" style="object-position:58% 42%;">
                 </div>
               </a>
             </div>
@@ -497,7 +513,7 @@
   <script type="module">
     import { mountChrome } from "./js/widgets/chrome.js?v=10";
     import { initThemeToggle } from "./js/motion/theme.js?v=2";
-    import { initScrollMotions } from "./js/motion/scroll.js?v=20";
+    import { initScrollMotions } from "./js/motion/scroll.js?v=21";
     import { mountHelaiKain, mountJurusanTabs, mountEkskulGrid, mountMolisSpotlight, mountGuruRail, initLightbox, initExclusiveDetails } from "./js/widgets/interactive.js?v=16";
     import { mountKarcisSpmb } from "./js/widgets/karcisSpmb.js?v=9";
     import { mountRodaKalender } from "./js/widgets/rodaKalender.js?v=9";
