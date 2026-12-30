@@ -392,6 +392,32 @@ export function initScrollMotions() {
   const inkEntries = inkBlocks.map((el) => ({ el, words: [...el.querySelectorAll(".iw")] }));
   const ekRoot = document.querySelector("[data-ek-root]");
   const jurRoot = document.querySelector("[data-jur-root]");
+  const kainBolt = document.querySelector(".helai-daftar");
+  const molisV2 = document.querySelector(".molis-v2");
+  const kalPanel = document.querySelector(".kal-panel");
+  const faqAcc = document.querySelector(".accordion");
+
+  // Live analog clock hands on B2-M Hero Clocktower (WIB / local time)
+  const clkH = document.querySelector("#hero-clock-h");
+  const clkM = document.querySelector("#hero-clock-m");
+  const clkS = document.querySelector("#hero-clock-s");
+  if (clkH && clkM && clkS) {
+    const tickClock = () => {
+      const now = new Date();
+      const s = now.getSeconds();
+      const m = now.getMinutes() + s / 60;
+      const h = (now.getHours() % 12) + m / 60;
+      clkH.setAttribute("transform", `rotate(${(h * 30).toFixed(1)} 50 50)`);
+      clkM.setAttribute("transform", `rotate(${(m * 6).toFixed(1)} 50 50)`);
+      clkS.setAttribute("transform", `rotate(${(s * 6).toFixed(1)} 50 50)`);
+    };
+    tickClock();
+    if (!reduce) {
+      setInterval(() => {
+        if (!document.hidden) tickClock();
+      }, 1000);
+    }
+  }
   const ekTape = ekRoot?.querySelector(".ek-tape") || null;
   const ekHead = ekRoot?.querySelector(".ek-head") || ekRoot;
   const ekGrid = ekRoot?.querySelector("#ek-cards-grid") || null;
@@ -424,6 +450,10 @@ export function initScrollMotions() {
     ...pitaWraps,
     ekRoot,
     jurRoot,
+    kainBolt,
+    molisV2,
+    kalPanel,
+    faqAcc,
     ekHomeGrid,
     ...karcisCards,
     ...lanyards,
@@ -490,6 +520,10 @@ export function initScrollMotions() {
       : [];
     const doEk = !reduce && ekRoot && (forceAll || visible.has(ekRoot));
     const rJur = !reduce && jurRoot && (forceAll || visible.has(jurRoot)) ? jurRoot.getBoundingClientRect() : null;
+    const rKain = !reduce && kainBolt && (forceAll || visible.has(kainBolt)) ? kainBolt.getBoundingClientRect() : null;
+    const rMol = !reduce && molisV2 && (forceAll || visible.has(molisV2)) ? molisV2.getBoundingClientRect() : null;
+    const rKal = !reduce && kalPanel && (forceAll || visible.has(kalPanel)) ? kalPanel.getBoundingClientRect() : null;
+    const rFaq = !reduce && faqAcc && (forceAll || visible.has(faqAcc)) ? faqAcc.getBoundingClientRect() : null;
     const rEkRoot = doEk ? ekRoot.getBoundingClientRect() : null;
     const rEkHead = doEk && ekTape && ekHead ? ekHead.getBoundingClientRect() : rEkRoot;
     const rEkRows = doEk && ekGrid ? ekRowSamples.map((s) => (s ? s.getBoundingClientRect() : null)) : [];
@@ -615,6 +649,30 @@ export function initScrollMotions() {
       const jp = clamp01((vh * 0.96 - rJur.top) / (vh * 0.62));
       jurRoot.style.setProperty("--jur-p", jp.toFixed(3));
       if (rJur.top < vh * 0.88) jurRoot.classList.add("is-jur-in");
+    }
+
+    // E2c. Empat Kain Cloth Unfold (--kain-p)
+    if (rKain && kainBolt) {
+      const kp = clamp01((vh * 0.98 - rKain.top) / (vh * 0.34));
+      kainBolt.style.setProperty("--kain-p", kp.toFixed(3));
+    }
+
+    // E2d. MoLis Panoramic Frame Unbox + 4-Card Stagger
+    if (rMol && molisV2) {
+      const mp = clamp01((vh * 0.96 - rMol.top) / (vh * 0.54));
+      molisV2.style.setProperty("--mol-p", mp.toFixed(3));
+      if (rMol.top < vh * 0.86) molisV2.classList.add("is-mol-in");
+    }
+
+    // E2e. Kalender Roda SVG Scroll Drift (--kal-p)
+    if (rKal && kalPanel) {
+      const klp = clamp01((vh * 1.0 - rKal.top) / (vh + rKal.height * 0.5));
+      kalPanel.style.setProperty("--kal-p", klp.toFixed(3));
+    }
+
+    // E2f. FAQ Accordion Staggered Slide-In
+    if (rFaq && faqAcc && rFaq.top < vh * 0.88) {
+      faqAcc.classList.add("is-faq-in");
     }
 
     // E3. Karcis Ticket Stand-Up

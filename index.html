@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/patterns.css?v=6">
   <link rel="stylesheet" href="css/components.css?v=18">
   <link rel="stylesheet" href="css/pages.css?v=7">
-  <link rel="stylesheet" href="css/motion.css?v=16">
+  <link rel="stylesheet" href="css/motion.css?v=18">
 </head>
 <body id="top">
   <a class="skip-link" href="#isi">Lewati ke konten utama</a>
@@ -29,10 +29,9 @@
 
         <!-- Unified full-height facade & tall 7-arch veranda (dolly-in scale 1 -> 1.52 on scroll) -->
         <div class="hero-facade-layer" id="hero-facade-layer">
-          <!-- BAND A: Open Sky, Clouds, Headline, Form & Subtitle flanked by Left Wing & Right Clock Tower -->
+          <!-- BAND A: Open Sky, Clouds, Rolling Hills + Real Illustrated B1-M, B2-M (live clock), P2b Wind-Swaying Trees & F1 Rippling Flag -->
           <div class="hero-sky-band">
             <svg class="hero-sky-svg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-              <!-- Distant Stars (Dusk mode only) -->
               <g class="facade-stars">
                 <circle cx="155" cy="54" r="1.9" fill="#f7c00b"/>
                 <circle cx="310" cy="34" r="1.5" fill="#faf7f0"/>
@@ -43,61 +42,64 @@
                 <circle cx="1160" cy="58" r="1.7" fill="#f7c00b"/>
                 <circle cx="1320" cy="30" r="1.5" fill="#faf7f0"/>
               </g>
-              <!-- Soft Clouds -->
               <g class="facade-cloud facade-cloud--1">
-                <path transform="translate(92, 40) scale(1.2)" d="M12 35 C-4 35 -4 13 14 14 C17 -3 42 -5 50 9 C61 2 77 10 75 22 C86 24 85 35 73 35 Z" fill="#ffffff" stroke="#1a1416" stroke-width="1.3" stroke-linejoin="round"/>
+                <path transform="translate(88, 36) scale(1.18)" d="M12 35 C-4 35 -4 13 14 14 C17 -3 42 -5 50 9 C61 2 77 10 75 22 C86 24 85 35 73 35 Z" fill="#ffffff" fill-opacity="0.88" stroke="#1a1416" stroke-opacity="0.2" stroke-width="1"/>
               </g>
               <g class="facade-cloud facade-cloud--2">
-                <path transform="translate(1248, 28) scale(1.2)" d="M12 35 C-4 35 -4 13 14 14 C17 -3 42 -5 50 9 C61 2 77 10 75 22 C86 24 85 35 73 35 Z" fill="#ffffff" stroke="#1a1416" stroke-width="1.3" stroke-linejoin="round"/>
+                <path transform="translate(1224, 24) scale(1.14)" d="M12 35 C-4 35 -4 13 14 14 C17 -3 42 -5 50 9 C61 2 77 10 75 22 C86 24 85 35 73 35 Z" fill="#ffffff" fill-opacity="0.84" stroke="#1a1416" stroke-opacity="0.18" stroke-width="1"/>
               </g>
               <g class="facade-cloud facade-cloud--1">
-                <path transform="translate(332, 200) scale(0.92)" d="M12 35 C-4 35 -4 13 14 14 C17 -3 42 -5 50 9 C61 2 77 10 75 22 C86 24 85 35 73 35 Z" fill="#ffffff" stroke="#1a1416" stroke-width="1.2" stroke-linejoin="round"/>
+                <path transform="translate(362, 168) scale(0.86)" d="M12 35 C-4 35 -4 13 14 14 C17 -3 42 -5 50 9 C61 2 77 10 75 22 C86 24 85 35 73 35 Z" fill="#ffffff" fill-opacity="0.7" stroke="#1a1416" stroke-opacity="0.14" stroke-width="1"/>
               </g>
-              <!-- Rolling Hills -->
               <path class="facade-hill-far" d="M0 360 L0 292 C170 250 330 264 500 280 C670 296 830 268 990 248 C1150 228 1300 258 1440 278 L1440 360 Z" fill="#eadad2"/>
               <path class="facade-hill-near" d="M0 360 L0 314 C210 286 400 304 600 318 C800 332 990 304 1190 290 C1320 282 1390 294 1440 306 L1440 360 Z" fill="#dfcbc2"/>
-              <!-- Left Wing Building & Burgundy Trees -->
-              <rect class="facade-wing-wall" x="-2" y="208" width="286" height="156" fill="#f6f1ec" stroke="#1a1416" stroke-width="2.2"/>
-              <path class="facade-wing-roof" d="M-2 152 L264 152 L310 208 L-2 208 Z" fill="#7a1622" stroke="#1a1416" stroke-width="2.2" stroke-linejoin="round"/>
-              <line x1="40" y1="152" x2="40" y2="208" stroke="#1a1416" stroke-width="1.2" opacity="0.32"/>
-              <line x1="88" y1="152" x2="88" y2="208" stroke="#1a1416" stroke-width="1.2" opacity="0.32"/>
-              <line x1="136" y1="152" x2="136" y2="208" stroke="#1a1416" stroke-width="1.2" opacity="0.32"/>
-              <line x1="184" y1="152" x2="184" y2="208" stroke="#1a1416" stroke-width="1.2" opacity="0.32"/>
-              <line x1="232" y1="152" x2="232" y2="208" stroke="#1a1416" stroke-width="1.2" opacity="0.32"/>
-              <rect class="facade-wing-win" x="30" y="236" width="30" height="50" rx="15" fill="#efe5df" stroke="#1a1416" stroke-width="1.8"/>
-              <rect class="facade-wing-win facade-wing-win--lit" x="84" y="236" width="30" height="50" rx="15" fill="#efe5df" stroke="#1a1416" stroke-width="1.8"/>
-              <rect class="facade-wing-win" x="138" y="236" width="30" height="50" rx="15" fill="#efe5df" stroke="#1a1416" stroke-width="1.8"/>
-              <rect class="facade-wing-win facade-wing-win--lit" x="192" y="236" width="30" height="50" rx="15" fill="#efe5df" stroke="#1a1416" stroke-width="1.8"/>
-              <circle cx="48" cy="318" r="56" fill="#5e2329" stroke="#1a1416" stroke-width="2"/>
-              <circle cx="132" cy="328" r="46" fill="#8e2c33" stroke="#1a1416" stroke-width="2"/>
-              <circle cx="294" cy="330" r="42" fill="#a5433d" stroke="#1a1416" stroke-width="1.9"/>
-              <circle cx="348" cy="340" r="32" fill="#7a1622" stroke="#1a1416" stroke-width="1.8"/>
-              <polygon points="244,218 282,312 206,312" fill="#6e0c18" stroke="#1a1416" stroke-width="2" stroke-linejoin="round"/>
-              <polygon points="244,258 292,358 196,358" fill="#8e0716" stroke="#1a1416" stroke-width="2" stroke-linejoin="round"/>
-              <!-- Right Wing, Waving Flag & Clock Tower -->
-              <line x1="1084" y1="358" x2="1084" y2="148" stroke="#1a1416" stroke-width="3.8" stroke-linecap="round"/>
-              <g class="facade-flag">
-                <path transform="translate(1086, 150) scale(1.12)" d="M0 2 C16 -4 28 8 48 2 L48 16 C28 22 16 10 0 16 Z" fill="#8e0716"/>
-                <path transform="translate(1086, 166) scale(1.12)" d="M0 2 C16 -4 28 8 48 2 L48 16 C28 22 16 10 0 16 Z" fill="#ffffff"/>
-                <path transform="translate(1086, 150) scale(1.12)" d="M0 2 C16 -4 28 8 48 2 L48 30 C28 36 16 24 0 30" fill="none" stroke="#1a1416" stroke-width="1.5"/>
-              </g>
-              <polygon points="1030,242 1064,326 996,326" fill="#6e0c18" stroke="#1a1416" stroke-width="1.9" stroke-linejoin="round"/>
-              <polygon points="1030,276 1074,358 986,358" fill="#8e0716" stroke="#1a1416" stroke-width="1.9" stroke-linejoin="round"/>
-              <rect class="facade-wing-wall" x="1138" y="208" width="304" height="156" fill="#f6f1ec" stroke="#1a1416" stroke-width="2.2"/>
-              <path class="facade-wing-roof" d="M1160 152 L1442 152 L1442 208 L1120 208 Z" fill="#7a1622" stroke="#1a1416" stroke-width="2.2" stroke-linejoin="round"/>
-              <line x1="1182" y1="152" x2="1182" y2="208" stroke="#1a1416" stroke-width="1.2" opacity="0.32"/>
-              <line x1="1228" y1="152" x2="1228" y2="208" stroke="#1a1416" stroke-width="1.2" opacity="0.32"/>
-              <rect class="facade-wing-win" x="1166" y="236" width="30" height="50" rx="15" fill="#efe5df" stroke="#1a1416" stroke-width="1.8"/>
-              <rect class="facade-wing-win facade-wing-win--lit" x="1214" y="236" width="30" height="50" rx="15" fill="#efe5df" stroke="#1a1416" stroke-width="1.8"/>
-              <rect class="facade-wing-wall" x="1264" y="132" width="96" height="232" fill="#f6f1ec" stroke="#1a1416" stroke-width="2.2"/>
-              <path class="facade-main-roof" d="M1248 132 L1312 68 L1376 132 Z" fill="#8e0716" stroke="#1a1416" stroke-width="2.3" stroke-linejoin="round"/>
-              <line x1="1312" y1="68" x2="1312" y2="54" stroke="#1a1416" stroke-width="2.6"/>
-              <circle cx="1312" cy="51" r="3.5" fill="#f7c00b" stroke="#1a1416" stroke-width="1"/>
-              <circle class="facade-clock-face" cx="1312" cy="176" r="24" fill="#ffffff" stroke="#1a1416" stroke-width="2.4"/>
-              <path d="M1312 160 L1312 176 L1302 186" fill="none" stroke="#1a1416" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="1396" cy="318" r="54" fill="#5e2329" stroke="#1a1416" stroke-width="2"/>
-              <circle cx="1152" cy="334" r="38" fill="#8e2c33" stroke="#1a1416" stroke-width="1.9"/>
             </svg>
+
+            <!-- Drifting Flamboyant Petals (morning breeze) -->
+            <div class="hero-petals" aria-hidden="true">
+              <span class="hero-petal hero-petal--1"></span>
+              <span class="hero-petal hero-petal--2"></span>
+              <span class="hero-petal hero-petal--3"></span>
+              <span class="hero-petal hero-petal--4"></span>
+              <span class="hero-petal hero-petal--5"></span>
+              <span class="hero-petal hero-petal--6"></span>
+            </div>
+
+            <!-- Real Illustrated Hero Scene: B1-M Left Wing + B2-M Clocktower + P2b Trees + F1 Split Animated Flag -->
+            <div class="hero-real-scene" aria-hidden="true">
+              <!-- Left Heritage Maroon Building (B1-M) -->
+              <img class="hero-real-bld hero-real-bld--l" src="assets/img/hero_bld_left.webp" width="1020" height="417" alt="" decoding="async">
+
+              <!-- Right Maroon Clocktower (B2-M) + Live Analog Clock Hands -->
+              <div class="hero-real-bld hero-real-bld--r">
+                <img src="assets/img/hero_bld_right.webp" width="736" height="741" alt="" decoding="async">
+                <svg class="hero-clock-live" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="41" fill="#faf4e6"/>
+                  <circle cx="50" cy="50" r="41" fill="none" stroke="#8c6438" stroke-width="2.6"/>
+                  <g stroke="#2a1d19" stroke-width="2.6" stroke-linecap="round">
+                    <line x1="50" y1="14" x2="50" y2="21"/><line x1="50" y1="79" x2="50" y2="86"/>
+                    <line x1="14" y1="50" x2="21" y2="50"/><line x1="79" y1="50" x2="86" y2="50"/>
+                  </g>
+                  <line id="hero-clock-h" x1="50" y1="50" x2="50" y2="28" stroke="#1a1416" stroke-width="5.2" stroke-linecap="round"/>
+                  <line id="hero-clock-m" x1="50" y1="50" x2="50" y2="20" stroke="#1a1416" stroke-width="3.6" stroke-linecap="round"/>
+                  <line id="hero-clock-s" x1="50" y1="54" x2="50" y2="17" stroke="#8e0716" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="50" cy="50" r="4.2" fill="#de9e00" stroke="#1a1416" stroke-width="1.2"/>
+                </svg>
+              </div>
+
+              <!-- Photorealistic Animated Merah Putih Flag (F1 split pole + rippling satin cloth) -->
+              <div class="hero-real-flag">
+                <img class="hero-flag-pole" src="assets/img/hero_flag_pole.webp" width="537" height="1000" alt="" decoding="async">
+                <span class="hero-flag-cloth-wrap">
+                  <img class="hero-flag-cloth" src="assets/img/hero_flag_cloth.webp" width="537" height="1000" alt="" decoding="async">
+                </span>
+              </div>
+
+              <!-- Organic Flamboyan Maroon Trees (P2b) gently swaying in the breeze -->
+              <img class="hero-real-tree hero-real-tree--fl" src="assets/img/hero_tree_flamboyan.webp" width="720" height="551" alt="" decoding="async">
+              <img class="hero-real-tree hero-real-tree--lm" src="assets/img/hero_tree_flamboyan.webp" width="720" height="551" alt="" decoding="async">
+              <img class="hero-real-tree hero-real-tree--rt" src="assets/img/hero_tree_flamboyan.webp" width="720" height="551" alt="" decoding="async">
+            </div>
           </div>
 
           <!-- BAND B: Full-Bleed Maroon Scalloped Roof + Proud HTML Plaque (NEVER shifts on 1920px!) -->
@@ -495,7 +497,7 @@
   <script type="module">
     import { mountChrome } from "./js/widgets/chrome.js?v=10";
     import { initThemeToggle } from "./js/motion/theme.js?v=2";
-    import { initScrollMotions } from "./js/motion/scroll.js?v=18";
+    import { initScrollMotions } from "./js/motion/scroll.js?v=20";
     import { mountHelaiKain, mountJurusanTabs, mountEkskulGrid, mountMolisSpotlight, mountGuruRail, initLightbox, initExclusiveDetails } from "./js/widgets/interactive.js?v=16";
     import { mountKarcisSpmb } from "./js/widgets/karcisSpmb.js?v=9";
     import { mountRodaKalender } from "./js/widgets/rodaKalender.js?v=9";
