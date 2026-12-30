@@ -1036,8 +1036,15 @@
   @media (max-width: 640px) {
     .jur-v2-head-r { justify-items: start; }
     .jur-v2-head-actions { justify-content: flex-start; }
-    .jur-v2-matrix { grid-template-columns: minmax(0, 1fr); }
-    .jur-tile, .jur-tile-inner { min-height: 138px; }
+    .jur-v2-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .jur-tile, .jur-tile-inner { min-height: 132px; }
+    .jur-tile-face { padding: 11px 11px; gap: 6px; border-radius: 12px; }
+    .jur-tile-tag { font-size: 0.56rem; }
+    .jur-tile-ico { font-size: 0.58rem; }
+    .jur-tile-face h4, .jur-tile-title { font-size: 0.86rem; line-height: 1.2; }
+    .jur-tile-desc { font-size: 0.7rem; line-height: 1.35; }
+    .jur-tile:last-child { grid-column: span 2; }
+    .jur-tile:last-child, .jur-tile:last-child .jur-tile-inner { min-height: 108px; }
     .jur-v2-arch { box-shadow: none; }
     .jur-v2-tabs-outer { margin-bottom: -42px; }
     .jur-v2-stage { padding-top: 66px; }
@@ -1700,8 +1707,32 @@
   }
   @media (max-width: 640px) {
     .guru-rail-shell { padding-top: 22px; }
-    .guru-grid { grid-template-columns: 1fr; gap: 46px; }
-    .guru-verified-bar { padding: 16px; }
+    .guru-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 12px; }
+    .lanyard-rig { margin-top: -14px; margin-bottom: -8px; }
+    .lanyard-rig::before { width: 12px; height: 12px; top: -6px; }
+    .lanyard-strap { width: 12px; height: 18px; }
+    .lanyard-clasp-svg { width: 24px; height: 20px; }
+    .lanyard-face { padding: 14px 10px 12px; border-radius: 14px; }
+    .lanyard-slot { width: 32px; height: 6px; margin-bottom: 8px; }
+    .lanyard-photo { border-radius: 9px; }
+    .lanyard-photo .lanyard-status { left: 6px; bottom: 6px; padding: 2px 6px; font-size: 0.54rem; }
+    .lanyard-caption { padding-top: 9px; gap: 2px; }
+    .lanyard-caption h3 { font-size: 0.82rem; line-height: 1.2; }
+    .lanyard-caption p { font-size: 0.68rem; }
+    .lanyard-back { padding: 24px 10px 12px; gap: 6px; }
+    .lanyard-back-band { height: 13px; }
+    .lanyard-back-body { gap: 5px; }
+    .lanyard-back-body h3 { font-size: 0.86rem; }
+    .lanyard-back-role { font-size: 0.66rem; }
+    .lanyard-back-proof { font-size: 0.66rem; line-height: 1.36; padding-top: 5px; }
+    .lanyard-source { padding: 4px 8px; font-size: 0.6rem; }
+    .lanyard-back-foot { gap: 6px; padding-top: 6px; }
+    .id-barcode { width: 68px; height: 16px; }
+    .lanyard-back-return { font-size: 0.6rem; }
+    .guru-verified-bar { padding: 14px; }
+  }
+  @media (max-width: 340px) {
+    .guru-grid { grid-template-columns: 1fr; gap: 40px; }
   }
 
   /* ---------- Footer Hatched Wordmark (gapura® Bali) ---------- */
@@ -2123,8 +2154,8 @@
     .brand-txt { min-width: 0; }
     .brand-txt span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 155px; }
     .header-end { gap: 6px; flex-shrink: 0; }
-    .ekskul-grid { grid-template-columns: 1fr; }
-    .foot-grid { grid-template-columns: 1fr; }
+    .ekskul-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
     .helai-body { grid-template-columns: 1fr; }
     .foot-motto { text-align: left; }
   }
@@ -2666,8 +2697,72 @@
       border-bottom: 0;
     }
     .ek-day-name { font-size: 0.94rem; }
-    .ek-grid-12 { grid-template-columns: minmax(0, 1fr); gap: 36px; justify-items: center; }
-    .ek-card-slot { max-width: 316px; width: 100%; }
-    .ek-card-slot.is-stagger-down { margin-top: 0; }
+    .ek-grid-12 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 14px;
+      justify-items: stretch;
+    }
+    .ek-card-slot { width: 100%; max-width: none; aspect-ratio: 3 / 4.35; }
+    .ek-card-slot.is-stagger-down { margin-top: 14px; }
+    .ek-card-shadow { inset: 7px -7px -7px 7px; }
+    .ek-front, .ek-back { border-width: 2px; }
+
+    /* Compact Sports card */
+    .ek-front--sports, .ek-back--sports, .ek-shape--sports .ek-card-shadow {
+      clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+    }
+    .ek-sports-foot { padding: 10px 11px 14px; height: 44%; }
+    .ek-sports-badge { top: -8px; right: 10px; font-size: 1.95rem; -webkit-text-stroke: 2.2px #1a1416; }
+    .ek-sports-foot h3 { font-size: 0.96rem; }
+    .ek-sports-foot p { font-size: 0.68rem; }
+
+    /* Compact Arch card */
+    .ek-arch-photo { inset: 6px 6px 30% 6px; }
+    .ek-arch-trim { bottom: 30%; height: 12px; }
+    .ek-arch-foot { height: 30%; padding: 6px 8px; }
+    .ek-arch-foot h3 { font-size: 0.94rem; }
+    .ek-arch-foot p { font-size: 0.66rem; margin-top: 2px; }
+
+    /* Compact Notebook card */
+    .ek-holes { left: 6px; top: 10px; bottom: 10px; }
+    .ek-hole { width: 7px; height: 7px; }
+    .ek-front--notebook::before { left: 20px; }
+    .ek-polaroid-wrap { top: 16px; left: 26px; right: 9px; height: 58%; }
+    .ek-polaroid { padding: 4px 4px 12px; border-width: 1.5px; }
+    .ek-tape-mini { width: 46px; height: 13px; top: -6px; }
+    .ek-nb-foot { left: 26px; right: 8px; bottom: 12px; }
+    .ek-nb-foot h3 { font-size: 0.94rem; }
+    .ek-nb-foot p { font-size: 0.66rem; margin-top: 2px; }
+
+    /* Compact Pennant card */
+    .ek-front--pennant, .ek-back--pennant, .ek-shape--pennant .ek-card-shadow {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 20px), 0 100%);
+    }
+    .ek-pennant-stripe { height: 12px; }
+    .ek-pennant-inner { inset: 16px 7px 26px 7px; border-inline-width: 1.5px; padding: 5px 6px 0; }
+    .ek-pennant-photo { border-width: 1.5px; }
+    .ek-pennant-inner h3 { font-size: 0.92rem; margin-top: 8px; }
+    .ek-pennant-inner p { font-size: 0.64rem; margin-top: 2px; }
+
+    /* Compact flipped back panel for 171px width */
+    .ek-back { padding: 14px 8px; }
+    .ek-back--arch { padding-top: 34px; }
+    .ek-back--pennant { padding-bottom: 30px; }
+    .ek-back-panel { padding: 10px 9px; gap: 5px; border-radius: 10px; border-width: 1.5px; }
+    .ek-back-panel h3 { font-size: 0.86rem; }
+    .ek-back-desc {
+      font-size: 0.64rem;
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ek-back-meta { font-size: 0.62rem; line-height: 1.3; }
+    .ek-pick-btn { padding: 6px 10px; font-size: 0.68rem; border-width: 1.5px; }
+  }
+  @media (max-width: 340px) {
+    .ek-grid-12 { grid-template-columns: minmax(0, 1fr); gap: 28px; justify-items: center; }
+    .ek-card-slot { max-width: 280px; }
   }
 }

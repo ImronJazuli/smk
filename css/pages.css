@@ -16,9 +16,9 @@
   .cv-defer--tall { contain-intrinsic-size: auto none auto 980px; }
   .cv-defer--short { contain-intrinsic-size: auto none auto 480px; }
   @media (max-width: 760px) {
-    .cv-defer { contain-intrinsic-size: auto none auto 1180px; }
-    .cv-defer--tall { contain-intrinsic-size: auto none auto 1900px; }
-    .cv-defer--short { contain-intrinsic-size: auto none auto 620px; }
+    .cv-defer { contain-intrinsic-size: auto none auto 780px; }
+    .cv-defer--tall { contain-intrinsic-size: auto none auto 1560px; }
+    .cv-defer--short { contain-intrinsic-size: auto none auto 540px; }
   }
 
   /* ---------- Shared Inner Page Hero ---------- */
@@ -517,6 +517,34 @@
     .pres-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 580px) {
+    .pres-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .pres-card { padding: 10px; gap: 8px; border-radius: 14px; }
+    .pres-media { border-radius: 9px; }
+    .pres-idx { top: 6px; left: 6px; padding: 2px 7px; font-size: 0.6rem; }
+    .pres-zoom-cue { top: 6px; right: 6px; width: 22px; height: 22px; }
+    .pres-zoom-cue svg { width: 11px; height: 11px; }
+    .pres-meta-row { gap: 4px; }
+    .pres-badge { padding: 3px 7px; font-size: 0.56rem; letter-spacing: 0.03em; }
+    .pres-date { font-size: 0.62rem; }
+    .pres-title { font-size: 0.86rem; line-height: 1.2; }
+    .pres-desc {
+      font-size: 0.72rem;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pres-foot { padding-top: 7px; }
+    .pres-src {
+      display: block;
+      font-size: 0.6rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+  @media (max-width: 340px) {
     .pres-grid { grid-template-columns: minmax(0, 1fr); }
   }
 
@@ -1128,9 +1156,18 @@
   }
   @media (max-width: 640px) {
     .hero-crosshairs { display: none; }
-    .jur-grid, .grid-4, .grid-3, .grid-2, .stats-row { grid-template-columns: 1fr; }
+    .jur-grid, .grid-4, .grid-3, .grid-2, .stats-row, .mitra-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mitra-item { padding: 12px; }
+    .mitra-item strong { font-size: 0.82rem; line-height: 1.22; }
+    .mitra-item span { font-size: 0.68rem; }
     .kal-months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .kenalan-form { flex-direction: column; border-radius: var(--r-md); padding: 12px; }
     .kenalan-form .tombol { width: 100%; }
+  }
+  @media (max-width: 340px) {
+    .jur-grid, .grid-4, .grid-3, .grid-2, .mitra-grid { grid-template-columns: minmax(0, 1fr); }
   }
 }
