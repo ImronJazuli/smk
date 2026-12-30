@@ -333,7 +333,7 @@ export function initScrollMotions() {
     );
   }
 
-  const applyStop = (idx, animate = true) => {
+  const applyStop = (idx, animate = true, snapWalker = true) => {
     if (!kampusStopsData.length) return;
     const clamped = Math.max(0, Math.min(kampusStopsData.length - 1, idx));
     if (clamped === activeStopIdx) return;
@@ -364,13 +364,45 @@ export function initScrollMotions() {
       kampusCard.classList.remove("kampus-card-anim");
       requestAnimationFrame(() => kampusCard.classList.add("kampus-card-anim"));
     }
-    if (pejalan && pathLen > 0) {
-      const pt = denahPath.getPointAtLength(stopLengths[clamped]);
+    if (snapWalker && pejalan && pathLen > 0) {
+      curWalkLen = stopLengths[clamped];
+      const pt = denahPath.getPointAtLength(curWalkLen);
       pejalan.style.transform = `translate(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px)`;
     }
   };
 
-  // Click any room on SVG map or quick pill to jump smoothly!
+  let curWalkLen = 0;
+  let walkAnimId = 0;
+  const animateWalkTo = (targetLen) => {
+    if (!denahPath || !pejalan || pathLen <= 0) return;
+    if (reduce || Math.abs(targetLen - curWalkLen) < 2) {
+      curWalkLen = targetLen;
+      const pt = denahPath.getPointAtLength(targetLen);
+      pejalan.style.transform = `translate(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px)`;
+      return;
+    }
+    if (walkAnimId) cancelAnimationFrame(walkAnimId);
+    const fromLen = curWalkLen;
+    const t0 = performance.now();
+    const dur = Math.min(720, Math.max(280, Math.abs(targetLen - fromLen) * 1.1));
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - k, 3);
+      const nowLen = fromLen + (targetLen - fromLen) * ease;
+      const pt = denahPath.getPointAtLength(nowLen);
+      if (Math.abs(pt.x - lastPx) > 0.35) facing = pt.x >= lastPx ? 1 : -1;
+      lastPx = pt.x;
+      curWalkLen = nowLen;
+      pejalan.style.transform = `translate(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px)`;
+      pejalan.style.setProperty("--f", (nowLen * 0.085).toFixed(2));
+      pejalan.style.setProperty("--arah", String(facing));
+      if (k < 1) walkAnimId = requestAnimationFrame(step);
+      else walkAnimId = 0;
+    };
+    walkAnimId = requestAnimationFrame(step);
+  };
+
+  // Click any room on SVG map or quick pill to jump smoothly (desktop scroll OR mobile animated walk!)
   const jumpToStopId = (id) => {
     const idx = kampusStopsData.findIndex((s) => s.id === id);
     if (idx < 0) return;
@@ -380,8 +412,11 @@ export function initScrollMotions() {
       const span = Math.max(1, denahRunway.offsetHeight - (window.innerHeight - hh));
       const frac = stopLengths[idx] / pathLen;
       window.scrollTo({ top: rTop + frac * span + 2, behavior: "smooth" });
+      applyStop(idx, true);
+    } else {
+      applyStop(idx, true, false);
+      if (pathLen > 0 && stopLengths[idx] !== undefined) animateWalkTo(stopLengths[idx]);
     }
-    applyStop(idx, true);
   };
 
   denahRooms.forEach((rm) => {
@@ -403,7 +438,8 @@ export function initScrollMotions() {
   if (kampusStopsData.length) {
     applyStop(0, false);
     if (denahPath && pejalan && pathLen > 0) {
-      const pt0 = denahPath.getPointAtLength(stopLengths[0]);
+      curWalkLen = stopLengths[0] || 0;
+      const pt0 = denahPath.getPointAtLength(curWalkLen);
       pejalan.style.transform = `translate(${pt0.x.toFixed(1)}px, ${pt0.y.toFixed(1)}px)`;
     }
   }
@@ -620,32 +656,38 @@ export function initScrollMotions() {
 
     const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
-    // A. Sticky Hero Full-Viewport Portal Expansion (compositor clip-path, ZERO layout thrash!)
+    // A. Sticky Hero Portal (desktop) OR lightweight parallax glide (mobile <= 900px)
     if (rHero && heroTrack) {
-      const hp = clamp01(-rHero.top / heroScrollable);
-      const mCopy  = clamp01((hp - 0.04) / 0.42);
-      const mMaju  = clamp01(hp / 0.72);
-      const mMasuk = easeArunikaMasuk(clamp01(hp / 0.78));
-      const mScrim = clamp01((hp - 0.36) / 0.24);
-      const mFakta = clamp01((hp - 0.50) / 0.26);
+      if (vw <= 900) {
+        const mobHp = clamp01(-rHero.top / Math.max(240, rHero.height));
+        setVar(heroTrack, "--mob-hp", mobHp.toFixed(4));
+        setVar(heroTrack, "--hp", mobHp.toFixed(4));
+      } else {
+        const hp = clamp01(-rHero.top / heroScrollable);
+        const mCopy  = clamp01((hp - 0.04) / 0.42);
+        const mMaju  = clamp01(hp / 0.72);
+        const mMasuk = easeArunikaMasuk(clamp01(hp / 0.78));
+        const mScrim = clamp01((hp - 0.36) / 0.24);
+        const mFakta = clamp01((hp - 0.50) / 0.26);
 
-      heroTrack.style.setProperty("--hp", hp.toFixed(4));
-      heroTrack.style.setProperty("--m-copy", mCopy.toFixed(4));
-      heroTrack.style.setProperty("--m-maju", mMaju.toFixed(4));
-      heroTrack.style.setProperty("--m-img", mMasuk.toFixed(4));
-      heroTrack.style.setProperty("--m-scrim", mScrim.toFixed(4));
-      heroTrack.style.setProperty("--m-fakta", mFakta.toFixed(4));
-      if (heroMasuk && hp > 0.01) heroMasuk.classList.add("is-portal-live");
+        setVar(heroTrack, "--hp", hp.toFixed(4));
+        setVar(heroTrack, "--m-copy", mCopy.toFixed(4));
+        setVar(heroTrack, "--m-maju", mMaju.toFixed(4));
+        setVar(heroTrack, "--m-img", mMasuk.toFixed(4));
+        setVar(heroTrack, "--m-scrim", mScrim.toFixed(4));
+        setVar(heroTrack, "--m-fakta", mFakta.toFixed(4));
+        if (heroMasuk && hp > 0.01) heroMasuk.classList.add("is-portal-live");
 
-      if (heroMasuk && portalBase) {
-        const k = 1 - mMasuk;
-        const wNow = portalBase.w + (portalBase.srW - portalBase.w) * mMasuk;
-        const hNow = portalBase.h + (portalBase.srH - portalBase.h) * mMasuk;
-        heroMasuk.style.setProperty("--pm-l", `${(portalBase.left * k).toFixed(1)}px`);
-        heroMasuk.style.setProperty("--pm-t", `${(portalBase.top * k).toFixed(1)}px`);
-        heroMasuk.style.setProperty("--pm-w", `${wNow.toFixed(1)}px`);
-        heroMasuk.style.setProperty("--pm-h", `${hNow.toFixed(1)}px`);
-        heroMasuk.style.setProperty("--pm-rad", `${(portalBase.rad * k).toFixed(1)}px`);
+        if (heroMasuk && portalBase) {
+          const k = 1 - mMasuk;
+          const wNow = portalBase.w + (portalBase.srW - portalBase.w) * mMasuk;
+          const hNow = portalBase.h + (portalBase.srH - portalBase.h) * mMasuk;
+          heroMasuk.style.setProperty("--pm-l", `${(portalBase.left * k).toFixed(1)}px`);
+          heroMasuk.style.setProperty("--pm-t", `${(portalBase.top * k).toFixed(1)}px`);
+          heroMasuk.style.setProperty("--pm-w", `${wNow.toFixed(1)}px`);
+          heroMasuk.style.setProperty("--pm-h", `${hNow.toFixed(1)}px`);
+          heroMasuk.style.setProperty("--pm-rad", `${(portalBase.rad * k).toFixed(1)}px`);
+        }
       }
     }
 
@@ -782,10 +824,12 @@ export function initScrollMotions() {
       img.style.transform = `scale(1.12) translateY(${(p * a).toFixed(2)}%)`;
     }
 
-    // H. Denah Kampus Dual Walkers
+    // H. Denah Kampus Dual Walkers (desktop scroll scrub)
     if (rDenah) {
       const p = clamp01((headerH - rDenah.top) / denahSpan);
-      const pt = denahPath.getPointAtLength(p * pathLen);
+      const targetLen = p * pathLen;
+      curWalkLen = targetLen;
+      const pt = denahPath.getPointAtLength(targetLen);
       if (Math.abs(pt.x - lastPx) > 0.35) facing = pt.x >= lastPx ? 1 : -1;
       lastPx = pt.x;
       pejalan.style.transform = `translate(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px)`;

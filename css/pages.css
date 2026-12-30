@@ -5,6 +5,20 @@
 @layer pages {
   main {
     padding-top: var(--header-h);
+    overflow-x: clip;
+  }
+
+  /* Defer layout/paint of strictly below-the-fold sections (zero visual loss!) */
+  .cv-defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 700px;
+  }
+  .cv-defer--tall { contain-intrinsic-size: auto none auto 980px; }
+  .cv-defer--short { contain-intrinsic-size: auto none auto 480px; }
+  @media (max-width: 760px) {
+    .cv-defer { contain-intrinsic-size: auto none auto 1180px; }
+    .cv-defer--tall { contain-intrinsic-size: auto none auto 1900px; }
+    .cv-defer--short { contain-intrinsic-size: auto none auto 620px; }
   }
 
   /* ---------- Shared Inner Page Hero ---------- */
@@ -885,6 +899,30 @@
     color: #d4c6ac;
     line-height: 1.45;
   }
+  .molis-mob-pills {
+    display: none;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .molis-mob-pill {
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(247, 192, 11, 0.38);
+    background: rgba(58, 15, 22, 0.65);
+    color: #faf7f0;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .molis-mob-pill.is-active {
+    background: var(--mangga);
+    color: var(--dasar);
+    border-color: var(--mangga);
+  }
   @media (prefers-reduced-motion: reduce) {
     .molis-canvas, .molis-reticle, .cn-pin { transition: none; animation: none; }
   }
@@ -892,8 +930,15 @@
     .molis-hud { flex-direction: column; align-items: flex-start; }
   }
   @media (max-width: 600px) {
-    .cn-pin { display: none; }
-    .molis-reticle { width: 48px; height: 48px; }
+    .cn-pin {
+      width: 24px;
+      height: 24px;
+      font-size: 0.7rem;
+      border-width: 2px;
+    }
+    .cn-pin-tip { display: none; }
+    .molis-mob-pills { display: grid; }
+    .molis-reticle { width: 46px; height: 46px; }
     .molis-frame-wrap { box-shadow: none; }
   }
 

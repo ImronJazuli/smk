@@ -50,7 +50,7 @@ export function mountHelaiKain(selector = "#helai-mount") {
             <p style="font-size:0.8rem;color:#ece3d1;margin-top:4px;">${k.sub}</p>
           </div>
           <div class="helai-body">
-            <img src="${k.foto}" alt="${k.nama}" loading="lazy">
+            <img src="${k.foto}" loading="lazy" decoding="async" alt="${k.nama}">
             <p>${k.teks}</p>
           </div>
         </button>
@@ -139,7 +139,7 @@ export function mountJurusanTabs(selector = "#jurusan-tabs-mount", { showCatalog
           <div class="jur-v2-arch-wrap">
             <span class="jur-v2-tape-hero">KONSENTRASI KEAHLIAN ${num} · ${j.kode}</span>
             <div class="jur-v2-arch" data-lightbox="${j.foto}" data-caption="${j.kode} · ${j.nama}" role="button" tabindex="0" aria-label="Perbesar foto ${j.nama} (${j.lksShort})">
-              <img src="${j.foto}" alt="Praktik ${j.nama} SMKN 1 Tanjunganom">
+              <img src="${j.foto}" width="1200" height="900" loading="lazy" decoding="async" alt="Praktik ${j.nama} SMKN 1 Tanjunganom">
               <span class="jur-v2-arch-curtain jur-v2-arch-curtain--l" aria-hidden="true"></span>
               <span class="jur-v2-arch-curtain jur-v2-arch-curtain--r" aria-hidden="true"></span>
               <span class="jur-v2-arch-scrim" aria-hidden="true"></span>
@@ -241,7 +241,7 @@ export function mountJurusanTabs(selector = "#jurusan-tabs-mount", { showCatalog
                 <button class="jur-gtab${sel ? " is-active" : ""}" id="jur-tab-${j.kode}" type="button" role="tab" data-j-idx="${i}" aria-selected="${sel}" aria-controls="jur-active-stage">
                   <span class="jur-gtab-tape" aria-hidden="true">${num} · TERBUKA</span>
                   <span class="jur-gtab-frame">
-                    <img src="${j.foto}" alt="" loading="lazy">
+                    <img src="${j.foto}" loading="lazy" decoding="async" alt="">
                     <span class="jur-gtab-shutter jur-gtab-shutter--l" aria-hidden="true"></span>
                     <span class="jur-gtab-shutter jur-gtab-shutter--r" aria-hidden="true"></span>
                     <span class="jur-gtab-code" aria-hidden="true">${j.kode}</span>
@@ -405,7 +405,7 @@ export function mountEkskulGrid(selector = "#ekskul-mount", { showHeader = true 
     if (e.shape === "sports") {
       return `
         <div class="ek-front ek-front--sports">
-          <div class="ek-sports-photo"><img src="${e.foto}" alt="${e.nama}" loading="lazy"></div>
+          <div class="ek-sports-photo"><img src="${e.foto}" loading="lazy" decoding="async" alt="${e.nama}"></div>
           <div class="ek-sports-foot">
             <span class="ek-sports-badge" aria-hidden="true">${e.badge}</span>
             <h3>${e.nama}</h3>
@@ -416,7 +416,7 @@ export function mountEkskulGrid(selector = "#ekskul-mount", { showHeader = true 
     if (e.shape === "arch") {
       return `
         <div class="ek-front ek-front--arch">
-          <div class="ek-arch-photo"><img src="${e.foto}" alt="${e.nama}" loading="lazy"></div>
+          <div class="ek-arch-photo"><img src="${e.foto}" loading="lazy" decoding="async" alt="${e.nama}"></div>
           <div class="ek-arch-trim" aria-hidden="true">${tumpalMarkup}</div>
           <div class="ek-arch-foot">
             <h3>${e.nama}</h3>
@@ -430,7 +430,7 @@ export function mountEkskulGrid(selector = "#ekskul-mount", { showHeader = true 
           <div class="ek-holes" aria-hidden="true">${holesMarkup}</div>
           <div class="ek-polaroid-wrap">
             <span class="ek-tape-mini" aria-hidden="true"></span>
-            <div class="ek-polaroid"><img src="${e.foto}" alt="${e.nama}" loading="lazy"></div>
+            <div class="ek-polaroid"><img src="${e.foto}" loading="lazy" decoding="async" alt="${e.nama}"></div>
           </div>
           <div class="ek-nb-foot">
             <h3>${e.nama}</h3>
@@ -442,7 +442,7 @@ export function mountEkskulGrid(selector = "#ekskul-mount", { showHeader = true 
       <div class="ek-front ek-front--pennant${e.altStripe ? " is-alt-stripe" : ""}">
         <div class="ek-pennant-stripe" aria-hidden="true"></div>
         <div class="ek-pennant-inner">
-          <div class="ek-pennant-photo"><img src="${e.foto}" alt="${e.nama}" loading="lazy"></div>
+          <div class="ek-pennant-photo"><img src="${e.foto}" loading="lazy" decoding="async" alt="${e.nama}"></div>
           <h3>${e.nama}</h3>
           <p>${e.hari} · ${e.lokasi}</p>
         </div>
@@ -644,7 +644,7 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
       <div class="molis-frame-wrap">
         <div class="molis-stage">
           <div class="molis-canvas" id="molis-canvas" style="--mz:1;">
-            <img id="molis-img" src="assets/img/molis_wa.webp" width="1152" height="519" alt="Mobil Listrik (MoLis) karya kolaborasi siswa TKR, TPFL, dan TBKR SMKN 1 Tanjunganom">
+            <img id="molis-img" src="assets/img/molis_wa.webp" width="1152" height="519" loading="lazy" decoding="async" alt="Mobil Listrik (MoLis) karya kolaborasi siswa TKR, TPFL, dan TBKR SMKN 1 Tanjunganom">
             <div class="molis-reticle" id="molis-reticle" style="left:${first.x}%;top:${first.y}%;" aria-hidden="true"></div>
             ${MOLIS_SPOTS.map((s, i) => `
               <button class="cn-pin${i === 0 ? " is-active" : ""}" type="button" data-pin="${i}" style="left:${s.x}%;top:${s.y}%;" aria-pressed="${i === 0}" aria-label="Titik fokus ${s.id} (${s.kode}): ${s.judul}">
@@ -665,6 +665,9 @@ export function mountMolisSpotlight(selector = "#molis-mount") {
             <span class="molis-hud-chip" id="molis-hud-chip">0${first.id} / 0${MOLIS_SPOTS.length} · ${first.kode}</span>
             <strong id="molis-hud-title">${first.judul}</strong>
             <span id="molis-hud-text">${first.teks}</span>
+          </div>
+          <div class="molis-mob-pills" role="group" aria-label="Pilih titik fokus MoLis">
+            ${MOLIS_SPOTS.map((s, i) => `<button class="molis-mob-pill${i === 0 ? " is-active" : ""}" type="button" data-pin="${i}" aria-pressed="${i === 0}">${s.id} · ${s.kode}</button>`).join("")}
           </div>
         </div>
       </div>
@@ -825,7 +828,7 @@ export function mountGuruRail(selector = "#guru-mount", { showVerifiedBar = true
                 <div class="lanyard-face lanyard-front">
                   <div class="lanyard-slot" aria-hidden="true"></div>
                   <div class="${mediaClass}">
-                    <img src="${g.foto}" alt="${g.nama} · ${g.peran}" loading="lazy" style="object-position:${g.objPos};">
+                    <img src="${g.foto}" loading="lazy" decoding="async" alt="${g.nama} · ${g.peran}" style="object-position:${g.objPos};">
                     <span class="lanyard-status${g.is2026 ? " is-2026" : ""}">${g.badgeStatus}</span>
                   </div>
                   <div class="lanyard-caption">
