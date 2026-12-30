@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("smekta-color-scheme")||"light";document.documentElement.dataset.theme=t==="dark"?"dusk":"light";document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <title>Fasilitas &amp; Galeri — SMKN 1 Tanjunganom (SMeKTa)</title>
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&family=Reenie+Beanie&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=4">
+  <link rel="stylesheet" href="css/patterns.css?v=5">
+  <link rel="stylesheet" href="css/components.css?v=13">
+  <link rel="stylesheet" href="css/pages.css?v=3">
+  <link rel="stylesheet" href="css/motion.css?v=8">
+</head>
+<body id="top">
+  <a class="skip-link" href="#isi">Lewati ke konten utama</a>
+  <header id="site-header"></header>
+
+  <main id="isi">
+    <section class="page-hero has-batik has-batik--dark">
+      <div class="wrap">
+        <nav class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><span>Fasilitas &amp; Galeri</span></nav>
+        <h1>Ruang praktik, bengkel &amp; galeri asli SMeKTa.</h1>
+        <p class="lead">Dokumentasi nyata gedung depan, bengkel las TPFL, otomotif TKR, spray booth TBKR, lab TJKT, studio podcast BCF, kolam APAT, hingga Pojok Literasi “Kopi Vokasi Kartini”. Klik foto untuk memperbesar.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="chips" id="fas-filter" style="margin-bottom:22px;"></div>
+        <div class="grid-3" id="fas-mount"></div>
+      </div>
+    </section>
+
+    <section class="sec sec--embun has-batik">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 data-split>Satu hari di sekolah Jl. Kartini No. 01.</h2>
+          <p class="sec-lede">Efek tirai kain batik khas SMeKTa membuka dokumentasi aktivitas pagi, praktik bengkel/lab, hingga kegiatan sore siswa.</p>
+        </div>
+        <div class="grid-3">
+          <figure class="media-card">
+            <div class="momen-fig">
+              <img src="assets/img/ldks_or_lks.jpg" alt="Apel & LDKS pagi hari">
+              <div class="tirai tirai-a kain-seragam" aria-hidden="true"></div>
+              <div class="tirai tirai-b kain-seragam" aria-hidden="true"></div>
+            </div>
+            <div class="media-card-body"><span class="badge badge--maroon">07.00</span><h3>Apel &amp; Pembinaan Karakter</h3><p>Kedisiplinan pagi bersama pembina dan mitra Brigif 16 Wira Yudha.</p></div>
+          </figure>
+          <figure class="media-card">
+            <div class="momen-fig">
+              <img src="assets/img/kolam_apat_c.jpg" alt="Praktik kolam APAT">
+              <div class="tirai tirai-a kain-siswa" aria-hidden="true"></div>
+              <div class="tirai tirai-b kain-siswa" aria-hidden="true"></div>
+            </div>
+            <div class="media-card-body"><span class="badge badge--daun">10.30</span><h3>Praktik Bengkel, Lab &amp; Kolam</h3><p>Pembelajaran berbasis proyek di 7 konsentrasi keahlian resmi.</p></div>
+          </figure>
+          <figure class="media-card">
+            <div class="momen-fig">
+              <img src="assets/img/lapangan_dies.jpg" alt="Dies Natalis ke-15 di lapangan utama">
+              <div class="tirai tirai-a kain-anjuk" aria-hidden="true"></div>
+              <div class="tirai tirai-b kain-anjuk" aria-hidden="true"></div>
+            </div>
+            <div class="media-card-body"><span class="badge">14.30</span><h3>Karya, Ekskul &amp; Dies Natalis</h3><p>Semangat siswa di lapangan utama, Masjid Maftukhussuluk, dan aula.</p></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { mountChrome } from "./js/widgets/chrome.js?v=9";
+    import { initThemeToggle } from "./js/motion/theme.js?v=2";
+    import { initScrollMotions } from "./js/motion/scroll.js?v=14";
+    import { initLightbox } from "./js/widgets/interactive.js?v=9";
+
+    mountChrome("fasilitas");
+    initThemeToggle();
+
+    const ITEMS = [
+      { cat: "Lingkungan", judul: "Gedung Depan Resmi SMeKTa", ket: "Fasad hijau-abu dengan tiang bendera di Jl. Kartini No. 01.", foto: "assets/img/gedung_asli.jpg" },
+      { cat: "Lab & Studio", judul: "Lab Komputer & Jaringan (TJKT)", ket: "Siswa berseragam abu-kuning praktik di workstation bernomor.", foto: "assets/img/lab_komp_asli.jpg" },
+      { cat: "Lingkungan", judul: "Pojok Literasi “Kopi Vokasi Kartini”", ket: "Gazebo baca outdoor dengan akses QR literasi digital.", foto: "assets/img/kepsek_atik_literasi.jpg" },
+      { cat: "Bengkel", judul: "Bengkel Pengelasan (TPFL)", ket: "Area las gas/listrik SMAW, MIG, TIG dan perlengkapan K3.", foto: "assets/img/bengkel_las_tpfl_c.jpg" },
+      { cat: "Bengkel", judul: "Bengkel Otomotif (TKR)", ket: "Praktik perawatan rem, sasis, mesin EFI & kelistrikan.", foto: "assets/img/bengkel_tkr_c.jpg" },
+      { cat: "Bengkel", judul: "Car Painting & Body Repair (TBKR)", ket: "Praktik pengecatan bodi kendaraan di bengkel standar industri.", foto: "assets/img/bengkel_tbkr_paint.jpg" },
+      { cat: "Bengkel", judul: "Spray Booth TEGGIE PRO (TeFa)", ket: "Fasilitas Teaching Factory Auto Body Repair × CV Ester.", foto: "assets/img/bengkel_tbkr_booth.jpg" },
+      { cat: "Lab & Studio", judul: "Studio Podcast SMeKTa (BCF/DKV)", ket: "Studio rekaman talkshow & konten resmi sekolah.", foto: "assets/img/studio_podcast_bcf.jpg" },
+      { cat: "Lab & Studio", judul: "Produksi Film Sekolah (BCF)", ket: "Syuting film pendek karya siswa seperti film KHILAF.", foto: "assets/img/film_bcf.jpg" },
+      { cat: "Bengkel", judul: "Kolam & Praktik Perikanan (APAT)", ket: "Studi lapangan budidaya air tawar bersama UPT BAPL DKP Jatim.", foto: "assets/img/kolam_apat_c.jpg" },
+      { cat: "Lingkungan", judul: "Lapangan Utama & Dies Natalis", ket: "Pusat upacara, olahraga & perayaan Dies Natalis ke-15.", foto: "assets/img/lapangan_dies.jpg" },
+      { cat: "Lingkungan", judul: "Aula SMeKTa BERKIBAR", ket: "Ruang seminar, AXIS School Fest & pertemuan mitra industri.", foto: "assets/img/kepsek_atik_axis.jpg" },
+    ];
+
+    const cats = ["Semua", "Lingkungan", "Bengkel", "Lab & Studio"];
+    const ff = document.querySelector("#fas-filter");
+    const fm = document.querySelector("#fas-mount");
+    const render = (cat) => {
+      fm.innerHTML = ITEMS.filter((x) => cat === "Semua" || x.cat === cat).map((x) => `
+        <figure class="media-card">
+          <img src="${x.foto}" alt="${x.judul}" loading="lazy" data-lightbox="${x.foto}" data-caption="${x.judul} — ${x.ket}" style="cursor:zoom-in;">
+          <div class="media-card-body">
+            <span class="badge badge--soft">${x.cat}</span>
+            <h3>${x.judul}</h3>
+            <p>${x.ket}</p>
+          </div>
+        </figure>
+      `).join("");
+    };
+    ff.innerHTML = cats.map((c, i) => `<button class="chip" type="button" data-fc="${c}" aria-pressed="${i === 0}">${c}</button>`).join("");
+    ff.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-fc]");
+      if (!btn) return;
+      ff.querySelectorAll("[data-fc]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      render(btn.dataset.fc);
+    });
+    render("Semua");
+
+    initLightbox();
+    initScrollMotions();
+  </script>
+</body>
+</html>

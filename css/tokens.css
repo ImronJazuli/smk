@@ -1,0 +1,241 @@
+/* ==========================================================================
+   SMKN 1 Tanjunganom (SMeKTa) — Design Tokens (Opsi A + Kain Merah-Hitam)
+   1:1 transferable to React / Tailwind / CSS Modules.
+   ========================================================================== */
+
+@layer tokens, reset, patterns, components, pages, motion;
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* Core Merah-Hitam-Emas SMeKTa — ZERO Green / Teal */
+    --dasar: #1a1416;       /* Warm obsidian charcoal */
+    --daun: #8e0716;        /* Official crest crimson (secondary/hover) */
+    --malam: #3a0f16;       /* Deep maroon panel */
+    --mangga: #f7c00b;      /* Official crest gold */
+    --mangga-2: #de9e00;    /* Deeper gold hatch/hover */
+    --maroon: #8e0716;      /* Official crest maroon */
+    --biru: #0077d4;        /* Official crest ribbon / water accent */
+
+    /* Warm Paper & Neutrals */
+    --kertas: #faf7f0;      /* Warm grid paper background */
+    --putih: #ffffff;
+    --embun: #efe5df;       /* Soft warm rose-cream tint section */
+    --kabut: #f6f1ec;       /* Subtle card / input surface */
+    --lumut: #a68b87;       /* Muted warm taupe accent */
+    --redup: #594b49;       /* Secondary text (high AA contrast >= 6.8:1 on kertas) */
+    --accent-text: #8e0716; /* High-contrast crimson accent text in light mode */
+    --garis: rgb(26 20 22 / 0.16);
+    --garis-kuat: rgb(26 20 22 / 0.34);
+    --arsir-c: rgb(26 20 22 / 0.24);
+
+    /* Authentic SMeKTa Uniform & Batik Nganjuk Merah-Hitam */
+    --kain-hitam: #1d1a1c;
+    --kain-merah: #b81f2d;
+    --kain-maroon: #7a1f2c;
+    --kain-coklat: #5e463b;
+    --kain-krem: #d4c6ac;
+    --kain-putih: #ece3d1;
+    --wearpack-abu: #42474a;
+    --wearpack-kuning: #f2ca24;
+
+    /* Active Semantic Surface Variables (flipped cleanly by [data-theme="dusk"]) */
+    --bg: var(--kertas);
+    --surface: var(--putih);
+    --surface-soft: var(--kabut);
+    --surface-tint: var(--embun);
+    --ink: var(--dasar);
+    --ink-2: var(--redup);
+    --panel: var(--dasar);
+    --on-panel: var(--kertas);
+    --on-panel-2: var(--embun);
+    --glass: rgb(255 255 255 / 0.16);
+    --glass-bd: rgb(255 255 255 / 0.36);
+
+    /* Major Accents */
+    --j-tpfl: #8e0716;
+    --j-tkr: #1a1416;
+    --j-tbkr: #b81f2d;
+    --j-tjkt: #0077d4;
+    --j-dkv: #6e0c18;
+    --j-bcf: #4a2c7a;
+    --j-apat: #21618c;
+
+    /* Typography */
+    --font-body: "Gabarito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-disp: "Young Serif", Georgia, "Times New Roman", serif;
+    --font-hand: "Reenie Beanie", "Segoe Script", cursive;
+
+    /* Layout & Geometry */
+    --wadah: 1360px;
+    --gutter: clamp(18px, 3vw, 48px);
+    --space: clamp(64px, 7.5vw, 116px);
+    --header-h: 74px;
+    --r-xl: 28px;
+    --r-lg: 20px;
+    --r-md: 14px;
+    --r-sm: 8px;
+    --r-pill: 999px;
+    --fillet: 26px;
+
+    /* Elevation (soft offset blur, never neon zero-offset glow) */
+    --sh-sm: 0 2px 10px -2px rgb(26 20 22 / 0.08);
+    --sh-md: 0 12px 32px -12px rgb(26 20 22 / 0.16);
+    --sh-lg: 0 24px 56px -18px rgb(26 20 22 / 0.28);
+
+    /* Motion Curves (Arunika + Mirador + gapura® Bali) */
+    --ease-lembut: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-pegas: cubic-bezier(0.3, 1.6, 0.5, 1);
+    --ease-gapura: cubic-bezier(0.7, 0, 0.2, 1);
+    --ease-mirador: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Dusk / Malam Mode (Merah-Hitam-Emas Obsidian — zero green!) */
+  :root[data-theme="dusk"] {
+    color-scheme: dark;
+    --bg: #140b0d;
+    --surface: #221417;
+    --surface-soft: #2e1b1f;
+    --surface-tint: #1b1012;
+    --ink: #faf5eb;
+    --ink-2: #d8c7c1;
+    --accent-text: #ff9aa6; /* High-contrast rose accent text in Dusk mode (>= 7:1) */
+    --panel: #0e0709;
+    --on-panel: #faf5eb;
+    --on-panel-2: #e8dad2;
+    --garis: rgb(250 245 235 / 0.16);
+    --garis-kuat: rgb(250 245 235 / 0.34);
+    --arsir-c: rgb(247 192 11 / 0.20);
+    --glass: rgb(58 15 22 / 0.58);
+    --glass-bd: rgb(247 192 11 / 0.34);
+    --sh-sm: 0 2px 12px -2px rgb(0 0 0 / 0.38);
+    --sh-md: 0 14px 36px -12px rgb(0 0 0 / 0.48);
+    --sh-lg: 0 26px 60px -18px rgb(0 0 0 / 0.62);
+  }
+}
+
+@layer reset {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 24px);
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    scrollbar-color: var(--daun) var(--bg);
+    scrollbar-width: thin;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, rgb(26 20 22 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(26 20 22 / 0.045) 1px, transparent 1px);
+    background-size: 36px 36px;
+    overflow-x: clip;
+    caret-color: var(--maroon);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  :root[data-theme="dusk"] body {
+    background-image:
+      linear-gradient(to right, rgb(247 192 11 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(247 192 11 / 0.035) 1px, transparent 1px);
+  }
+
+  ::selection {
+    background: var(--mangga);
+    color: var(--dasar);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--daun);
+    border: 2px solid var(--bg);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--maroon);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--mangga);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1.5px;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+    margin: 0;
+  }
+
+  p, li, figcaption {
+    text-wrap: pretty;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+    line-height: 1.1;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100%;
+    left: 16px;
+    z-index: 999;
+    padding: 10px 18px;
+    background: var(--mangga);
+    color: var(--dasar);
+    font-weight: 700;
+    border-radius: var(--r-sm);
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    top: 16px;
+  }
+}

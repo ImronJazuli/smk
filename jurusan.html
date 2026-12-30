@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("smekta-color-scheme")||"light";document.documentElement.dataset.theme=t==="dark"?"dusk":"light";document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <title>7 Konsentrasi Keahlian — SMKN 1 Tanjunganom (SMeKTa)</title>
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&family=Reenie+Beanie&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=4">
+  <link rel="stylesheet" href="css/patterns.css?v=5">
+  <link rel="stylesheet" href="css/components.css?v=16">
+  <link rel="stylesheet" href="css/pages.css?v=3">
+  <link rel="stylesheet" href="css/motion.css?v=8">
+</head>
+<body id="top">
+  <a class="skip-link" href="#isi">Lewati ke konten utama</a>
+  <header id="site-header"></header>
+
+  <main id="isi">
+    <section class="page-hero has-batik has-batik--dark">
+      <div class="wrap">
+        <nav class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><span>7 Konsentrasi Keahlian</span></nav>
+        <h1>Tujuh jurusan siap kerja &amp; berprestasi.</h1>
+        <p class="lead">Sesuai struktur resmi AksiBisa SMK / Kemendikdasmen: TPFL, TKR, TBKR, TJKT, DKV, BCF, dan APAT — dilengkapi bengkel nyata, TeFa industri, dan pembinaan LKS.</p>
+      </div>
+    </section>
+
+    <section class="jur-v2-section" aria-label="Eksplorasi interaktif 7 jurusan">
+      <div id="jurusan-tabs-mount"></div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 data-split>Katalog ringkas 7 konsentrasi keahlian.</h2>
+        </div>
+        <div class="jur-grid" id="jur-all-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { JURUSAN } from "./js/data/smekta.js?v=10";
+    import { mountChrome, ic } from "./js/widgets/chrome.js?v=9";
+    import { initThemeToggle } from "./js/motion/theme.js?v=2";
+    import { initScrollMotions } from "./js/motion/scroll.js?v=14";
+    import { mountJurusanTabs, initLightbox } from "./js/widgets/interactive.js?v=11";
+
+    mountChrome("jurusan");
+    initThemeToggle();
+    mountJurusanTabs("#jurusan-tabs-mount", { showCatalogCta: false });
+
+    document.querySelector("#jur-all-grid").innerHTML = JURUSAN.map((j) => `
+      <article class="fil-card" data-reveal>
+        <a class="fil-bite" href="spmb.html?j=${j.kode}" aria-label="Daftar ${j.kode}">${ic("ne")}</a>
+        <img class="jur-card-img" src="${j.foto}" alt="Praktik ${j.nama}" loading="lazy" data-lightbox="${j.foto}" data-caption="${j.kode} — ${j.nama}" style="cursor:zoom-in;">
+        <span class="badge" style="background:${j.warna};color:#fff;">${j.kode}</span>
+        <h3 style="font-size:1.15rem;font-weight:800;">${j.nama}</h3>
+        <p style="font-size:0.88rem;color:var(--ink-2);">${j.singkat}</p>
+        <p style="font-size:0.8rem;color:var(--daun);font-weight:700;">Prospek: ${j.prospek[0]} · ${j.prospek[1]}</p>
+      </article>
+    `).join("");
+
+    initLightbox();
+    initScrollMotions();
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("smekta-color-scheme")||"light";document.documentElement.dataset.theme=t==="dark"?"dusk":"light";document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <title>Prestasi, MoLis &amp; Berita — SMKN 1 Tanjunganom (SMeKTa)</title>
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&family=Reenie+Beanie&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=4">
+  <link rel="stylesheet" href="css/patterns.css?v=5">
+  <link rel="stylesheet" href="css/components.css?v=16">
+  <link rel="stylesheet" href="css/pages.css?v=4">
+  <link rel="stylesheet" href="css/motion.css?v=8">
+</head>
+<body id="top">
+  <a class="skip-link" href="#isi">Lewati ke konten utama</a>
+  <header id="site-header"></header>
+
+  <main id="isi">
+    <section class="page-hero has-batik has-batik--dark">
+      <div class="wrap">
+        <nav class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><span>Prestasi &amp; Berita</span></nav>
+        <h1>Karya nyata, prestasi &amp; kabar SMeKTa.</h1>
+        <p class="lead">Dari peluncuran Mobil Listrik (MoLis), Juara 2 Welding LKS Provinsi Jatim 2025, hingga Education Awards 2026.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="molis-head-row" data-reveal>
+          <div class="molis-head-copy">
+            <span class="molis-tape">Dies Natalis ke-13 · Juni 2024</span>
+            <h2 data-split>Mobil Listrik (MoLis) hasil karya siswa.</h2>
+            <p class="sec-lede" style="margin-top:8px;">Klik titik 1–4 pada kendaraan untuk melihat kolaborasi lintas jurusan TKR, TPFL, dan TBKR.</p>
+          </div>
+          <div class="molis-collab-pills" aria-label="Jurusan kolaborator MoLis">
+            <span class="molis-collab-pill">TKR · Motor EV</span>
+            <span class="molis-collab-pill">TPFL · Rangka Las</span>
+            <span class="molis-collab-pill">TBKR · Bodi &amp; Cat</span>
+          </div>
+        </div>
+        <div id="molis-mount"></div>
+      </div>
+    </section>
+
+    <section class="sec sec--embun has-batik">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 data-split>9 kontingen LKS Dikmen Kabupaten Nganjuk 2025.</h2>
+          <p class="sec-lede">Daftar resmi nama siswa dan bidang lomba dari rilis smkn1tanjunganom.sch.id.</p>
+        </div>
+        <div class="grid-3" id="lks-mount"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 data-split>Mading digital &amp; berita terbaru.</h2>
+        </div>
+        <div class="chips" id="berita-filter" style="margin-bottom:22px;"></div>
+        <div class="grid-3" id="berita-mount"></div>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:0;">
+      <div class="wrap">
+        <div id="kalender-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { LKS_2025, BERITA, JURUSAN } from "./js/data/smekta.js?v=8";
+    import { mountChrome } from "./js/widgets/chrome.js?v=9";
+    import { initThemeToggle } from "./js/motion/theme.js?v=2";
+    import { initScrollMotions } from "./js/motion/scroll.js?v=14";
+    import { mountMolisSpotlight, initLightbox } from "./js/widgets/interactive.js?v=11";
+    import { mountRodaKalender } from "./js/widgets/rodaKalender.js?v=8";
+
+    mountChrome("prestasi");
+    initThemeToggle();
+    mountMolisSpotlight();
+    mountRodaKalender();
+
+    const jColor = (k) => JURUSAN.find((j) => j.kode === k)?.warna || "var(--dasar)";
+    document.querySelector("#lks-mount").innerHTML = LKS_2025.map((x) => `
+      <article class="fil-card" style="padding:18px;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge" style="background:${jColor(x.jur)};color:#fff;">${x.jur}</span>
+          <span style="font-size:0.74rem;font-weight:700;color:var(--accent-text);">LKS 2025</span>
+        </div>
+        <h3 style="font-size:1.05rem;font-weight:800;">${x.nama}</h3>
+        <p style="font-size:0.86rem;color:var(--ink-2);">${x.bidang}</p>
+        <p style="font-size:0.8rem;font-weight:700;color:var(--daun);">${x.capaian}</p>
+      </article>
+    `).join("");
+
+    const tags = ["Semua", ...new Set(BERITA.map((b) => b.tag))];
+    const bf = document.querySelector("#berita-filter");
+    const bm = document.querySelector("#berita-mount");
+    const renderB = (tag) => {
+      bm.innerHTML = BERITA.filter((b) => tag === "Semua" || b.tag === tag).map((b) => `
+        <article class="media-card">
+          <img src="${b.foto}" alt="${b.judul}" loading="lazy" data-lightbox="${b.foto}" data-caption="${b.judul}" style="cursor:zoom-in;">
+          <div class="media-card-body">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:0.76rem;">
+              <span class="badge badge--dark">${b.tag}</span>
+              <span style="color:var(--ink-2);">${b.tgl}</span>
+            </div>
+            <h3>${b.judul}</h3>
+            <p>${b.ringkas}</p>
+            <small style="color:var(--daun);font-weight:700;">Sumber: ${b.sumber}</small>
+          </div>
+        </article>
+      `).join("");
+    };
+    bf.innerHTML = tags.map((t, i) => `<button class="chip" type="button" data-bt="${t}" aria-pressed="${i === 0}">${t}</button>`).join("");
+    bf.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-bt]");
+      if (!btn) return;
+      bf.querySelectorAll("[data-bt]").forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
+      renderB(btn.dataset.bt);
+    });
+    renderB("Semua");
+
+    initLightbox();
+    initScrollMotions();
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("smekta-color-scheme")||"light";document.documentElement.dataset.theme=t==="dark"?"dusk":"light";document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <title>Ekstrakurikuler — SMKN 1 Tanjunganom (SMeKTa)</title>
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&family=Reenie+Beanie&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=4">
+  <link rel="stylesheet" href="css/patterns.css?v=5">
+  <link rel="stylesheet" href="css/components.css?v=16">
+  <link rel="stylesheet" href="css/pages.css?v=3">
+  <link rel="stylesheet" href="css/motion.css?v=15">
+</head>
+<body id="top">
+  <a class="skip-link" href="#isi">Lewati ke konten utama</a>
+  <header id="site-header"></header>
+
+  <main id="isi">
+    <section class="page-hero has-batik has-batik--dark">
+      <div class="wrap">
+        <nav class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><span>Ekstrakurikuler</span></nav>
+        <h1>Pukul 15.00, giliranmu berkarya.</h1>
+        <p class="lead">9 ekstrakurikuler terverifikasi + 2 kontingen seni/perfilman + OSIS/DPK hasil riset portal resmi, Instagram, YouTube, dan dokumentasi kegiatan 2025–2026.</p>
+      </div>
+    </section>
+
+    <section class="ek-section">
+      <div class="wrap">
+        <div id="ekskul-mount"></div>
+        <div class="grid-3" style="margin-top:34px;" data-reveal>
+          <figure class="media-card">
+            <img src="assets/img/pramuka_asli.jpg" alt="Pramuka SMeKTa" data-lightbox="assets/img/pramuka_asli.jpg" data-caption="Pramuka — Penempuhan Ambalan SMKN 1 Tanjunganom" style="cursor:zoom-in;">
+            <div class="media-card-body"><h3>Pramuka — Penempuhan</h3><p>Dokumentasi resmi smkn1tanjunganom.sch.id.</p></div>
+          </figure>
+          <figure class="media-card">
+            <img src="assets/img/pmr_asli.jpg" alt="PMR SMeKTa" data-lightbox="assets/img/pmr_asli.jpg" data-caption="PMR SMKN 1 Tanjunganom" style="cursor:zoom-in;">
+            <div class="media-card-body"><h3>PMR — Palang Merah Remaja</h3><p>Seragam rompi biru &amp; slayer kuning resmi SMeKTa.</p></div>
+          </figure>
+          <figure class="media-card">
+            <img src="assets/img/paskib_asli.jpg" alt="Paskibraka Laskar Kobarreka" data-lightbox="assets/img/paskib_asli.jpg" data-caption="Paskibraka Laskar Kobarreka SMKN 1 Tanjunganom" style="cursor:zoom-in;">
+            <div class="media-card-body"><h3>Paskibraka — Laskar Kobarreka</h3><p>Pengukuhan &amp; latihan disiplin upacara.</p></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 data-split>Daftar ringkas (arahkan kursor untuk pratinjau foto).</h2>
+          <p class="sec-lede">Daftar lengkap organisasi &amp; ekstrakurikuler aktif SMKN 1 Tanjunganom.</p>
+        </div>
+        <div class="rasa-list" id="rasa-ekskul-mount"></div>
+      </div>
+    </section>
+
+    <section class="sec sec--embun">
+      <div class="wrap split-2">
+        <img src="assets/img/ldks_or_lks.jpg" alt="LDKS bersama TNI Brigif 16 Wira Yudha" style="border-radius:var(--r-lg);border:2.5px solid var(--dasar);box-shadow:var(--sh-md);aspect-ratio:16/10;object-fit:cover;">
+        <div data-reveal>
+          <span class="badge badge--maroon">Berita Resmi · 28 Mei 2025</span>
+          <h2 style="font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800;margin-top:12px;">120 pengurus OSIS, Ekskul &amp; DPK dilatih TNI.</h2>
+          <p style="color:var(--ink-2);margin-top:12px;">Latihan Dasar Kepemimpinan Siswa (LDKS) dilaksanakan dalam 2 sesi: pembekalan di sekolah dan latihan kedisiplinan langsung bersama prajurit Brigade Infanteri (Brigif) 16 Wira Yudha.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { EKSKUL } from "./js/data/smekta.js?v=8";
+    import { mountChrome } from "./js/widgets/chrome.js?v=9";
+    import { initThemeToggle } from "./js/motion/theme.js?v=2";
+    import { initScrollMotions } from "./js/motion/scroll.js?v=14";
+    import { mountEkskulGrid, initLightbox } from "./js/widgets/interactive.js?v=11";
+
+    mountChrome("ekskul");
+    initThemeToggle();
+    mountEkskulGrid("#ekskul-mount", { showHeader: false });
+
+    document.querySelector("#rasa-ekskul-mount").innerHTML = EKSKUL.map((e, i) => `
+      <div class="rasa-row">
+        <span class="rasa-num">${String(i + 1).padStart(2, "0")}</span>
+        <strong>${e.nama} (${e.kode})</strong>
+        <span class="rasa-ket" style="color:var(--ink-2);font-size:0.88rem;">${e.pembina}</span>
+        <span class="badge badge--soft">${e.ig}</span>
+        <img class="rasa-foto" src="${e.foto}" alt="" loading="lazy">
+      </div>
+    `).join("");
+
+    initLightbox();
+    initScrollMotions();
+  </script>
+</body>
+</html>

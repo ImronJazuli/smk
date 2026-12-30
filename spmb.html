@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("smekta-color-scheme")||"light";document.documentElement.dataset.theme=t==="dark"?"dusk":"light";document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <title>SPMB &amp; Kontak — SMKN 1 Tanjunganom (SMeKTa)</title>
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&family=Reenie+Beanie&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=4">
+  <link rel="stylesheet" href="css/patterns.css?v=5">
+  <link rel="stylesheet" href="css/components.css?v=13">
+  <link rel="stylesheet" href="css/pages.css?v=3">
+  <link rel="stylesheet" href="css/motion.css?v=8">
+</head>
+<body id="top">
+  <a class="skip-link" href="#isi">Lewati ke konten utama</a>
+  <header id="site-header"></header>
+
+  <main id="isi">
+    <section class="page-hero has-batik has-batik--dark">
+      <div class="wrap">
+        <nav class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><span>SPMB &amp; Kontak</span></nav>
+        <h1>Rakit jalur SPMB &amp; hubungi kami.</h1>
+        <p class="lead">SMK Negeri 1 Tanjunganom gratis tanpa SPP reguler (BOS/BPOPP). Gunakan karcis simulator di bawah untuk menyiapkan jalur dan berkas SPMB Jatim 2026.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--embun">
+      <div class="wrap">
+        <div id="karcis-mount"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="kontak">
+      <div class="wrap split-2" style="align-items:start;">
+        <div style="display:grid;gap:18px;" data-reveal>
+          <h2 data-split style="font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:800;">Kunjungi sekolah di Jl. Kartini No. 01.</h2>
+          <div class="form-card" style="gap:12px;">
+            <p><strong>Alamat:</strong> Jl. Kartini No. 01, Warujayeng, Kec. Tanjunganom, Kab. Nganjuk, Jawa Timur 64483</p>
+            <p><strong>Telepon:</strong> (0358) 772950</p>
+            <p><strong>Email:</strong> smknegeri1tanjunganom@gmail.com</p>
+            <p><strong>Jam Layanan:</strong> Senin – Jumat · 07.00 – 15.30 WIB</p>
+            <hr style="border:0;border-top:1px dashed var(--garis-kuat);">
+            <strong style="color:var(--accent-text);">HelpDesk SPMB Resmi (WhatsApp):</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;" id="helpdesk-mount"></div>
+          </div>
+          <a class="btn-pill" href="https://www.google.com/maps/search/?api=1&query=SMK+Negeri+1+Tanjunganom+Nganjuk" target="_blank" rel="noopener" style="width:fit-content;">
+            <span>Buka Rute di Google Maps</span>
+            <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
+
+        <form class="form-card" id="contact-form" data-reveal>
+          <h2 style="font-size:1.5rem;font-weight:800;">Kirim pertanyaan langsung</h2>
+          <div class="field">
+            <label for="c-nama">Nama lengkap</label>
+            <input id="c-nama" type="text" required placeholder="Contoh: Budi Santoso">
+          </div>
+          <div class="field">
+            <label for="c-kontak">Email / Nomor WhatsApp</label>
+            <input id="c-kontak" type="text" required placeholder="08xx-xxxx-xxxx">
+          </div>
+          <div class="field">
+            <label for="c-topik">Topik</label>
+            <select id="c-topik">
+              <option>Informasi SPMB Jatim 2026</option>
+              <option>Konsentrasi Keahlian (TPFL–APAT)</option>
+              <option>Kemitraan BKK / PKL / DU-DI</option>
+              <option>Kunjungan &amp; Kerja Sama</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-pesan">Pesan</label>
+            <textarea id="c-pesan" required placeholder="Tuliskan pertanyaanmu di sini..."></textarea>
+          </div>
+          <button class="tombol tombol--gold" type="submit">Siapkan Pesan ke Email Resmi</button>
+          <p id="contact-status" role="status" style="font-size:0.88rem;color:var(--daun);font-weight:700;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { SEKOLAH } from "./js/data/smekta.js?v=8";
+    import { mountChrome } from "./js/widgets/chrome.js?v=9";
+    import { initThemeToggle } from "./js/motion/theme.js?v=2";
+    import { initScrollMotions } from "./js/motion/scroll.js?v=14";
+    import { mountKarcisSpmb } from "./js/widgets/karcisSpmb.js?v=8";
+
+    mountChrome("spmb");
+    initThemeToggle();
+    mountKarcisSpmb();
+
+    document.querySelector("#helpdesk-mount").innerHTML = SEKOLAH.helpdesk
+      .map((h) => `<a class="chip" href="https://wa.me/${h.wa}" target="_blank" rel="noopener" style="text-decoration:none;">${h.nama} · ${h.tampil}</a>`)
+      .join("");
+
+    document.querySelector("#contact-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.querySelector("#c-nama").value.trim();
+      const kontak = document.querySelector("#c-kontak").value.trim();
+      const topik = document.querySelector("#c-topik").value;
+      const pesan = document.querySelector("#c-pesan").value.trim();
+      const mailto = `mailto:${SEKOLAH.email}?subject=${encodeURIComponent(`[Web SMeKTa] ${topik} — ${nama}`)}&body=${encodeURIComponent(`Nama: ${nama}\nKontak: ${kontak}\n\n${pesan}`)}`;
+      document.querySelector("#contact-status").textContent = "Membuka aplikasi email dengan pesan siap kirim ke smknegeri1tanjunganom@gmail.com.";
+      window.location.href = mailto;
+    });
+
+    initScrollMotions();
+  </script>
+</body>
+</html>
